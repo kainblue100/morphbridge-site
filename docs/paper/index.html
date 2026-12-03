@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MorphBridge Paper</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">MorphBridge</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a class="active" href="index.html">Paper</a>
+        <a href="../principles/index.html">Principles</a>
+        <a href="../tutorial/index.html">Tutorial</a>
+        <a href="../results/index.html">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Article · Report format inspired by CellGemma</p>
+      <h1>MorphBridge: disciplined morphology-to-transcript prediction for spatial transcriptomics</h1>
+      <p class="lead">
+        We present MorphBridge, a framework that combines MorphGate gene selection, HistoBridge evaluation
+        hygiene, and a light multi-scale image-to-expression predictor. Under Wang et al. (2025) four-fold
+        patient-aware cross-validation, MorphBridge improves over MorphGate and a local GHIST-spot baseline
+        while keeping published Fu et al. GHIST numbers as an external literature reference.
+      </p>
+      <p class="meta">Sections: Background · Design · Results · Discussion · Limitations</p>
+    </section>
+
+    <nav class="toc card">
+      <strong>Contents</strong>
+      <a href="#background">1. Background</a>
+      <a href="#design">2. Design</a>
+      <a href="#results">3. Results</a>
+      <a href="#discussion">4. Discussion</a>
+      <a href="#limitations">5. Limitations &amp; outlook</a>
+    </nav>
+
+    <h2 id="background">1. Background</h2>
+    <p>
+      Spatial transcriptomics (ST) links tissue morphology on H&amp;E slides to spatially resolved gene
+      expression. Predicting expression from morphology alone is attractive because H&amp;E is cheap and
+      ubiquitous, yet many genes are weakly coupled to visible structure. Methods that optimize all-gene
+      Pearson correlation can therefore look strong while mostly recovering near-constant predictions.
+    </p>
+    <p>
+      Recent systems take complementary angles. <strong>MorphGate</strong> insists that a gene must clear a
+      morphology-linked gate before counting toward the score. <strong>HistoBridge</strong> emphasizes
+      specimen-level splits, trivial baselines, and separate evaluation tracks.
+      <strong>Path2Space</strong> and <strong>HEiST</strong> show that foundation-style image features plus
+      light heads can transfer across cohorts when reporting focuses on robust genes and downstream utility.
+      <strong>GHIST</strong> (Fu et al.) remains a strong published network reference on HER2ST (~0.16 all-gene PCC,
+      ~0.27 SVG), but published numbers are not automatically comparable to every reimplementation.
+    </p>
+    <p>
+      MorphBridge sits between these lines: keep MorphGate’s honesty, HistoBridge’s reporting discipline,
+      and a practical multi-scale predictor that can be compared fairly under a shared Wang protocol.
+    </p>
+
+    <figure>
+      <img src="../assets/figures/fig1_overview.png" alt="Overview" />
+      <figcaption><strong>Figure 1 | MorphBridge overview.</strong> (a) Spot and neighbor H&amp;E patches.
+        (b) Image encoder with multi-scale context. (c) Light prediction heads. (d) MorphGate gene discipline
+        and trivial baseline. (e) Wang four-fold evaluation with separated method tracks.</figcaption>
+    </figure>
+
+    <h2 id="design">2. Design</h2>
+    <h3>2.1 Problem setup</h3>
+    <p>
+      For each spot <em>i</em> we observe an H&amp;E patch (and optional neighbors) and a gene vector
+      <em>y<sub>i</sub></em>. The model predicts <em>ŷ<sub>i</sub></em>. Metrics are mean Pearson correlation
+      across genes (all-gene PCC) and across a spatially variable gene (SVG) panel. We also report a
+      trivial patient-mean / train-mean baseline on every table.
+    </p>
+
+    <h3>2.2 MorphBridge architecture</h3>
+    <p>
+      MorphBridge uses a frozen or lightly adapted image encoder (ResNet / DenseNet / foundation embeddings
+      when available), concatenates center-spot and neighbor context, and fits light heads:
+      ridge regression, kNN retrieval in embedding space, prototype blending, and optional residual correction
+      toward a GHIST-spot style feature path. Predictions can be spatially smoothed, but aggressive smoothing
+      was observed to hurt PCC and is therefore off by default in the reported open track.
+    </p>
+
+    <h3>2.3 MorphGate gene discipline</h3>
+    <p>
+      For gated scoring we fit the gate on a held-out training patient and retain genes with Pearson ≥ 0.10
+      against morphology-driven predictions. Genes that fail the gate contribute 0 to the gated metric
+      (MorphGate convention), preventing constant predictors from inflating means. Open-track metrics score
+      all genes without this zeroing and are always labeled separately.
+    </p>
+
+    <h3>2.4 Evaluation protocol</h3>
+    <p>
+      We follow Wang et al., <em>Nature Communications</em> 2025 four-fold patient-aware CV on HER2ST and cSCC
+      with shared gene panels across compared local methods. Published Fu GHIST network numbers appear only as
+      literature reference lines, never merged into the same-run mean without a disclaimer.
+    </p>
+
+    <figure>
+      <img src="../assets/figures/fig3_principles.png" alt="Principles" />
+      <figcaption><strong>Figure 3 | Field principles absorbed into MorphBridge.</strong>
+        MorphGate honesty, HistoBridge hygiene, Path2Space/HEiST transfer lessons, Exploration 2026 multi-scale
+        ideas, R<sub>max</sub> ceiling framing, and explicit GHIST literature separation.</figcaption>
+    </figure>
+
+    <h2 id="results">3. Results</h2>
+    <p>
+      Under the shared Wang protocol, MorphBridge-open exceeds MorphGate-open and the local GHIST-spot
+      reimplementation on both HER2ST and cSCC for all-gene PCC. Gated scores are lower, as expected when
+      non-morphology-linked genes are zeroed. Published Fu GHIST remains higher on HER2ST (≈0.16 / 0.27) and
+      is treated as an external target for continued iteration, not as a same-run column.
+    </p>
+
+    <figure>
+      <img src="../assets/figures/fig2_results.png" alt="Results" />
+      <figcaption><strong>Figure 2 | Protocol-matched comparison.</strong>
+        Bars show all-gene and SVG PCC for trivial, MorphGate, GHIST-spot, and MorphBridge (gated / open).
+        Dashed/dotted lines on HER2ST mark published Fu GHIST literature values.</figcaption>
+    </figure>
+
+    <h3>3.1 HER2ST (Wang 4-fold)</h3>
+    <table>
+      <thead>
+        <tr><th>Method</th><th>All-gene PCC</th><th>SVG PCC</th><th>Track</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Trivial mean</td><td class="num">0.000</td><td class="num">0.000</td><td>baseline</td></tr>
+        <tr><td>MorphGate gated</td><td class="num">0.025</td><td class="num">0.074</td><td>gated</td></tr>
+        <tr><td>GHIST-spot (local)</td><td class="num">0.043</td><td class="num">0.063</td><td>open-local</td></tr>
+        <tr><td>MorphBridge gated</td><td class="num">0.030</td><td class="num">0.145</td><td>gated</td></tr>
+        <tr class="best"><td>MorphBridge open</td><td class="num">0.079</td><td class="num">0.224</td><td>open-local</td></tr>
+        <tr><td>Fu et al. GHIST (published)</td><td class="num">~0.16</td><td class="num">~0.27</td><td>literature</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.2 cSCC (Wang 4-fold)</h3>
+    <table>
+      <thead>
+        <tr><th>Method</th><th>All-gene PCC</th><th>SVG PCC</th><th>Track</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Trivial mean</td><td class="num">0.000</td><td class="num">0.000</td><td>baseline</td></tr>
+        <tr><td>MorphGate gated</td><td class="num">0.036</td><td class="num">0.000</td><td>gated</td></tr>
+        <tr><td>GHIST-spot (local)</td><td class="num">0.093</td><td class="num">0.006</td><td>open-local</td></tr>
+        <tr><td>MorphBridge gated</td><td class="num">0.055</td><td class="num">0.054</td><td>gated</td></tr>
+        <tr class="best"><td>MorphBridge open</td><td class="num">0.140</td><td class="num">0.185</td><td>open-local</td></tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <img src="../assets/figures/fig4_gate.png" alt="Gate effect" />
+      <figcaption><strong>Figure 4 | Gate effect.</strong>
+        Open vs gated MorphBridge scores. Gating reduces all-gene means while concentrating credit on
+        morphology-linked genes.</figcaption>
+    </figure>
+
+    <h2 id="discussion">4. Discussion</h2>
+    <p>
+      MorphBridge’s main contribution is not a claim of absolute SOTA against every published network figure.
+      It is a reproducible bridge: the same folds, the same panels, an explicit trivial baseline, and a
+      MorphGate that refuses to launder constant predictions. Under that discipline, a light multi-scale head
+      already surpasses MorphGate-open and local GHIST-spot.
+    </p>
+    <p>
+      The remaining gap to published Fu GHIST on HER2ST suggests room for stronger foundation encoders,
+      better neighbor graphs, and residual program structure — without abandoning reporting hygiene.
+      Exploration-style multi-scale and retrieval ideas remain the most promising levers once the evaluation
+      contract is fixed.
+    </p>
+
+    <h2 id="limitations">5. Limitations &amp; outlook</h2>
+    <ul>
+      <li>Published GHIST numbers are literature values; full official re-training under identical seeds is ongoing in the fair-compare harness.</li>
+      <li>DenseNet / foundation embedding swaps change absolute numbers; tables should be regenerated when weights change.</li>
+      <li>Downstream SpatioType / biomarker utility (Path2Space/HEiST style) is planned as a second evaluation track, not yet closed.</li>
+      <li>R<sub>max</sub> framing implies many genes should remain unscored; discovery panels should prioritize high Moran / high expression genes.</li>
+    </ul>
+
+    <div class="note">
+      Companion pages: <a href="../principles/index.html">design principles</a>,
+      <a href="../tutorial/index.html">server tutorial</a>,
+      <a href="../results/index.html">full comparison tables</a>.
+    </div>
+  </main>
+
+  <footer>
+    MorphBridge paper page · CellGemma-inspired sectioning and figure captions
+  </footer>
+</body>
+</html>

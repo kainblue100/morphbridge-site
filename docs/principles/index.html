@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MorphBridge Principles</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">MorphBridge</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../paper/index.html">Paper</a>
+        <a class="active" href="index.html">Principles</a>
+        <a href="../tutorial/index.html">Tutorial</a>
+        <a href="../results/index.html">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">原理解释 · Design rationale</p>
+      <h1>Why MorphBridge is built this way</h1>
+      <p class="lead">
+        The architecture is secondary to the evaluation contract. MorphBridge encodes six principles drawn from
+        MorphGate, HistoBridge, Path2Space/HEiST, Exploration 2026 notes, R<sub>max</sub> framing, and fair GHIST comparison.
+      </p>
+    </section>
+
+    <figure>
+      <img src="../assets/figures/fig3_principles.png" alt="Principles overview" />
+      <figcaption><strong>Figure 3.</strong> Six principles compressed into the MorphBridge design surface.</figcaption>
+    </figure>
+
+    <h2>1. MorphGate — score only what morphology can support</h2>
+    <p>
+      If a gene cannot be predicted above a Pearson threshold from morphology on a held-out training patient,
+      MorphGate zeros its contribution. This stops “predict the mean everywhere” from looking competitive.
+      MorphBridge keeps τ = 0.10 and fits the gate excluding the evaluation patient to avoid leakage.
+    </p>
+    <pre>gate_gene = pearson(y_holdout, yhat_holdout) ≥ 0.10
+gated_score(g) = pearson(y_test,g, yhat_test,g)  if gate_gene else 0</pre>
+
+    <h2>2. HistoBridge — evaluation hygiene before model novelty</h2>
+    <ul>
+      <li>Specimen / patient-aware splits (Wang 4-fold).</li>
+      <li>Trivial baseline in every table.</li>
+      <li>Separate tracks: gated vs open vs literature.</li>
+      <li>Same gene panel for local methods.</li>
+    </ul>
+
+    <h2>3. Path2Space / HEiST — features + light head + robust genes</h2>
+    <p>
+      Foundation-style image features transfer better than training huge predictors from scratch on small ST
+      cohorts. Report genes that are stable across folds; consider downstream SpatioType / biomarker utility
+      as a second success criterion beyond all-gene PCC.
+    </p>
+
+    <h2>4. Exploration 2026 — multi-scale context and retrieval</h2>
+    <p>
+      Neighbor patches, retrieval in embedding space, and residual program structure often beat deeper stacks
+      when data are limited. MorphBridge therefore uses neighbor context + ridge / kNN / prototype blends
+      rather than a single heavy decoder.
+    </p>
+
+    <h2>5. R<sub>max</sub> — the ceiling is biological</h2>
+    <p>
+      Many transcripts are invisible on H&amp;E. Optimizing them wastes capacity and distorts averages.
+      Prefer high Moran’s I / high expression genes for discovery panels; accept that all-gene PCC has a soft upper bound.
+    </p>
+
+    <h2>6. GHIST comparison — never mix literature into same-run means</h2>
+    <p>
+      Local GHIST-spot is a reimplementation under Wang folds. Published Fu GHIST (~0.16 / 0.27 on HER2ST)
+      is a literature line. Mixing them silently creates false “wins.” MorphBridge tables always label the track.
+    </p>
+
+    <div class="note">
+      Practical rule: if removing the gate, the trivial baseline, or the literature label would change the
+      story, the story was not ready to publish.
+    </div>
+  </main>
+
+  <footer>MorphBridge principles · 原理解释</footer>
+</body>
+</html>

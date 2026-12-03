@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MorphBridge — Bridging Morphology to Spatial Transcriptomics</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">MorphBridge</a>
+      <nav class="nav">
+        <a class="active" href="index.html">Home</a>
+        <a href="paper/index.html">Paper</a>
+        <a href="principles/index.html">Principles</a>
+        <a href="tutorial/index.html">Tutorial</a>
+        <a href="results/index.html">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Report · Methods · Benchmark</p>
+      <h1>MorphBridge</h1>
+      <p class="lead">
+        A discipline-first framework that connects H&amp;E morphology to spatial gene expression:
+        MorphGate gene selection, HistoBridge evaluation hygiene, and a light multi-scale predictor —
+        compared under the Wang et al. four-fold protocol against GHIST-spot and literature GHIST numbers.
+      </p>
+      <p class="meta">Style and sectioning follow the CellGemma report format · figures designed for web preview</p>
+      <div class="cta-row">
+        <a class="btn primary" href="paper/index.html">Read the paper</a>
+        <a class="btn" href="tutorial/index.html">Run the tutorial</a>
+        <a class="btn" href="results/index.html">Compare results</a>
+        <a class="btn" href="principles/index.html">Design principles</a>
+      </div>
+    </section>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Background</h3>
+        <p>Predicting RNA from H&amp;E is bounded by morphology–transcript coupling. MorphBridge makes that bound explicit instead of chasing all-gene means.</p>
+      </article>
+      <article class="card">
+        <h3>Design</h3>
+        <p>Image encoder + neighbor context + light heads, gated by MorphGate (τ = 0.10) and always reported next to a trivial mean baseline.</p>
+      </article>
+      <article class="card">
+        <h3>Results</h3>
+        <p>On HER2ST / cSCC under Wang 4-fold CV, MorphBridge-open beats MorphGate-open and local GHIST-spot; published Fu GHIST remains the literature reference.</p>
+      </article>
+      <article class="card">
+        <h3>Discussion</h3>
+        <p>Gating lowers all-gene PCC but restores honesty. Fair tables separate gated / open / trivial / literature columns.</p>
+      </article>
+    </div>
+
+    <figure>
+      <img src="assets/figures/fig1_overview.png" alt="MorphBridge overview figure" />
+      <figcaption><strong>Figure 1.</strong> MorphBridge pipeline: multi-scale H&amp;E features, light predictors, MorphGate gene discipline, and protocol-matched evaluation.</figcaption>
+    </figure>
+
+    <h2>What you can do here</h2>
+    <ul>
+      <li><a href="paper/index.html">Paper</a> — Background, Methods, Results, Discussion in CellGemma-like report structure.</li>
+      <li><a href="principles/index.html">Principles</a> — Why MorphGate, HistoBridge, Path2Space/HEiST ideas, and R<sub>max</sub> framing matter.</li>
+      <li><a href="tutorial/index.html">Tutorial</a> — Server-side reproduction steps for Wang folds and fair comparison.</li>
+      <li><a href="results/index.html">Results</a> — Tables and figures for HER2ST and cSCC.</li>
+    </ul>
+
+    <div class="note">
+      All heavy compute for this project is intended to run on the lab server
+      (<code class="inline">bzhang@10.13.8.200</code>). This site is the readable front end:
+      paper, principles, tutorial, and comparison tables.
+    </div>
+  </main>
+
+  <footer>
+    MorphBridge report site · CellGemma-inspired layout · local GitHub Pages preview via <code class="inline">docs/</code>
+  </footer>
+</body>
+</html>

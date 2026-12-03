@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MorphBridge Tutorial</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">MorphBridge</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../paper/index.html">Paper</a>
+        <a href="../principles/index.html">Principles</a>
+        <a class="active" href="index.html">Tutorial</a>
+        <a href="../results/index.html">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Tutorial · Server reproduction</p>
+      <h1>Run MorphBridge on the lab server</h1>
+      <p class="lead">
+        All heavy compute defaults to <code class="inline">bzhang@10.13.8.200</code>.
+        This tutorial walks through environment layout, Wang-fold comparison, and regenerating the report figures.
+      </p>
+    </section>
+
+    <h2>0. Prerequisites</h2>
+    <ul>
+      <li>SSH access with the lab ed25519 key.</li>
+      <li>Server paths under <code class="inline">/mnt/storage/bzhang/</code>.</li>
+      <li>Python env with torch / scanpy / sklearn as used by MorphGate &amp; HistoBridge.</li>
+    </ul>
+    <pre>ssh -i ~/.ssh/id_ed25519_256 bzhang@10.13.8.200
+cd /mnt/storage/bzhang</pre>
+
+    <h2>1. Layout on the server</h2>
+    <pre>/mnt/storage/bzhang/
+  morphgate/                 # MorphGate reference
+  AIVC/histobridge/          # HistoBridge Stage0–1 + trivial baseline
+  he-st-bench/
+    repos/                   # GHIST, Path2Space, DeepSpot, …
+    data/                    # HER2ST, cSCC, shared panels
+    weights/                 # encoders / foundation embeds
+    fair_compare/            # protocol-matched runners
+  morphbridge/               # this method (sync from local repos/morphbridge)</pre>
+
+    <h2>2. Protocol-matched comparison</h2>
+    <p>
+      The fair harness evaluates trivial, MorphGate, GHIST-spot, and MorphBridge under Wang 4-fold CV.
+      Gated and open tracks are written to JSON for the website tables.
+    </p>
+    <pre>cd /mnt/storage/bzhang/he-st-bench/fair_compare
+# example entry points (names may match your synced scripts)
+python compare_ghist.py --dataset HER2ST --folds wang4 --out morphbridge_vs_ghist.json
+python compare_ghist.py --dataset cSCC   --folds wang4 --out morphbridge_vs_ghist.json --append</pre>
+
+    <h2>3. MorphBridge iterate loop (local code → server)</h2>
+    <ol>
+      <li>Edit predictors / gates in the MorphBridge repo.</li>
+      <li>Sync to <code class="inline">/mnt/storage/bzhang/morphbridge</code>.</li>
+      <li>Re-run fair_compare; never trust a laptop GPU for final numbers.</li>
+      <li>Copy <code class="inline">morphbridge_vs_ghist.json</code> into this site’s <code class="inline">data/</code>.</li>
+      <li>Regenerate figures (below) and refresh Pages.</li>
+    </ol>
+
+    <h2>4. Regenerate website figures locally</h2>
+    <pre>cd morphbridge-site
+pip install matplotlib numpy
+python scripts/make_figures.py
+# preview
+python -m http.server 8080 --directory docs
+# open http://127.0.0.1:8080/</pre>
+
+    <h2>5. Gate fitting rule (do not skip)</h2>
+    <div class="note">
+      Fit MorphGate on a held-out <em>training</em> patient inside each fold — never on the test patient.
+      Threshold τ = 0.10. Report gated and open columns separately.
+    </div>
+
+    <h2>6. What “beating GHIST” means here</h2>
+    <ul>
+      <li><strong>Local win:</strong> MorphBridge-open &gt; GHIST-spot under Wang folds.</li>
+      <li><strong>Literature target:</strong> approach Fu et al. published HER2ST ~0.16 / ~0.27 without mixing columns.</li>
+      <li><strong>Honesty win:</strong> gated track still beats trivial and MorphGate gated.</li>
+    </ul>
+
+    <h2>7. GitHub Pages preview</h2>
+    <p>
+      This repository uses <code class="inline">/docs</code> as the Pages root. After push, enable Pages:
+      Settings → Pages → Deploy from branch → <code class="inline">main</code> / <code class="inline">docs</code>.
+      Then open <code class="inline">https://&lt;user&gt;.github.io/morphbridge/</code>.
+    </p>
+  </main>
+
+  <footer>MorphBridge tutorial · 可复现实验步骤</footer>
+</body>
+</html>

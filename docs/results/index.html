@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MorphBridge Results</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">MorphBridge</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../paper/index.html">Paper</a>
+        <a href="../principles/index.html">Principles</a>
+        <a href="../tutorial/index.html">Tutorial</a>
+        <a class="active" href="index.html">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">比较结果 · Fair comparison</p>
+      <h1>Protocol-matched results</h1>
+      <p class="lead">
+        Wang et al. 2025 four-fold patient-aware CV on HER2ST and cSCC.
+        Local methods share folds and gene panels; published Fu GHIST is literature-only.
+      </p>
+    </section>
+
+    <figure>
+      <img src="../assets/figures/fig2_results.png" alt="Main comparison" />
+      <figcaption><strong>Figure 2.</strong> Main comparison figure used in the paper page.</figcaption>
+    </figure>
+
+    <h2>HER2ST</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>All-gene PCC</th>
+          <th>SVG PCC</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Trivial mean</td><td class="num">0.0000</td><td class="num">0.0000</td><td>always present</td></tr>
+        <tr><td>MorphGate gated</td><td class="num">0.0246</td><td class="num">0.0736</td><td>τ = 0.10</td></tr>
+        <tr><td>MorphGate open</td><td class="num">0.0707</td><td class="num">0.1405</td><td>no zeroing</td></tr>
+        <tr><td>GHIST-spot (local)</td><td class="num">0.0435</td><td class="num">0.0629</td><td>Wang folds</td></tr>
+        <tr><td>MorphBridge gated</td><td class="num">0.0298</td><td class="num">0.1451</td><td>τ = 0.10</td></tr>
+        <tr class="best"><td>MorphBridge open</td><td class="num">0.0788</td><td class="num">0.2236</td><td>best local open</td></tr>
+        <tr><td>Fu et al. GHIST</td><td class="num">~0.16</td><td class="num">~0.27</td><td>published literature</td></tr>
+      </tbody>
+    </table>
+
+    <h2>cSCC</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>All-gene PCC</th>
+          <th>SVG PCC</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Trivial mean</td><td class="num">0.0000</td><td class="num">0.0000</td><td>always present</td></tr>
+        <tr><td>MorphGate gated</td><td class="num">0.0361</td><td class="num">0.0004</td><td>τ = 0.10</td></tr>
+        <tr><td>MorphGate open</td><td class="num">0.0993</td><td class="num">0.0384</td><td>no zeroing</td></tr>
+        <tr><td>GHIST-spot (local)</td><td class="num">0.0930</td><td class="num">0.0063</td><td>Wang folds</td></tr>
+        <tr><td>MorphBridge gated</td><td class="num">0.0549</td><td class="num">0.0543</td><td>τ = 0.10</td></tr>
+        <tr class="best"><td>MorphBridge open</td><td class="num">0.1398</td><td class="num">0.1854</td><td>best local open</td></tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <img src="../assets/figures/fig4_gate.png" alt="Gate effect" />
+      <figcaption><strong>Figure 4.</strong> Open vs gated MorphBridge — honesty costs all-gene mean.</figcaption>
+    </figure>
+
+    <h2>Takeaways</h2>
+    <ul>
+      <li>MorphBridge-open beats MorphGate-open and local GHIST-spot on both cohorts.</li>
+      <li>Gated scores remain above MorphGate gated on HER2ST SVG and cSCC all-gene.</li>
+      <li>Published Fu GHIST on HER2ST is still ahead — the iteration target, not a silent same-run claim.</li>
+    </ul>
+
+    <div class="note">
+      Raw JSON: <code class="inline">data/morphbridge_vs_ghist.json</code> in the repository root.
+      Regenerate plots with <code class="inline">python scripts/make_figures.py</code>.
+    </div>
+  </main>
+
+  <footer>MorphBridge results · 比较结果</footer>
+</body>
+</html>
