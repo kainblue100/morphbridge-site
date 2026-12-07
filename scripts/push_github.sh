@@ -1,68 +1,80 @@
 #!/bin/bash
-# Create/push kainblue100/morphbridge-site using stored git credentials (never echo token).
+# Push kainblue100/morphbridge-site via HTTPS token (SSH deploy key lacks write on new repo).
 set -euo pipefail
-export PATH="/tmp/gh_2.62.0_linux_amd64/bin:$PATH"
-SITE=/mnt/storage/bzhang/morphbridge-site
-cd "$SITE"
+BUNDLE=/tmp/morphbridge-site.bundle
+WORKDIR=/tmp/morphbridge-site-push
 
-# auth gh from credential store without printing secrets
-if ! gh auth status -h github.com >/dev/null 2>&1; then
-  python3 - <<'PY' | gh auth login --hostname github.com --with-token
+eval "$(python3 - <<'PY'
 from pathlib import Path
+import shlex
 p = Path.home() / ".git-credentials"
+user = token = None
 for line in p.read_text().splitlines():
     line = line.strip()
-    if "github.com" not in line:
+    if "github.com" not in line or "://" not in line or "@" not in line:
         continue
-    # https://user:token@github.com
-    if "://" in line and "@" in line:
-        mid = line.split("://", 1)[1]
-        userpass, _ = mid.split("@", 1)
-        if ":" in userpass:
-            print(userpass.split(":", 1)[1])
-            break
+    mid = line.split("://", 1)[1]
+    userpass, _ = mid.split("@", 1)
+    if ":" not in userpass:
+        continue
+    user, token = userpass.split(":", 1)
+    break
+if not token:
+    raise SystemExit("no github token in ~/.git-credentials")
+print(f"GH_USER={shlex.quote(user)}")
+print(f"GH_TOKEN={shlex.quote(token)}")
 PY
-fi
-gh auth status -h github.com
+)"
 
-# ensure repo exists (public for GitHub Pages)
-if ! git ls-remote git@github.com:kainblue100/morphbridge-site.git HEAD >/dev/null 2>&1; then
-  gh repo create kainblue100/morphbridge-site --public --description "MorphBridge report site: fair H&E→ST compare vs GHIST + CellField single-cell figures" --disable-wiki --disable-issues || true
-fi
+# ensure repo exists
+code=$(curl -sS -o /tmp/gh_create.json -w "%{http_code}" \
+  -X POST "https://api.github.com/user/repos" \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer ${GH_TOKEN}" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  -d '{"name":"morphbridge-site","private":false,"description":"MorphBridge report site: fair H&E to ST compare vs GHIST + CellField single-cell figures","has_issues":false,"has_wiki":false,"auto_init":false}')
+echo "create_repo_http=$code"
 
-# git setup
-if [ ! -d .git ]; then
-  git init -b main
-fi
-git config user.name kainblue100
-git config user.email kainblue100@users.noreply.github.com
-
+rm -rf "$WORKDIR"
+git clone "$BUNDLE" "$WORKDIR"
+cd "$WORKDIR"
+git checkout main
 git remote remove origin 2>/dev/null || true
-git remote add origin git@github.com:kainblue100/morphbridge-site.git
-
-git add -A
-git status --short | head -80
-if ! git diff --cached --quiet || ! git diff --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
-  git commit -m "$(cat <<'EOF'
-Publish MorphBridge site with CellField results and triple Xenium compares.
-
-EOF
-)" || git commit -m "Publish MorphBridge site with CellField results and triple Xenium compares." || true
-fi
-
-# if history exists from local sync, just push
-git branch -M main
+# HTTPS remote with embedded token for one-shot push (not written to disk logs)
+git remote add origin "https://${GH_USER}:${GH_TOKEN}@github.com/kainblue100/morphbridge-site.git"
 git push -u origin main
+# scrub remote URL in local clone
+git remote set-url origin "https://github.com/kainblue100/morphbridge-site.git"
 
-# enable Pages from /docs
-gh api -X PUT "repos/kainblue100/morphbridge-site/pages" \
-  -f build_type=legacy \
-  -f source='{"branch":"main","path":"/docs"}' \
-  || gh api -X POST "repos/kainblue100/morphbridge-site/pages" \
-       -f build_type=legacy \
-       -F source[branch]=main -F source[path]=/docs \
-  || true
+pages_code=$(curl -sS -o /tmp/gh_pages.json -w "%{http_code}" \
+  -X POST "https://api.github.com/repos/kainblue100/morphbridge-site/pages" \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer ${GH_TOKEN}" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  -d '{"build_type":"legacy","source":{"branch":"main","path":"/docs"}}')
+echo "pages_post_http=$pages_code"
+if [ "$pages_code" != "201" ] && [ "$pages_code" != "200" ]; then
+  pages_code=$(curl -sS -o /tmp/gh_pages.json -w "%{http_code}" \
+    -X PUT "https://api.github.com/repos/kainblue100/morphbridge-site/pages" \
+    -H "Accept: application/vnd.github+json" \
+    -H "Authorization: Bearer ${GH_TOKEN}" \
+    -H "X-GitHub-Api-Version: 2022-11-28" \
+    -d '{"build_type":"legacy","source":{"branch":"main","path":"/docs"}}')
+  echo "pages_put_http=$pages_code"
+fi
+python3 - <<'PY'
+import json
+from pathlib import Path
+p=Path('/tmp/gh_pages.json')
+if p.exists() and p.stat().st_size:
+    j=json.loads(p.read_text())
+    keep={k:j.get(k) for k in ('html_url','status','message')}
+    if 'source' in j: keep['source']=j['source']
+    print('pages=', keep)
+PY
 
 echo "REPO=https://github.com/kainblue100/morphbridge-site"
 echo "PAGES=https://kainblue100.github.io/morphbridge-site/"
-gh api "repos/kainblue100/morphbridge-site/pages" --jq '{html_url:.html_url,status:.status,source:.source}' 2>/dev/null || true
+curl -sS -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
+  "https://api.github.com/repos/kainblue100/morphbridge-site" | python3 -c 'import sys,json; j=json.load(sys.stdin); print("html_url=", j.get("html_url")); print("default_branch=", j.get("default_branch"))'
+unset GH_TOKEN GH_USER

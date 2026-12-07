@@ -21,7 +21,8 @@ Top-right **EN / 中文** toggles the full site. Preference is stored in `localS
 | [Results](docs/results/index.html) | Fair comparison tables |
 | [UMAP / Labels](docs/compare/index.html) | Expression UMAP + H&E tissue labels |
 
-GitHub Pages: set **Settings → Pages → Deploy from branch → `main` / `/docs`**.
+**GitHub:** [kainblue100/morphbridge-site](https://github.com/kainblue100/morphbridge-site)  
+**Pages:** [https://kainblue100.github.io/morphbridge-site/](https://kainblue100.github.io/morphbridge-site/) (`main` / `/docs`)
 
 ## Headline numbers (Wang 4-fold)
 

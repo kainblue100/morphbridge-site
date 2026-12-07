@@ -1,0 +1,108 @@
+{
+  "protocol": "whole-sample holdout; neighbor-augmented UNI; CT-first then residual; prototypes from train markers",
+  "train_samples": [
+    "Xenium_LUAD_No14",
+    "Xenium_LUAD_No16",
+    "Xenium_LUAD_No2",
+    "Xenium_LUAD_No3",
+    "Xenium_TSU-20",
+    "Xenium_TSU-21",
+    "Xenium_TSU-23",
+    "Xenium_TSU-24",
+    "Xenium_TSU-25",
+    "Xenium_TSU-27",
+    "Xenium_TSU-28",
+    "Xenium_TSU-30",
+    "Xenium_TSU-33",
+    "Xenium_TSU-35",
+    "Xenium_TSU-36"
+  ],
+  "holdout_samples": [
+    "Xenium_LUAD_No17",
+    "Xenium_TSU-41"
+  ],
+  "n_train": 299953,
+  "n_test": 39999,
+  "common_genes": 363,
+  "logreg_test_acc": 0.14137853446336157,
+  "logreg_test_macro_f1": 0.12423374809614596,
+  "celltype_accuracy": 0.1573539338483462,
+  "celltype_macro_f1": 0.1260781871686482,
+  "pcc_mean": 0.07201411541271507,
+  "pcc_median": 0.041336440352675675,
+  "svg50_pcc": 0.15437403688508042,
+  "prior_only_pcc_mean": 0.04246171113541837,
+  "prior_only_svg50_pcc": 0.13516246801020415,
+  "svg50_genes": [
+    "SFTPB",
+    "NAPSA",
+    "SCGB3A2",
+    "HOPX",
+    "SDC4",
+    "MALL",
+    "VIM",
+    "PTP4A1",
+    "C16orf89",
+    "SPARC",
+    "LGALS3BP",
+    "APOE"
+  ],
+  "per_sample": {
+    "Xenium_LUAD_No17": {
+      "n": 20000,
+      "pcc_mean": 0.03054736146548716,
+      "svg50_pcc": 0.07981493335768983,
+      "accuracy": 0.1503,
+      "macro_f1": 0.10464146256353905
+    },
+    "Xenium_TSU-41": {
+      "n": 19999,
+      "pcc_mean": 0.04801597974084362,
+      "svg50_pcc": 0.0983653219210473,
+      "accuracy": 0.16440822041102054,
+      "macro_f1": 0.11544345279910018
+    }
+  },
+  "true_counts": {
+    "Alveolar epi": 8628,
+    "Club/ciliated": 2193,
+    "T cell": 3954,
+    "B cell": 3579,
+    "Myeloid": 4404,
+    "Mast": 3303,
+    "Fibroblast": 6344,
+    "Endothelial": 5725,
+    "NK": 1869
+  },
+  "pred_counts": {
+    "Alveolar epi": 5239,
+    "Club/ciliated": 842,
+    "T cell": 4248,
+    "B cell": 6239,
+    "Myeloid": 2961,
+    "Mast": 1008,
+    "Fibroblast": 9547,
+    "Endothelial": 2067,
+    "NK": 7848
+  },
+  "published_ghist": {
+    "spot_pcc": 0.16,
+    "spot_svg": 0.27,
+    "celltype_acc": 0.66,
+    "top_svg_pcc": 0.7
+  },
+  "previous_xenium_uni_inslide": {
+    "pcc_mean": 0.0984,
+    "annotation_agreement": 0.22
+  },
+  "inslide_ct_upper_bound_No16": {
+    "accuracy": 0.23866666666666667,
+    "macro_f1": 0.2236176558118418,
+    "n_train": 14000,
+    "n_test": 6000
+  },
+  "holdout_direct_expr_pcc_mean": 0.07484592595228666,
+  "holdout_direct_expr_pcc_median": 0.04857297210875097,
+  "holdout_direct_expr_svg50_pcc": 0.16474140885504235,
+  "diagnosis": "Frozen UNI(+neighbor) cannot recover marker types under sample holdout (logreg~0.14, NN~0.16). In-slide CT upper bound reported separately. Direct expr residual without type prior is the better expression path with current features."
+}

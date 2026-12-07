@@ -76,19 +76,36 @@
         <tr>
           <th><span data-lang="en">Method</span><span data-lang="zh">方法</span></th>
           <th>PCC mean</th>
-          <th>PCC median</th>
-          <th><span data-lang="en">Annot. agree vs truth</span><span data-lang="zh">注释一致率</span></th>
+          <th>SVG50</th>
+          <th><span data-lang="en">CT acc / macro-F1</span><span data-lang="zh">类型准确率 / 宏F1</span></th>
           <th><span data-lang="en">Notes</span><span data-lang="zh">备注</span></th>
         </tr>
       </thead>
       <tbody>
-        <tr class="best"><td>CellField UNI (full)</td><td class="num">0.098</td><td class="num">0.033</td><td class="num">0.220</td><td>41,207 cells · 541 genes · 15% hold-out</td></tr>
-        <tr><td>GHIST-style multitask (UNI)</td><td class="num">0.076</td><td class="num">—</td><td class="num">0.239</td><td><span data-lang="en">same features/split; not official GHIST</span><span data-lang="zh">同特征/划分；非官方 GHIST</span></td></tr>
-        <tr><td>Published GHIST (lit.)</td><td class="num">—</td><td class="num">—</td><td class="num">~0.66 CT acc</td><td><span data-lang="en">no cell expr maps for this sample</span><span data-lang="zh">本样本无细胞表达预测图</span></td></tr>
+        <tr><td>CellField UNI (in-slide 15%)</td><td class="num">0.098</td><td class="num">—</td><td class="num">0.220 agree</td><td>No16 only · 541 genes</td></tr>
+        <tr class="best"><td>Holdout: type prior + residual</td><td class="num">0.072</td><td class="num">0.154</td><td class="num">0.157 / 0.126</td><td>15 train / 2 held-out slides · 363 genes</td></tr>
+        <tr><td>Holdout: direct expr (no type)</td><td class="num">0.075</td><td class="num">0.165</td><td class="num">—</td><td>same split; neighbor-augmented UNI</td></tr>
+        <tr><td>In-slide CT upper bound (No16)</td><td class="num">—</td><td class="num">—</td><td class="num">0.239 / 0.224</td><td><span data-lang="en">UNI morphology ceiling for marker types</span><span data-lang="zh">UNI 形态对 marker 类型的片内上限</span></td></tr>
+        <tr><td>Published GHIST (lit.)</td><td class="num">—</td><td class="num">~0.70 top-SVG</td><td class="num">~0.66 CT</td><td><span data-lang="en">literature; different protocol</span><span data-lang="zh">文献；协议不同</span></td></tr>
       </tbody>
     </table>
-    <p data-lang="en">Triple UMAP / H&amp;E overlays: <a href="../compare/index.html">UMAP / Labels</a>.</p>
-    <p data-lang="zh">三栏 UMAP / H&amp;E 叠加：<a href="../compare/index.html">UMAP / 标注</a>。</p>
+    <p data-lang="en">
+      Bottleneck: frozen UNI (+neighbor) recovers marker types poorly even in-slide (~0.24).
+      Sample-holdout CT stays ~0.16; expression gains come mainly from direct residual, not the type prior.
+      JSON: <code class="inline">docs/assets/xenium_holdout_summary.json</code>.
+    </p>
+    <p data-lang="zh">
+      瓶颈：冻结 UNI（加邻域）连片内也很难恢复 marker 类型（约 0.24）。
+      整例留出类型准确率约 0.16；表达提升主要来自直接残差，不是类型先验。
+      JSON：<code class="inline">docs/assets/xenium_holdout_summary.json</code>。
+    </p>
+    <figure>
+      <img src="../assets/figures/fig_xenium_holdout_confusion.png" alt="Holdout confusion" />
+      <figcaption data-lang="en"><strong>Figure D.</strong> Held-out confusion: measured marker type vs H&amp;E/UNI prediction.</figcaption>
+      <figcaption data-lang="zh"><strong>图 D。</strong> 留出样本混淆矩阵：实测 marker 类型 vs H&amp;E/UNI 预测。</figcaption>
+    </figure>
+    <p data-lang="en">Earlier in-slide UMAP / H&amp;E overlays: <a href="../compare/index.html">UMAP / Labels</a>.</p>
+    <p data-lang="zh">更早的片内 UMAP / H&amp;E 叠加：<a href="../compare/index.html">UMAP / 标注</a>。</p>
     <figure>
       <img src="../assets/figures/fig_umap_triple.png" alt="UMAP triple" />
       <figcaption data-lang="en"><strong>Figure B.</strong> Truth · CellField · GHIST-style expression UMAP.</figcaption>
@@ -180,13 +197,13 @@
     <ul data-lang="en">
       <li>MorphBridge-X open (0.094 / 0.247) stayed below published GHIST; CellField DenseNet spot-as-node clears both (0.210 / 0.273).</li>
       <li>CellField CTransPath raises PCC to 0.239 but drops SVG to 0.192; fold2 remains negative — variance still the risk.</li>
-      <li>Xenium UNI CellField mean PCC 0.098 beats our GHIST-style multitask (0.076); official GHIST cell maps for this sample are still missing.</li>
+      <li>Xenium sample-holdout (15/2 slides) CT acc ~0.16 and PCC ~0.07–0.08: frozen UNI cannot yet match GHIST cell-type (~0.66) or top-SVG (~0.70).</li>
       <li>Spatial figures: <a href="../compare/index.html">UMAP / Labels</a> · redesign notes: <a href="../gap/index.html">Gap</a>.</li>
     </ul>
     <ul data-lang="zh">
       <li>MorphBridge-X 开放轨（0.094 / 0.247）未超发表 GHIST；CellField DenseNet spot 代理两侧都越过（0.210 / 0.273）。</li>
       <li>CellField CTransPath 把 PCC 提到 0.239，但 SVG 降到 0.192；fold2 仍为负——折方差仍是风险。</li>
-      <li>Xenium UNI CellField 均值 PCC 0.098 高于本机 GHIST 式多任务（0.076）；该样本仍缺官方 GHIST 细胞表达图。</li>
+      <li>Xenium 整例留出（15/2）类型准确率约 0.16、PCC 约 0.07–0.08：冻结 UNI 尚未达到 GHIST 细胞类型（~0.66）或 top-SVG（~0.70）。</li>
       <li>空间图：<a href="../compare/index.html">UMAP / 标注</a> · 重设计说明：<a href="../gap/index.html">差距</a>。</li>
     </ul>
 
