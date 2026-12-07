@@ -1,0 +1,47 @@
+{
+  "n_cells": 41207,
+  "n_genes": 541,
+  "pcc_cellfield_mean": 0.1027330985998757,
+  "pcc_ghist_style_mean": 0.07591627944796303,
+  "agreement_cf_vs_gt": 0.2198655568228699,
+  "agreement_ghist_vs_gt": 0.23949814351930498,
+  "gt_counts": {
+    "Alveolar epi": 5773,
+    "Club/ciliated": 2954,
+    "T cell": 5767,
+    "B cell": 6022,
+    "Myeloid": 3683,
+    "Mast": 1147,
+    "Fibroblast": 9720,
+    "Endothelial": 5308,
+    "NK": 833
+  },
+  "cellfield_counts": {
+    "Alveolar epi": 9245,
+    "Club/ciliated": 1961,
+    "T cell": 1001,
+    "B cell": 5372,
+    "Myeloid": 3559,
+    "Mast": 3629,
+    "Fibroblast": 5308,
+    "Endothelial": 2890,
+    "NK": 8242
+  },
+  "ghist_style_counts": {
+    "Alveolar epi": 7562,
+    "Club/ciliated": 2871,
+    "T cell": 2925,
+    "B cell": 6644,
+    "Myeloid": 4829,
+    "Mast": 4808,
+    "Fibroblast": 3969,
+    "Endothelial": 3895,
+    "NK": 3704
+  },
+  "ghist_note": "GHIST-style = pointwise multitask MLP on UNI (expr+CT+neigh); not official GHIST weights",
+  "published_ghist": {
+    "spot_pcc": 0.16,
+    "spot_svg": 0.27,
+    "cell_type_acc": 0.66
+  }
+}

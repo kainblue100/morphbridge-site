@@ -1,0 +1,36 @@
+{
+  "updated": "2026-12-07",
+  "published_ghist": {"pcc_mean": 0.16, "svg_pcc": 0.27, "hvg_pcc": 0.20},
+  "morphbridge_x_ctranspath_open": {"pcc_mean": 0.0944, "svg_pcc": 0.2473},
+  "cellfield_her2st_v4_densenet_spot_as_node": {
+    "pcc_mean": 0.2096,
+    "svg_pcc": 0.2732,
+    "hvg_pcc": 0.1998,
+    "per_fold_pcc": [0.4660, 0.1356, -0.0252, 0.2621],
+    "caveat": "spot-as-node; high fold variance"
+  },
+  "her2st_ctrans": {
+    "pcc_mean": 0.2391,
+    "svg_pcc": 0.1922,
+    "hvg_pcc": 0.1638,
+    "per_fold_pcc": [0.4827, 0.2691, -0.0458, 0.2506],
+    "note": "Wang 4-fold; CTransPath 768-d; spot-as-node; 120 epochs"
+  },
+  "xenium_uni": {
+    "pcc_mean": 0.0984,
+    "pcc_median": 0.0331,
+    "pcc_gt_0.1_genes": "180/541",
+    "note": "true single-cell 15% hold-out; UNI 1024-d; no same-run GHIST yet"
+  },
+  "status": {
+    "morphbridge_x": "done_below_ghist",
+    "her2st_ctrans": "done",
+    "xenium_uni_full": "done",
+    "official_ghist_same_run": "partial",
+    "true_cell_graph_hovernet": "pending"
+  },
+  "verdict": {
+    "spot_vs_published_ghist": "DenseNet CellField clears 0.16/0.27; CTransPath clears PCC (0.239) but misses SVG (0.192)",
+    "single_cell": "Xenium UNI mean PCC 0.098; need same-machine GHIST cell-level baseline to claim win"
+  }
+}

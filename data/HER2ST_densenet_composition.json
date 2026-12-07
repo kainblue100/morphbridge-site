@@ -1,0 +1,39 @@
+{
+  "method": "MorphBridge-X/densenet+composition",
+  "HER2ST": {
+    "pcc_mean": 0.0663,
+    "svg_pcc": 0.1927,
+    "hvg_pcc": 0.1022,
+    "ssim_mean": 0.0475,
+    "choices": [
+      {
+        "fold": 0,
+        "recipe": "ridge",
+        "val_pcc": 0.0727613149382912
+      },
+      {
+        "fold": 1,
+        "recipe": "knn",
+        "val_pcc": 0.033128504119987134
+      },
+      {
+        "fold": 2,
+        "recipe": "blend",
+        "val_pcc": 0.12967537273166174
+      },
+      {
+        "fold": 3,
+        "recipe": "blend",
+        "val_pcc": 0.14314455086663908
+      }
+    ],
+    "beats_published_ghist": {
+      "pcc": false,
+      "svg_pcc": false
+    }
+  },
+  "published_ghist": {
+    "pcc": 0.16,
+    "svg_pcc": 0.27
+  }
+}

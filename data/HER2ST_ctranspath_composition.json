@@ -1,0 +1,10 @@
+{
+  "method": "MorphBridge-X/ctranspath_composition",
+  "HER2ST": {
+    "pcc_mean": 0.0683,
+    "svg_pcc": 0.1666,
+    "hvg_pcc": 0.0879,
+    "note": "image-only composition + CTransPath; does not beat CTransPath open alone"
+  },
+  "published_ghist": {"pcc": 0.16, "svg_pcc": 0.27}
+}

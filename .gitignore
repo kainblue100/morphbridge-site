@@ -5,3 +5,7 @@ __pycache__/
 venv/
 *.egg-info/
 .ipynb_checkpoints/
+.gh-auth-*.txt
+*.log partial.txt
+data/*partial*
+data/*.log*

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-title-en="MorphBridge — Gap analysis & redesign" data-title-zh="MorphBridge — 差距分析与重设计">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MorphBridge — Gap analysis</title>
+  <link rel="stylesheet" href="../assets/styles.css?v=2" />
+  <script src="../assets/i18n.js?v=2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">MorphBridge</a>
+      <div class="topbar-right">
+        <nav class="nav">
+          <a href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
+          <a href="../paper/index.html"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
+          <a href="../principles/index.html"><span data-lang="en">Principles</span><span data-lang="zh">原理</span></a>
+          <a href="../tutorial/index.html"><span data-lang="en">Tutorial</span><span data-lang="zh">教程</span></a>
+          <a href="../results/index.html"><span data-lang="en">Results</span><span data-lang="zh">结果</span></a>
+          <a href="../compare/index.html"><span data-lang="en">UMAP / Labels</span><span data-lang="zh">UMAP / 标注</span></a>
+          <a class="active" href="index.html"><span data-lang="en">Gap / Redesign</span><span data-lang="zh">差距 / 重设计</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow" data-lang="en">Diagnosis · MorphBridge-X</p>
+      <p class="eyebrow" data-lang="zh">诊断 · MorphBridge-X 重设计</p>
+      <h1 data-lang="en">Why we trail published GHIST — and how to close it</h1>
+      <h1 data-lang="zh">为何落后于已发表 GHIST —— 以及如何补上差距</h1>
+      <p class="lead" data-lang="en">
+        MorphBridge-X CTransPath open reaches 0.094 / 0.247 on HER2ST (ResNet baseline 0.079 / 0.224);
+        published Fu GHIST reports ~0.16 / ~0.27. Remaining gap is mostly <em>cell-level multitask modeling</em>.
+      </p>
+      <p class="lead" data-lang="zh">
+        MorphBridge-X CTransPath 开放轨在 HER2ST 上为 0.094 / 0.247（ResNet 基线 0.079 / 0.224）；
+        已发表 Fu GHIST 约为 0.16 / 0.27。剩余差距主要来自<em>细胞级多任务建模</em>。
+      </p>
+    </section>
+
+    <h2 data-lang="en">Numbers at a glance</h2>
+    <h2 data-lang="zh">数字一览</h2>
+    <table>
+      <thead>
+        <tr>
+          <th><span data-lang="en">Arm</span><span data-lang="zh">方法</span></th>
+          <th>PCC</th>
+          <th>SVG</th>
+          <th><span data-lang="en">What it is</span><span data-lang="zh">实质</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>MorphBridge-open</td><td class="num">0.079</td><td class="num">0.224</td><td><span data-lang="en">ResNet-18 + light head</span><span data-lang="zh">ResNet-18 + 轻量头</span></td></tr>
+        <tr class="best"><td>MorphBridge-X CTransPath open</td><td class="num">0.094</td><td class="num">0.247</td><td><span data-lang="en">CTransPath open (P1)</span><span data-lang="zh">CTransPath 开放轨（P1）</span></td></tr>
+        <tr><td>MorphBridge-X densenet open</td><td class="num">0.084</td><td class="num">0.244</td><td><span data-lang="en">DenseNet121 open</span><span data-lang="zh">DenseNet121 开放轨</span></td></tr>
+        <tr><td>Local GHIST-spot</td><td class="num">0.043</td><td class="num">0.063</td><td><span data-lang="en">6-program surrogate</span><span data-lang="zh">6 程序替代模型</span></td></tr>
+        <tr><td>Published GHIST</td><td class="num">~0.16</td><td class="num">~0.27</td><td><span data-lang="en">UNet3+ multitask network</span><span data-lang="zh">UNet3+ 多任务网络</span></td></tr>
+        <tr class="best"><td>CellField HER2ST v4 (DenseNet spot-as-node)</td><td class="num">0.210</td><td class="num">0.273</td><td><span data-lang="en">graph + flow matching (fold-macro; fold2 fragile)</span><span data-lang="zh">图 + 流匹配（折平均；fold2 脆弱）</span></td></tr>
+      </tbody>
+    </table>
+    <p data-lang="en"><strong>MorphBridge-X still trails GHIST by ≈ +0.07 PCC</strong>. CellField-style graph + flow matching already clears published spot numbers on HER2ST (caveat: spot-as-node, high fold variance). Next target is <em>true single-cell</em> on Xenium.</p>
+    <p data-lang="zh"><strong>MorphBridge-X 仍落后 GHIST 约 +0.07 PCC</strong>。CellField 式细胞图 + 流匹配已在 HER2ST 上越过发表 spot 数字（注意：spot 代理节点、折方差大）。下一目标是 Xenium 上的<em>真单细胞</em>。</p>
+
+    <h2 data-lang="en">Root causes (ranked)</h2>
+    <h2 data-lang="zh">根因（按重要性）</h2>
+
+    <article class="card">
+      <h3 data-lang="en">1. Wrong opponent in the local table</h3>
+      <h3 data-lang="zh">1. 本地表里的对手不是论文模型</h3>
+      <p data-lang="en">
+        Local GHIST-spot = k-means expression programs + ridge on H&amp;E features.
+        Published GHIST = UNet 3+ nuclei segmentation, cell-type / neighborhood / expression heads,
+        cross-attention, and optional unpaired scRNA avgexp priors — then aggregated to spots.
+      </p>
+      <p data-lang="zh">
+        本地 GHIST-spot = 表达程序 k-means + H&amp;E 特征上的 ridge。
+        论文 GHIST = UNet 3+ 核分割，细胞类型 / 邻域 / 表达多头、交叉注意力，以及可选的非配对 scRNA avgexp 先验，再聚合到 spot。
+      </p>
+    </article>
+
+    <article class="card">
+      <h3 data-lang="en">2. Spot tiles miss cell-field biology</h3>
+      <h3 data-lang="zh">2. Spot 切块看不到细胞场</h3>
+      <p data-lang="en">
+        Many SVGs (immune / IG / stroma) are composition-driven. Without nuclei instances and local cell-type histograms, SVG PCC saturates near ~0.22.
+      </p>
+      <p data-lang="zh">
+        许多 SVG（免疫 / 免疫球蛋白 / 间质）由组成驱动。没有细胞核实例与局部细胞类型直方图，SVG PCC 容易卡在 ~0.22。
+      </p>
+    </article>
+
+    <article class="card">
+      <h3 data-lang="en">3. No molecular prior</h3>
+      <h3 data-lang="zh">3. 缺少分子先验</h3>
+      <p data-lang="en">GHIST can pull predictions toward cell-type reference expression. MorphBridge predicts from images alone.</p>
+      <p data-lang="zh">GHIST 可把预测拉向细胞类型参考表达谱；MorphBridge 仅从图像预测。</p>
+    </article>
+
+    <article class="card">
+      <h3 data-lang="en">4. Shallow decoder vs multitask interactions</h3>
+      <h3 data-lang="zh">4. 浅层解码 vs 多任务耦合</h3>
+      <p data-lang="en">Ridge / kNN / prototype cannot learn cell-type ↔ neighborhood ↔ expression constraints that GHIST encodes with losses.</p>
+      <p data-lang="zh">Ridge / kNN / 原型无法学习 GHIST 用损失编码的「细胞类型 ↔ 邻域 ↔ 表达」约束。</p>
+    </article>
+
+    <article class="card">
+      <h3 data-lang="en">5. Weaker encoder + no end-to-end training</h3>
+      <h3 data-lang="zh">5. 编码器更弱 + 未端到端训练</h3>
+      <p data-lang="en">ImageNet ResNet-18 ≪ pathology foundation models and ≪ a task-trained UNet3+. MorphBridge freezes the encoder.</p>
+      <p data-lang="zh">ImageNet ResNet-18 远弱于病理基础模型与任务训练的 UNet3+；MorphBridge 还冻结了编码器。</p>
+    </article>
+
+    <h2 data-lang="en">MorphBridge-X redesign</h2>
+    <h2 data-lang="zh">MorphBridge-X 重设计</h2>
+    <p data-lang="en">Keep MorphGate / trivial baseline / Wang folds. Absorb GHIST’s mechanisms.</p>
+    <p data-lang="zh">保留 MorphGate / 平凡基线 / Wang 折。吸收 GHIST 的关键机制。</p>
+    <pre>H&E FOV
+  ├─ Foundation encoder (UNI / CTransPath / DenseNet)     [P1]
+  ├─ Nuclei branch → morph + soft CT + composition        [P2]
+  ├─ scRNA avgexp prior (optional)                        [P3]
+  └─ Cross-attn fusion head (gene queries)                [P4]
+       + multitask losses (expr / CT / neighb)            [P5]
+  -> MorphGate τ=0.10 + separate tracks
+  -> compare vs official GHIST same-run                   [P0]</pre>
+
+    <h2 data-lang="en">Work packages</h2>
+    <h2 data-lang="zh">工作包</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th><span data-lang="en">Change</span><span data-lang="zh">改动</span></th>
+          <th><span data-lang="en">Expected lift</span><span data-lang="zh">预期提升</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>P0</td><td><span data-lang="en">Fair-run official GHIST</span><span data-lang="zh">同协议重跑官方 GHIST</span></td><td><span data-lang="en">true target</span><span data-lang="zh">锁定真实目标</span></td></tr>
+        <tr><td>P1</td><td><span data-lang="en">Foundation / DenseNet embeds</span><span data-lang="zh">基础模型 / DenseNet 嵌入</span></td><td>+0.01–0.03 PCC</td></tr>
+        <tr><td>P2</td><td><span data-lang="en">Nuclei + composition features</span><span data-lang="zh">核与组成特征</span></td><td>+0.02–0.04 SVG</td></tr>
+        <tr><td>P3</td><td><span data-lang="en">scRNA avgexp mixture</span><span data-lang="zh">scRNA avgexp 混合</span></td><td>+0.02–0.05 PCC</td></tr>
+        <tr><td>P4–P5</td><td><span data-lang="en">Cross-attn + multitask loss</span><span data-lang="zh">交叉注意力 + 多任务损失</span></td><td>+0.02–0.04 PCC</td></tr>
+      </tbody>
+    </table>
+
+    <h2 data-lang="en">Success criteria</h2>
+    <h2 data-lang="zh">成功标准</h2>
+    <ul data-lang="en">
+      <li><strong>S1</strong> Official GHIST same-run number locked.</li>
+      <li><strong>S2</strong> MorphBridge-X open &gt; MorphBridge-open and local surrogates.</li>
+      <li><strong>S3</strong> Match published 0.16 <em>or</em> same-run official GHIST (honest target).</li>
+      <li><strong>S4</strong> Gated track still beats trivial; tracks stay separate.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li><strong>S1</strong> 锁定官方 GHIST 同次运行数字。</li>
+      <li><strong>S2</strong> MorphBridge-X open 超过现 MorphBridge-open 与本地替代。</li>
+      <li><strong>S3</strong> 达到发表 0.16 <em>或</em> 同次官方 GHIST（以诚实目标为准）。</li>
+      <li><strong>S4</strong> 门控轨仍高于平凡基线；轨道保持分离。</li>
+    </ul>
+
+    <h2 data-lang="en">Live server runs (in progress)</h2>
+    <h2 data-lang="zh">服务器实跑（进行中）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th><span data-lang="en">Status</span><span data-lang="zh">状态</span></th>
+          <th><span data-lang="en">Notes</span><span data-lang="zh">备注</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>P0</td><td><span data-lang="en">partial</span><span data-lang="zh">部分完成</span></td><td>official-lite e20 fold-macro≈0.099; Hover-Net mats for A1–A5+ running remaining slides</td></tr>
+        <tr><td>P1</td><td><span data-lang="en">done</span><span data-lang="zh">完成</span></td><td>CTransPath open 0.094 / SVG 0.247 (best); DenseNet 0.084 / 0.244</td></tr>
+        <tr><td>P2</td><td><span data-lang="en">done + nuclei</span><span data-lang="zh">完成 + 核特征</span></td><td>image-only composition done; Hover-Net nuclei composition for A1–A3</td></tr>
+        <tr><td>P3–P5</td><td><span data-lang="en">done</span><span data-lang="zh">完成</span></td><td>residual fusion fold-macro 0.075 (below foundation open)</td></tr>
+        <tr><td>CF1</td><td><span data-lang="en">done</span><span data-lang="zh">完成</span></td><td>CTransPath fold-macro PCC 0.239 / SVG 0.192; DenseNet v4 0.210 / 0.273</td></tr>
+        <tr><td>CF2</td><td><span data-lang="en">done</span><span data-lang="zh">完成</span></td><td>Xenium UNI full PCC 0.098; triple UMAP/H&amp;E on Results + Compare pages</td></tr>
+      </tbody>
+    </table>
+    <p data-lang="en">Important: pooled-spot PCC underestimates Wang-style fold-macro means when patient batch effects are strong. We now report both.</p>
+    <p data-lang="zh">注意：患者批次效应强时，全 spot 池化 PCC 会低估 Wang 风格的折平均。现同时报告两者。</p>
+
+    <h2 data-lang="en">CellField plan (beat GHIST at cell level)</h2>
+    <h2 data-lang="zh">CellField 方案（单细胞层面超越 GHIST）</h2>
+    <p data-lang="en">
+      MorphBridge-X finished below published GHIST, so we absorb
+      <a href="https://kainblue100.github.io/CellField/">CellField</a>
+      plus DeepSpot2Cell / sCellST / CELLO / STFlow / Hist2Cell:
+      pathology foundation embeds → cell (or spot) graph message passing →
+      conditional flow matching + multitask CT/neighborhood heads.
+    </p>
+    <p data-lang="zh">
+      MorphBridge-X 未超过发表 GHIST，因此吸收
+      <a href="https://kainblue100.github.io/CellField/">CellField</a>
+      与 DeepSpot2Cell / sCellST / CELLO / STFlow / Hist2Cell：
+      病理基础模型嵌入 → 细胞（或 spot）图消息传递 →
+      条件流匹配 + 细胞类型/邻域多任务头。
+    </p>
+    <pre>H&E
+  → nuclei (Hover-Net) or spot proxy nodes
+  → foundation cell/spot embeds (CTransPath / UNI)
+  → kNN cell graph (within-slide only)
+  → GraphSAGE + CT / neighborhood heads
+  → flow-matching velocity + regression residual
+  → Wang folds (HER2ST) / hold-out cells (Xenium)</pre>
+    <ul data-lang="en">
+      <li><strong>S2 spot:</strong> HER2ST Wang fold-macro PCC &gt; 0.16 and SVG &gt; 0.27 (CellField DenseNet v4 already 0.210 / 0.273).</li>
+      <li><strong>S3 cell:</strong> Xenium LUAD test-cell per-gene PCC ≥ same-machine GHIST.</li>
+      <li><strong>S5 honest:</strong> do not label spot-as-node as single-cell; report fold variance.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li><strong>S2 spot：</strong> HER2ST Wang 折平均 PCC &gt; 0.16 且 SVG &gt; 0.27（DenseNet v4 已达 0.210 / 0.273）。</li>
+      <li><strong>S3 单细胞：</strong> Xenium LUAD 测试细胞 per-gene PCC ≥ 同机 GHIST。</li>
+      <li><strong>S5 诚实：</strong> 不把 spot 代理节点标成真单细胞；报告折方差。</li>
+    </ul>
+
+    <div class="note" data-lang="en">
+      Full write-up: <code class="inline">data/GAP_ANALYSIS_AND_REDESIGN.md</code>,
+      <code class="inline">data/CELLFIELD_PLAN.md</code>.
+      Artifacts: <code class="inline">/mnt/storage/bzhang/morphgate/results/morphbridge_x/</code>,
+      <code class="inline">/mnt/storage/bzhang/morphgate/results/cellfield/</code>.
+    </div>
+    <div class="note" data-lang="zh">
+      完整文稿：<code class="inline">data/GAP_ANALYSIS_AND_REDESIGN.md</code>，
+      <code class="inline">data/CELLFIELD_PLAN.md</code>。
+      产物目录：<code class="inline">/mnt/storage/bzhang/morphgate/results/morphbridge_x/</code>，
+      <code class="inline">/mnt/storage/bzhang/morphgate/results/cellfield/</code>。
+    </div>
+  </main>
+
+  <footer>
+    <span data-lang="en">MorphBridge-X gap analysis</span>
+    <span data-lang="zh">MorphBridge-X 差距分析与重设计</span>
+  </footer>
+</body>
+</html>

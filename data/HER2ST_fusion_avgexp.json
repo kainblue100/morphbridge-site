@@ -1,0 +1,37 @@
+{
+  "method": "MorphBridge-X/fusion",
+  "use_avgexp": true,
+  "epochs": 50,
+  "pcc_mean": 0.04420090820279862,
+  "svg_pcc": 0.04347860384732485,
+  "folds": [
+    {
+      "fold": 0,
+      "val_pcc": 0.07410432523832758,
+      "test_pcc": 0.22624695664212394
+    },
+    {
+      "fold": 1,
+      "val_pcc": 0.023422357109379007,
+      "test_pcc": 0.08012108883900093
+    },
+    {
+      "fold": 2,
+      "val_pcc": 0.13235454879558214,
+      "test_pcc": 0.011876976978052133
+    },
+    {
+      "fold": 3,
+      "val_pcc": 0.1741503574864666,
+      "test_pcc": 0.09962432572515614
+    }
+  ],
+  "published_ghist": {
+    "pcc": 0.16,
+    "svg_pcc": 0.27
+  },
+  "beats_published": {
+    "pcc": false,
+    "svg_pcc": false
+  }
+}

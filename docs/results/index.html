@@ -1,99 +1,210 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-en="MorphBridge Results" data-title-zh="MorphBridge 结果">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MorphBridge Results</title>
-  <link rel="stylesheet" href="../assets/styles.css" />
+  <link rel="stylesheet" href="../assets/styles.css?v=3" />
+  <script src="../assets/i18n.js?v=2"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="../index.html">MorphBridge</a>
-      <nav class="nav">
-        <a href="../index.html">Home</a>
-        <a href="../paper/index.html">Paper</a>
-        <a href="../principles/index.html">Principles</a>
-        <a href="../tutorial/index.html">Tutorial</a>
-        <a class="active" href="index.html">Results</a>
-      </nav>
+      <div class="topbar-right">
+        <nav class="nav">
+          <a href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
+          <a href="../paper/index.html"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
+          <a href="../principles/index.html"><span data-lang="en">Principles</span><span data-lang="zh">原理</span></a>
+          <a href="../tutorial/index.html"><span data-lang="en">Tutorial</span><span data-lang="zh">教程</span></a>
+          <a class="active" href="index.html"><span data-lang="en">Results</span><span data-lang="zh">结果</span></a>
+          <a href="../compare/index.html"><span data-lang="en">UMAP / Labels</span><span data-lang="zh">UMAP / 标注</span></a>
+          <a href="../gap/index.html"><span data-lang="en">Gap / Redesign</span><span data-lang="zh">差距 / 重设计</span></a>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">比较结果 · Fair comparison</p>
-      <h1>Protocol-matched results</h1>
-      <p class="lead">
-        Wang et al. 2025 four-fold patient-aware CV on HER2ST and cSCC.
-        Local methods share folds and gene panels; published Fu GHIST is literature-only.
+      <p class="eyebrow" data-lang="en">Fair comparison · updated 2026-12-07</p>
+      <p class="eyebrow" data-lang="zh">比较结果 · 更新 2026-12-07</p>
+      <h1 data-lang="en">Protocol-matched results</h1>
+      <h1 data-lang="zh">协议对齐的结果</h1>
+      <p class="lead" data-lang="en">
+        Wang 4-fold HER2ST / cSCC, plus CellField graph+flow on HER2ST spots and Xenium single cells.
+        Published Fu GHIST (~0.16 / ~0.27) remains literature-only.
+      </p>
+      <p class="lead" data-lang="zh">
+        Wang 四折 HER2ST / cSCC，以及 CellField 图+流匹配（HER2ST spot 与 Xenium 单细胞）。
+        已发表 Fu GHIST（~0.16 / ~0.27）仍仅作文献参照。
       </p>
     </section>
 
     <figure>
       <img src="../assets/figures/fig2_results.png" alt="Main comparison" />
-      <figcaption><strong>Figure 2.</strong> Main comparison figure used in the paper page.</figcaption>
+      <figcaption data-lang="en"><strong>Figure 2.</strong> Early MorphBridge vs local baselines (paper page).</figcaption>
+      <figcaption data-lang="zh"><strong>图 2。</strong> 早期 MorphBridge 与本地基线（论文页）。</figcaption>
     </figure>
 
-    <h2>HER2ST</h2>
+    <h2 data-lang="en">Headline — beat published GHIST on HER2ST spots?</h2>
+    <h2 data-lang="zh">头条 — HER2ST spot 是否超过发表 GHIST？</h2>
     <table>
       <thead>
         <tr>
-          <th>Method</th>
-          <th>All-gene PCC</th>
-          <th>SVG PCC</th>
-          <th>Notes</th>
+          <th><span data-lang="en">Method</span><span data-lang="zh">方法</span></th>
+          <th>PCC</th>
+          <th>SVG</th>
+          <th>HVG</th>
+          <th><span data-lang="en">Notes</span><span data-lang="zh">备注</span></th>
         </tr>
       </thead>
       <tbody>
-        <tr><td>Trivial mean</td><td class="num">0.0000</td><td class="num">0.0000</td><td>always present</td></tr>
-        <tr><td>MorphGate gated</td><td class="num">0.0246</td><td class="num">0.0736</td><td>τ = 0.10</td></tr>
-        <tr><td>MorphGate open</td><td class="num">0.0707</td><td class="num">0.1405</td><td>no zeroing</td></tr>
-        <tr><td>GHIST-spot (local)</td><td class="num">0.0435</td><td class="num">0.0629</td><td>Wang folds</td></tr>
-        <tr><td>MorphBridge gated</td><td class="num">0.0298</td><td class="num">0.1451</td><td>τ = 0.10</td></tr>
-        <tr class="best"><td>MorphBridge open</td><td class="num">0.0788</td><td class="num">0.2236</td><td>best local open</td></tr>
-        <tr><td>Fu et al. GHIST</td><td class="num">~0.16</td><td class="num">~0.27</td><td>published literature</td></tr>
+        <tr><td>Fu et al. GHIST (published)</td><td class="num">~0.16</td><td class="num">~0.27</td><td class="num">~0.20</td><td><span data-lang="en">literature target</span><span data-lang="zh">文献目标</span></td></tr>
+        <tr><td>MorphBridge-X CTransPath open</td><td class="num">0.094</td><td class="num">0.247</td><td class="num">—</td><td><span data-lang="en">below GHIST</span><span data-lang="zh">未超 GHIST</span></td></tr>
+        <tr class="best"><td>CellField DenseNet (spot-as-node)</td><td class="num">0.210</td><td class="num">0.273</td><td class="num">0.200</td><td><span data-lang="en">clears both; fold2 fragile</span><span data-lang="zh">两侧都越过；fold2 脆弱</span></td></tr>
+        <tr><td>CellField CTransPath (spot-as-node)</td><td class="num">0.239</td><td class="num">0.192</td><td class="num">0.164</td><td><span data-lang="en">PCC↑ SVG↓; 120 ep</span><span data-lang="zh">PCC 升 SVG 降；120 ep</span></td></tr>
       </tbody>
     </table>
+    <p data-lang="en">CellField HER2ST numbers are Wang patient-pair fold-macro means. Spot-as-node ≠ true single-cell.</p>
+    <p data-lang="zh">CellField HER2ST 为 Wang 患者对折平均。spot 代理节点 ≠ 真单细胞。</p>
+
+    <h2 data-lang="en">Xenium LUAD single-cell</h2>
+    <h2 data-lang="zh">Xenium 肺腺癌单细胞</h2>
+    <table>
+      <thead>
+        <tr>
+          <th><span data-lang="en">Method</span><span data-lang="zh">方法</span></th>
+          <th>PCC mean</th>
+          <th>PCC median</th>
+          <th><span data-lang="en">Annot. agree vs truth</span><span data-lang="zh">注释一致率</span></th>
+          <th><span data-lang="en">Notes</span><span data-lang="zh">备注</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="best"><td>CellField UNI (full)</td><td class="num">0.098</td><td class="num">0.033</td><td class="num">0.220</td><td>41,207 cells · 541 genes · 15% hold-out</td></tr>
+        <tr><td>GHIST-style multitask (UNI)</td><td class="num">0.076</td><td class="num">—</td><td class="num">0.239</td><td><span data-lang="en">same features/split; not official GHIST</span><span data-lang="zh">同特征/划分；非官方 GHIST</span></td></tr>
+        <tr><td>Published GHIST (lit.)</td><td class="num">—</td><td class="num">—</td><td class="num">~0.66 CT acc</td><td><span data-lang="en">no cell expr maps for this sample</span><span data-lang="zh">本样本无细胞表达预测图</span></td></tr>
+      </tbody>
+    </table>
+    <p data-lang="en">Triple UMAP / H&amp;E overlays: <a href="../compare/index.html">UMAP / Labels</a>.</p>
+    <p data-lang="zh">三栏 UMAP / H&amp;E 叠加：<a href="../compare/index.html">UMAP / 标注</a>。</p>
+    <figure>
+      <img src="../assets/figures/fig_umap_triple.png" alt="UMAP triple" />
+      <figcaption data-lang="en"><strong>Figure B.</strong> Truth · CellField · GHIST-style expression UMAP.</figcaption>
+      <figcaption data-lang="zh"><strong>图 B。</strong> 真值 · CellField · GHIST 式 表达 UMAP。</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/figures/fig_annot_he_triple.png" alt="H&E triple annotation" />
+      <figcaption data-lang="en"><strong>Figure C.</strong> Cell types on H&amp;E — truth · CellField · GHIST-style.</figcaption>
+      <figcaption data-lang="zh"><strong>图 C。</strong> H&amp;E 细胞类型 — 真值 · CellField · GHIST 式。</figcaption>
+    </figure>
+
+    <h2>HER2ST <span data-lang="en">(full ladder)</span><span data-lang="zh">（完整阶梯）</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th><span data-lang="en">Method</span><span data-lang="zh">方法</span></th>
+          <th>All-gene PCC</th>
+          <th>SVG PCC</th>
+          <th><span data-lang="en">Notes</span><span data-lang="zh">备注</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Trivial mean</td><td class="num">0.0000</td><td class="num">0.0000</td><td><span data-lang="en">always present</span><span data-lang="zh">始终保留</span></td></tr>
+        <tr><td>MorphGate gated</td><td class="num">0.0246</td><td class="num">0.0736</td><td>τ = 0.10</td></tr>
+        <tr><td>MorphGate open</td><td class="num">0.0707</td><td class="num">0.1405</td><td><span data-lang="en">no zeroing</span><span data-lang="zh">不置零</span></td></tr>
+        <tr><td>GHIST-spot (local)</td><td class="num">0.0435</td><td class="num">0.0629</td><td>Wang folds</td></tr>
+        <tr><td>MorphBridge gated</td><td class="num">0.0298</td><td class="num">0.1451</td><td>τ = 0.10</td></tr>
+        <tr><td>MorphBridge open</td><td class="num">0.0788</td><td class="num">0.2236</td><td><span data-lang="en">ResNet-18 open</span><span data-lang="zh">ResNet-18 开放轨</span></td></tr>
+        <tr><td>MorphBridge-X densenet open</td><td class="num">0.0843</td><td class="num">0.2435</td><td>DenseNet121</td></tr>
+        <tr><td>MorphBridge-X CTransPath open</td><td class="num">0.0944</td><td class="num">0.2473</td><td><span data-lang="en">best MorphBridge open</span><span data-lang="zh">MorphBridge 开放轨最佳</span></td></tr>
+        <tr class="best"><td>CellField DenseNet</td><td class="num">0.2096</td><td class="num">0.2732</td><td>fold-macro; spot-as-node</td></tr>
+        <tr><td>CellField CTransPath</td><td class="num">0.2391</td><td class="num">0.1922</td><td>fold-macro; 120 ep</td></tr>
+        <tr><td>Fu et al. GHIST</td><td class="num">~0.16</td><td class="num">~0.27</td><td><span data-lang="en">published literature</span><span data-lang="zh">已发表文献</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2 data-lang="en">MorphBridge-X (HER2ST, Wang folds)</h2>
+    <h2 data-lang="zh">MorphBridge-X（HER2ST，Wang 折）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th><span data-lang="en">Method</span><span data-lang="zh">方法</span></th>
+          <th>PCC pooled</th>
+          <th>PCC fold-macro</th>
+          <th>SVG PCC</th>
+          <th><span data-lang="en">Notes</span><span data-lang="zh">备注</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="best"><td>CTransPath open</td><td class="num">0.0944</td><td class="num">—</td><td class="num">0.2473</td><td>P1 foundation</td></tr>
+        <tr><td>DenseNet121 open</td><td class="num">0.0843</td><td class="num">—</td><td class="num">0.2435</td><td>P1</td></tr>
+        <tr><td>DenseNet + composition</td><td class="num">0.0663</td><td class="num">—</td><td class="num">0.1927</td><td>P2 image-only</td></tr>
+        <tr><td>Fusion + avgexp (resid)</td><td class="num">0.0248</td><td class="num">0.0752</td><td class="num">0.0527</td><td>P3–P5 densenet; fold0 test 0.165</td></tr>
+        <tr><td>Official-lite ResNet34</td><td class="num">0.0324</td><td class="num">0.0985</td><td class="num">0.0614</td><td>P0 interim e20; fold0 test 0.185</td></tr>
+        <tr><td>Published Fu GHIST</td><td class="num">~0.16</td><td class="num">~0.16</td><td class="num">~0.27</td><td><span data-lang="en">target</span><span data-lang="zh">目标</span></td></tr>
+      </tbody>
+    </table>
+    <p data-lang="en">Fold-macro averages per-fold test PCC (Wang-honest). Pooled PCC is depressed by patient batch effects.</p>
+    <p data-lang="zh">折平均对每折测试 PCC 取均值（更贴近 Wang 协议）。全 spot 池化 PCC 会被患者批次效应压低。</p>
 
     <h2>cSCC</h2>
     <table>
       <thead>
         <tr>
-          <th>Method</th>
+          <th><span data-lang="en">Method</span><span data-lang="zh">方法</span></th>
           <th>All-gene PCC</th>
           <th>SVG PCC</th>
-          <th>Notes</th>
+          <th><span data-lang="en">Notes</span><span data-lang="zh">备注</span></th>
         </tr>
       </thead>
       <tbody>
-        <tr><td>Trivial mean</td><td class="num">0.0000</td><td class="num">0.0000</td><td>always present</td></tr>
+        <tr><td>Trivial mean</td><td class="num">0.0000</td><td class="num">0.0000</td><td><span data-lang="en">always present</span><span data-lang="zh">始终保留</span></td></tr>
         <tr><td>MorphGate gated</td><td class="num">0.0361</td><td class="num">0.0004</td><td>τ = 0.10</td></tr>
-        <tr><td>MorphGate open</td><td class="num">0.0993</td><td class="num">0.0384</td><td>no zeroing</td></tr>
+        <tr><td>MorphGate open</td><td class="num">0.0993</td><td class="num">0.0384</td><td><span data-lang="en">no zeroing</span><span data-lang="zh">不置零</span></td></tr>
         <tr><td>GHIST-spot (local)</td><td class="num">0.0930</td><td class="num">0.0063</td><td>Wang folds</td></tr>
         <tr><td>MorphBridge gated</td><td class="num">0.0549</td><td class="num">0.0543</td><td>τ = 0.10</td></tr>
-        <tr class="best"><td>MorphBridge open</td><td class="num">0.1398</td><td class="num">0.1854</td><td>best local open</td></tr>
+        <tr class="best"><td>MorphBridge open</td><td class="num">0.1398</td><td class="num">0.1854</td><td><span data-lang="en">best local open</span><span data-lang="zh">本地开放轨最佳</span></td></tr>
       </tbody>
     </table>
 
     <figure>
       <img src="../assets/figures/fig4_gate.png" alt="Gate effect" />
-      <figcaption><strong>Figure 4.</strong> Open vs gated MorphBridge — honesty costs all-gene mean.</figcaption>
+      <figcaption data-lang="en"><strong>Figure 4.</strong> Open vs gated MorphBridge — honesty costs all-gene mean.</figcaption>
+      <figcaption data-lang="zh"><strong>图 4。</strong> MorphBridge 开放轨 vs 门控轨——诚实会拉低全基因均值。</figcaption>
     </figure>
 
-    <h2>Takeaways</h2>
-    <ul>
-      <li>MorphBridge-open beats MorphGate-open and local GHIST-spot on both cohorts.</li>
-      <li>Gated scores remain above MorphGate gated on HER2ST SVG and cSCC all-gene.</li>
-      <li>Published Fu GHIST on HER2ST is still ahead — the iteration target, not a silent same-run claim.</li>
+    <h2 data-lang="en">Takeaways</h2>
+    <h2 data-lang="zh">要点</h2>
+    <ul data-lang="en">
+      <li>MorphBridge-X open (0.094 / 0.247) stayed below published GHIST; CellField DenseNet spot-as-node clears both (0.210 / 0.273).</li>
+      <li>CellField CTransPath raises PCC to 0.239 but drops SVG to 0.192; fold2 remains negative — variance still the risk.</li>
+      <li>Xenium UNI CellField mean PCC 0.098 beats our GHIST-style multitask (0.076); official GHIST cell maps for this sample are still missing.</li>
+      <li>Spatial figures: <a href="../compare/index.html">UMAP / Labels</a> · redesign notes: <a href="../gap/index.html">Gap</a>.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>MorphBridge-X 开放轨（0.094 / 0.247）未超发表 GHIST；CellField DenseNet spot 代理两侧都越过（0.210 / 0.273）。</li>
+      <li>CellField CTransPath 把 PCC 提到 0.239，但 SVG 降到 0.192；fold2 仍为负——折方差仍是风险。</li>
+      <li>Xenium UNI CellField 均值 PCC 0.098 高于本机 GHIST 式多任务（0.076）；该样本仍缺官方 GHIST 细胞表达图。</li>
+      <li>空间图：<a href="../compare/index.html">UMAP / 标注</a> · 重设计说明：<a href="../gap/index.html">差距</a>。</li>
     </ul>
 
-    <div class="note">
-      Raw JSON: <code class="inline">data/morphbridge_vs_ghist.json</code> in the repository root.
-      Regenerate plots with <code class="inline">python scripts/make_figures.py</code>.
+    <div class="note" data-lang="en">
+      JSON: <code class="inline">data/CELLFIELD_SUMMARY.json</code>,
+      <code class="inline">docs/assets/triple_compare_summary.json</code>,
+      <code class="inline">data/morphbridge_vs_ghist.json</code>.
+    </div>
+    <div class="note" data-lang="zh">
+      JSON：<code class="inline">data/CELLFIELD_SUMMARY.json</code>，
+      <code class="inline">docs/assets/triple_compare_summary.json</code>，
+      <code class="inline">data/morphbridge_vs_ghist.json</code>。
     </div>
   </main>
 
-  <footer>MorphBridge results · 比较结果</footer>
+  <footer>
+    <span data-lang="en">MorphBridge results</span>
+    <span data-lang="zh">MorphBridge 结果 · 比较结果</span>
+  </footer>
 </body>
 </html>

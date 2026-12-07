@@ -1,103 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-en="MorphBridge Tutorial" data-title-zh="MorphBridge 教程">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MorphBridge Tutorial</title>
-  <link rel="stylesheet" href="../assets/styles.css" />
+  <link rel="stylesheet" href="../assets/styles.css?v=2" />
+  <script src="../assets/i18n.js?v=2"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="../index.html">MorphBridge</a>
-      <nav class="nav">
-        <a href="../index.html">Home</a>
-        <a href="../paper/index.html">Paper</a>
-        <a href="../principles/index.html">Principles</a>
-        <a class="active" href="index.html">Tutorial</a>
-        <a href="../results/index.html">Results</a>
-      </nav>
+      <div class="topbar-right">
+        <nav class="nav">
+          <a href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
+          <a href="../paper/index.html"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
+          <a href="../principles/index.html"><span data-lang="en">Principles</span><span data-lang="zh">原理</span></a>
+          <a class="active" href="index.html"><span data-lang="en">Tutorial</span><span data-lang="zh">教程</span></a>
+          <a href="../results/index.html"><span data-lang="en">Results</span><span data-lang="zh">结果</span></a>
+          <a href="../compare/index.html"><span data-lang="en">UMAP / Labels</span><span data-lang="zh">UMAP / 标注</span></a>
+          <a href="../gap/index.html"><span data-lang="en">Gap / Redesign</span><span data-lang="zh">差距 / 重设计</span></a>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Tutorial · Server reproduction</p>
-      <h1>Run MorphBridge on the lab server</h1>
-      <p class="lead">
-        All heavy compute defaults to <code class="inline">bzhang@10.13.8.200</code>.
-        This tutorial walks through environment layout, Wang-fold comparison, and regenerating the report figures.
+      <p class="eyebrow" data-lang="en">Tutorial · Server reproduction</p>
+      <p class="eyebrow" data-lang="zh">教程 · 服务器复现</p>
+      <h1 data-lang="en">Run MorphBridge on the lab server</h1>
+      <h1 data-lang="zh">在实验室服务器上运行 MorphBridge</h1>
+      <p class="lead" data-lang="en">
+        Heavy compute defaults to <code class="inline">bzhang@10.13.8.200</code>.
+        This tutorial covers layout, Wang-fold comparison, and regenerating report figures.
+      </p>
+      <p class="lead" data-lang="zh">
+        重计算默认在 <code class="inline">bzhang@10.13.8.200</code>。
+        本教程覆盖目录布局、Wang 折比较，以及报告图再生。
       </p>
     </section>
 
-    <h2>0. Prerequisites</h2>
-    <ul>
+    <h2 data-lang="en">0. Prerequisites</h2>
+    <h2 data-lang="zh">0. 前置条件</h2>
+    <ul data-lang="en">
       <li>SSH access with the lab ed25519 key.</li>
       <li>Server paths under <code class="inline">/mnt/storage/bzhang/</code>.</li>
-      <li>Python env with torch / scanpy / sklearn as used by MorphGate &amp; HistoBridge.</li>
+      <li>Python env used by MorphGate / HistoBridge (annotile-env).</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>使用实验室 ed25519 密钥的 SSH 访问。</li>
+      <li>服务器路径位于 <code class="inline">/mnt/storage/bzhang/</code>。</li>
+      <li>MorphGate / HistoBridge 所用 Python 环境（annotile-env）。</li>
     </ul>
     <pre>ssh -i ~/.ssh/id_ed25519_256 bzhang@10.13.8.200
 cd /mnt/storage/bzhang</pre>
 
-    <h2>1. Layout on the server</h2>
+    <h2 data-lang="en">1. Layout on the server</h2>
+    <h2 data-lang="zh">1. 服务器目录布局</h2>
     <pre>/mnt/storage/bzhang/
-  morphgate/                 # MorphGate reference
-  AIVC/histobridge/          # HistoBridge Stage0–1 + trivial baseline
-  he-st-bench/
-    repos/                   # GHIST, Path2Space, DeepSpot, …
-    data/                    # HER2ST, cSCC, shared panels
-    weights/                 # encoders / foundation embeds
-    fair_compare/            # protocol-matched runners
-  morphbridge/               # this method (sync from local repos/morphbridge)</pre>
+  morphgate/
+  AIVC/histobridge/
+  he-st-bench/{repos,data,weights,fair_compare}
+  morphbridge/
+  morphbridge-site/</pre>
 
-    <h2>2. Protocol-matched comparison</h2>
-    <p>
-      The fair harness evaluates trivial, MorphGate, GHIST-spot, and MorphBridge under Wang 4-fold CV.
-      Gated and open tracks are written to JSON for the website tables.
-    </p>
+    <h2 data-lang="en">2. Protocol-matched comparison</h2>
+    <h2 data-lang="zh">2. 协议对齐比较</h2>
+    <p data-lang="en">Evaluate trivial, MorphGate, GHIST-spot, and MorphBridge under Wang 4-fold CV; write JSON for the site tables.</p>
+    <p data-lang="zh">在 Wang 四折下评价平凡基线、MorphGate、GHIST-spot 与 MorphBridge；写出供网站表格使用的 JSON。</p>
     <pre>cd /mnt/storage/bzhang/he-st-bench/fair_compare
-# example entry points (names may match your synced scripts)
 python compare_ghist.py --dataset HER2ST --folds wang4 --out morphbridge_vs_ghist.json
 python compare_ghist.py --dataset cSCC   --folds wang4 --out morphbridge_vs_ghist.json --append</pre>
 
-    <h2>3. MorphBridge iterate loop (local code → server)</h2>
-    <ol>
-      <li>Edit predictors / gates in the MorphBridge repo.</li>
-      <li>Sync to <code class="inline">/mnt/storage/bzhang/morphbridge</code>.</li>
-      <li>Re-run fair_compare; never trust a laptop GPU for final numbers.</li>
-      <li>Copy <code class="inline">morphbridge_vs_ghist.json</code> into this site’s <code class="inline">data/</code>.</li>
-      <li>Regenerate figures (below) and refresh Pages.</li>
+    <h2 data-lang="en">3. Iterate loop</h2>
+    <h2 data-lang="zh">3. 迭代循环</h2>
+    <ol data-lang="en">
+      <li>Edit predictors / gates in MorphBridge.</li>
+      <li>Sync to the server.</li>
+      <li>Re-run fair_compare on the server only.</li>
+      <li>Copy JSON into this site’s <code class="inline">data/</code>.</li>
+      <li>Regenerate figures and refresh Pages.</li>
+    </ol>
+    <ol data-lang="zh">
+      <li>在 MorphBridge 中修改预测器 / 门控。</li>
+      <li>同步到服务器。</li>
+      <li>仅在服务器重跑 fair_compare。</li>
+      <li>将 JSON 拷入本站 <code class="inline">data/</code>。</li>
+      <li>再生图并刷新 Pages。</li>
     </ol>
 
-    <h2>4. Regenerate website figures locally</h2>
+    <h2 data-lang="en">4. Regenerate website figures</h2>
+    <h2 data-lang="zh">4. 再生网站图</h2>
     <pre>cd morphbridge-site
 pip install matplotlib numpy
 python scripts/make_figures.py
-# preview
-python -m http.server 8080 --directory docs
-# open http://127.0.0.1:8080/</pre>
+python -m http.server 8080 --directory docs</pre>
 
-    <h2>5. Gate fitting rule (do not skip)</h2>
-    <div class="note">
-      Fit MorphGate on a held-out <em>training</em> patient inside each fold — never on the test patient.
-      Threshold τ = 0.10. Report gated and open columns separately.
+    <h2 data-lang="en">5. UMAP / tissue-label comparison</h2>
+    <h2 data-lang="zh">5. UMAP / 组织标注比较</h2>
+    <pre>export PYTHONPATH=/mnt/storage/bzhang/morphgate/src
+/home/bzhang/annotile-env/bin/python scripts/export_preds_and_compare.py
+/home/bzhang/annotile-env/bin/python scripts/plot_umap_celltype.py</pre>
+
+    <h2 data-lang="en">6. Gate fitting rule</h2>
+    <h2 data-lang="zh">6. 门控拟合规则</h2>
+    <div class="note" data-lang="en">
+      Fit MorphGate on a held-out <em>training</em> patient — never the test patient. τ = 0.10. Report gated and open separately.
+    </div>
+    <div class="note" data-lang="zh">
+      在留出的<em>训练</em>患者上拟合 MorphGate——绝不在测试患者上。τ = 0.10。门控轨与开放轨分开报告。
     </div>
 
-    <h2>6. What “beating GHIST” means here</h2>
-    <ul>
+    <h2 data-lang="en">7. What “beating GHIST” means</h2>
+    <h2 data-lang="zh">7. “超过 GHIST”在此的含义</h2>
+    <ul data-lang="en">
       <li><strong>Local win:</strong> MorphBridge-open &gt; GHIST-spot under Wang folds.</li>
-      <li><strong>Literature target:</strong> approach Fu et al. published HER2ST ~0.16 / ~0.27 without mixing columns.</li>
+      <li><strong>Literature target:</strong> approach Fu et al. ~0.16 / ~0.27 without mixing columns.</li>
       <li><strong>Honesty win:</strong> gated track still beats trivial and MorphGate gated.</li>
     </ul>
-
-    <h2>7. GitHub Pages preview</h2>
-    <p>
-      This repository uses <code class="inline">/docs</code> as the Pages root. After push, enable Pages:
-      Settings → Pages → Deploy from branch → <code class="inline">main</code> / <code class="inline">docs</code>.
-      Then open <code class="inline">https://&lt;user&gt;.github.io/morphbridge/</code>.
-    </p>
+    <ul data-lang="zh">
+      <li><strong>本地胜：</strong>Wang 折下 MorphBridge-open &gt; GHIST-spot。</li>
+      <li><strong>文献目标：</strong>逼近 Fu 等 ~0.16 / ~0.27，且不混列。</li>
+      <li><strong>诚实胜：</strong>门控轨仍高于平凡基线与 MorphGate 门控。</li>
+    </ul>
   </main>
 
-  <footer>MorphBridge tutorial · 可复现实验步骤</footer>
+  <footer>
+    <span data-lang="en">MorphBridge tutorial</span>
+    <span data-lang="zh">MorphBridge 教程 · 可复现实验步骤</span>
+  </footer>
 </body>
 </html>

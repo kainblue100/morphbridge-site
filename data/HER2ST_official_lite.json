@@ -1,0 +1,36 @@
+{
+  "method": "MorphBridge-X/ghist_official_lite_resnet34",
+  "note": "End-to-end ResNet34 spot CNN under Wang folds; interim P0 until full nuclei GHIST is ready",
+  "pcc_mean": 0.03239962458610535,
+  "svg_pcc": 0.06143335625529289,
+  "folds": [
+    {
+      "fold": 0,
+      "val_pcc": 0.07933426648378372,
+      "test_pcc": 0.18530258536338806
+    },
+    {
+      "fold": 1,
+      "val_pcc": 0.043822694569826126,
+      "test_pcc": 0.11885325610637665
+    },
+    {
+      "fold": 2,
+      "val_pcc": 0.13394790887832642,
+      "test_pcc": -0.0006947754300199449
+    },
+    {
+      "fold": 3,
+      "val_pcc": 0.20595772564411163,
+      "test_pcc": 0.09054216742515564
+    }
+  ],
+  "published_ghist": {
+    "pcc": 0.16,
+    "svg_pcc": 0.27
+  },
+  "beats_published": {
+    "pcc": false,
+    "svg_pcc": false
+  }
+}

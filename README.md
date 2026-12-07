@@ -10,13 +10,16 @@ python -m http.server 8080 --directory docs
 
 Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/)
 
+Top-right **EN / 中文** toggles the full site. Preference is stored in `localStorage`.
+
 | Page | Content |
 |------|---------|
 | [Home](docs/index.html) | Overview + Figure 1 |
 | [Paper](docs/paper/index.html) | Background · Design · Results · Discussion |
-| [Principles](docs/principles/index.html) | 原理解释 / design rationale |
+| [Principles](docs/principles/index.html) | Design rationale / 原理解释 |
 | [Tutorial](docs/tutorial/index.html) | Server reproduction steps |
 | [Results](docs/results/index.html) | Fair comparison tables |
+| [UMAP / Labels](docs/compare/index.html) | Expression UMAP + H&E tissue labels |
 
 GitHub Pages: set **Settings → Pages → Deploy from branch → `main` / `/docs`**.
 

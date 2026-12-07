@@ -1,0 +1,268 @@
+{
+  "method": "MorphBridge-X/densenet121",
+  "embed_dir": "/mnt/storage/bzhang/morphgate/results/embed_densenet121",
+  "published_ghist": {
+    "source": "Fu et al. Nature Methods 2025 Figure 3, HER2ST, their network (literature)",
+    "pcc": 0.16,
+    "ssim": 0.1,
+    "hvg_pcc": 0.2,
+    "svg_pcc": 0.27
+  },
+  "datasets": {
+    "HER2ST": {
+      "genes": 785,
+      "hvg": [
+        "IGHG4",
+        "IGHG3",
+        "IGKC",
+        "IGHA1",
+        "IGLC2",
+        "IGLC3",
+        "CALML5",
+        "IGHM",
+        "S100A9",
+        "MUCL1",
+        "IGHG1",
+        "S100A8",
+        "AP000769.1",
+        "SLC9A3R1",
+        "FN1",
+        "PTPRF",
+        "TFF3",
+        "MGP",
+        "PHB",
+        "COL1A2",
+        "IFI27",
+        "MIEN1",
+        "C1QA",
+        "PSMB3",
+        "ERBB2",
+        "TPT1",
+        "CISD3",
+        "GRB7",
+        "BEST1",
+        "C3"
+      ],
+      "svg": [
+        "IGHA1",
+        "IGKC",
+        "IGLC2",
+        "B2M",
+        "FN1",
+        "C3",
+        "HLA-B",
+        "CD24",
+        "HLA-DRA",
+        "IGHM",
+        "MGP",
+        "CD74",
+        "IGLC3",
+        "IGHG3",
+        "APOE",
+        "ERBB2",
+        "LYZ",
+        "GNAS",
+        "TIMP1",
+        "HNRNPA2B1"
+      ],
+      "n_sections": 36,
+      "methods": {
+        "trivial_mean": {
+          "pcc_mean": 0.0,
+          "pcc_median": 0.0,
+          "ssim_mean": 0.0139,
+          "mi_mean": 0.0,
+          "auc_mean": 0.5,
+          "nrmse_mean": 0.3049,
+          "hvg_pcc": 0.0,
+          "hvg_ssim": 0.0175,
+          "svg_pcc": 0.0,
+          "svg_ssim": 0.0177,
+          "beats_published_ghist": {
+            "pcc": false,
+            "ssim": false,
+            "hvg_pcc": false,
+            "svg_pcc": false
+          }
+        },
+        "morphgate": {
+          "pcc_mean": 0.024609349571319276,
+          "pcc_median": 0.007240738416896899,
+          "ssim_mean": 0.02473694679492398,
+          "mi_mean": 0.07752927910377001,
+          "auc_mean": 0.5206538323775477,
+          "nrmse_mean": 0.30745957936087587,
+          "hvg_pcc": 0.027257645371691307,
+          "hvg_ssim": 0.0314974376417513,
+          "svg_pcc": 0.07361262623709061,
+          "svg_ssim": 0.057566667010484705,
+          "beats_published_ghist": {
+            "pcc": false,
+            "ssim": false,
+            "hvg_pcc": false,
+            "svg_pcc": false
+          }
+        },
+        "morphgate_open": {
+          "pcc_mean": 0.07069852318343424,
+          "pcc_median": 0.06356567580428556,
+          "ssim_mean": 0.04471620490037884,
+          "mi_mean": 0.33842216477104814,
+          "auc_mean": 0.5704223852092035,
+          "nrmse_mean": 0.31542157973289414,
+          "hvg_pcc": 0.07169595378580026,
+          "hvg_ssim": 0.05321098401569983,
+          "svg_pcc": 0.14053778385337848,
+          "svg_ssim": 0.09184105455602923,
+          "beats_published_ghist": {
+            "pcc": false,
+            "ssim": false,
+            "hvg_pcc": false,
+            "svg_pcc": false
+          }
+        },
+        "ghist_spot": {
+          "pcc_mean": 0.043494918699767904,
+          "pcc_median": 0.040068324427429566,
+          "ssim_mean": 0.017988072677533724,
+          "mi_mean": 0.33994132443196,
+          "auc_mean": 0.5537306582060189,
+          "nrmse_mean": 0.30322092347867924,
+          "hvg_pcc": 0.043478724910362386,
+          "hvg_ssim": 0.021219471233626375,
+          "svg_pcc": 0.06287638015033677,
+          "svg_ssim": 0.02055769606557763,
+          "beats_published_ghist": {
+            "pcc": false,
+            "ssim": false,
+            "hvg_pcc": false,
+            "svg_pcc": false
+          }
+        },
+        "morphbridge": {
+          "pcc_mean": 0.0315,
+          "pcc_median": 0.0111,
+          "ssim_mean": 0.0291,
+          "mi_mean": 0.0763,
+          "auc_mean": 0.5234,
+          "nrmse_mean": 0.3053,
+          "hvg_pcc": 0.0691,
+          "hvg_ssim": 0.0509,
+          "svg_pcc": 0.1414,
+          "svg_ssim": 0.0969,
+          "gated_gene_count_mean": 200.25,
+          "choices": [
+            {
+              "fold": 0,
+              "recipe": [
+                "blend",
+                1.0,
+                20,
+                0.35
+              ],
+              "val_pcc": 0.0225,
+              "gate_genes": 108
+            },
+            {
+              "fold": 1,
+              "recipe": [
+                "blend",
+                1.0,
+                20,
+                0.35
+              ],
+              "val_pcc": 0.0139,
+              "gate_genes": 137
+            },
+            {
+              "fold": 2,
+              "recipe": [
+                "ridge",
+                100.0
+              ],
+              "val_pcc": 0.036,
+              "gate_genes": 162
+            },
+            {
+              "fold": 3,
+              "recipe": [
+                "ridge",
+                100.0
+              ],
+              "val_pcc": 0.0609,
+              "gate_genes": 394
+            }
+          ],
+          "beats_published_ghist": {
+            "pcc": false,
+            "ssim": false,
+            "hvg_pcc": false,
+            "svg_pcc": false
+          }
+        },
+        "morphbridge_open": {
+          "pcc_mean": 0.0843,
+          "pcc_median": 0.0708,
+          "ssim_mean": 0.0477,
+          "mi_mean": 0.3276,
+          "auc_mean": 0.5695,
+          "nrmse_mean": 0.3063,
+          "hvg_pcc": 0.1383,
+          "hvg_ssim": 0.0675,
+          "svg_pcc": 0.2435,
+          "svg_ssim": 0.1223,
+          "gated_gene_count_mean": 785.0,
+          "choices": [
+            {
+              "fold": 0,
+              "recipe": [
+                "proto",
+                48,
+                6
+              ],
+              "val_pcc": 0.1078,
+              "gate_genes": 785
+            },
+            {
+              "fold": 1,
+              "recipe": [
+                "blend",
+                1.0,
+                20,
+                0.35
+              ],
+              "val_pcc": 0.0375,
+              "gate_genes": 785
+            },
+            {
+              "fold": 2,
+              "recipe": [
+                "blend",
+                1.0,
+                20,
+                0.35
+              ],
+              "val_pcc": 0.1229,
+              "gate_genes": 785
+            },
+            {
+              "fold": 3,
+              "recipe": [
+                "ridge",
+                100.0
+              ],
+              "val_pcc": 0.0887,
+              "gate_genes": 785
+            }
+          ],
+          "beats_published_ghist": {
+            "pcc": false,
+            "ssim": false,
+            "hvg_pcc": false,
+            "svg_pcc": false
+          }
+        }
+      }
+    }
+  }
+}

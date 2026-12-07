@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "MorphBridge-open (ResNet18)": {"pcc": 0.0788, "svg": 0.2236},
+    "GHIST-spot local": {"pcc": 0.0435, "svg": 0.0629},
+    "Published Fu GHIST": {"pcc": 0.16, "svg": 0.27}
+  },
+  "morphbridge_x": {
+    "ctranspath_open": {"pcc": 0.0944, "svg": 0.2473},
+    "densenet121_open": {"pcc": 0.0843, "svg": 0.2435},
+    "densenet+composition": {"pcc_pooled": 0.0663, "svg_pcc": 0.1927},
+    "fusion_avgexp": {"pcc_pooled": 0.0248, "pcc_fold_macro": 0.0752, "svg_pcc": 0.0527},
+    "official_lite_resnet34_e20": {"pcc_pooled": 0.0324, "pcc_fold_macro": 0.0985, "svg_pcc": 0.0614}
+  },
+  "best_local_open": {"method": "ctranspath_open", "pcc": 0.0944, "svg": 0.2473},
+  "gap_to_published": {"pcc": 0.0656, "svg": 0.0227}
+}

@@ -1,89 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-en="MorphBridge Principles" data-title-zh="MorphBridge 原理">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MorphBridge Principles</title>
-  <link rel="stylesheet" href="../assets/styles.css" />
+  <link rel="stylesheet" href="../assets/styles.css?v=2" />
+  <script src="../assets/i18n.js?v=2"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="../index.html">MorphBridge</a>
-      <nav class="nav">
-        <a href="../index.html">Home</a>
-        <a href="../paper/index.html">Paper</a>
-        <a class="active" href="index.html">Principles</a>
-        <a href="../tutorial/index.html">Tutorial</a>
-        <a href="../results/index.html">Results</a>
-      </nav>
+      <div class="topbar-right">
+        <nav class="nav">
+          <a href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
+          <a href="../paper/index.html"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
+          <a class="active" href="index.html"><span data-lang="en">Principles</span><span data-lang="zh">原理</span></a>
+          <a href="../tutorial/index.html"><span data-lang="en">Tutorial</span><span data-lang="zh">教程</span></a>
+          <a href="../results/index.html"><span data-lang="en">Results</span><span data-lang="zh">结果</span></a>
+          <a href="../compare/index.html"><span data-lang="en">UMAP / Labels</span><span data-lang="zh">UMAP / 标注</span></a>
+          <a href="../gap/index.html"><span data-lang="en">Gap / Redesign</span><span data-lang="zh">差距 / 重设计</span></a>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">原理解释 · Design rationale</p>
-      <h1>Why MorphBridge is built this way</h1>
-      <p class="lead">
-        The architecture is secondary to the evaluation contract. MorphBridge encodes six principles drawn from
-        MorphGate, HistoBridge, Path2Space/HEiST, Exploration 2026 notes, R<sub>max</sub> framing, and fair GHIST comparison.
+      <p class="eyebrow" data-lang="en">Design rationale</p>
+      <p class="eyebrow" data-lang="zh">原理解释 · 设计动机</p>
+      <h1 data-lang="en">Why MorphBridge is built this way</h1>
+      <h1 data-lang="zh">MorphBridge 为何如此设计</h1>
+      <p class="lead" data-lang="en">
+        Architecture is secondary to the evaluation contract. Six principles from MorphGate, HistoBridge,
+        Path2Space/HEiST, Exploration 2026, R<sub>max</sub>, and fair GHIST comparison.
+      </p>
+      <p class="lead" data-lang="zh">
+        架构次于评价契约。六条原则来自 MorphGate、HistoBridge、Path2Space/HEiST、Exploration 2026、
+        R<sub>max</sub> 以及公平的 GHIST 比较。
       </p>
     </section>
 
     <figure>
-      <img src="../assets/figures/fig3_principles.png" alt="Principles overview" />
-      <figcaption><strong>Figure 3.</strong> Six principles compressed into the MorphBridge design surface.</figcaption>
+      <img src="../assets/figures/fig3_principles.png" alt="Principles" />
+      <figcaption data-lang="en"><strong>Figure 3.</strong> Six principles on the MorphBridge design surface.</figcaption>
+      <figcaption data-lang="zh"><strong>图 3。</strong> MorphBridge 设计面上的六条原则。</figcaption>
     </figure>
 
-    <h2>1. MorphGate — score only what morphology can support</h2>
-    <p>
-      If a gene cannot be predicted above a Pearson threshold from morphology on a held-out training patient,
-      MorphGate zeros its contribution. This stops “predict the mean everywhere” from looking competitive.
-      MorphBridge keeps τ = 0.10 and fits the gate excluding the evaluation patient to avoid leakage.
+    <h2 data-lang="en">1. MorphGate — score only what morphology can support</h2>
+    <h2 data-lang="zh">1. MorphGate — 只给形态能够支撑的基因计分</h2>
+    <p data-lang="en">
+      If a gene fails Pearson ≥ 0.10 from morphology on a held-out training patient, MorphGate zeros it.
+      MorphBridge uses τ = 0.10 and never fits the gate on the test patient.
+    </p>
+    <p data-lang="zh">
+      若基因在留出训练患者上无法从形态达到 Pearson ≥ 0.10，MorphGate 将其贡献置零。
+      MorphBridge 取 τ = 0.10，且绝不在测试患者上拟合门控。
     </p>
     <pre>gate_gene = pearson(y_holdout, yhat_holdout) ≥ 0.10
 gated_score(g) = pearson(y_test,g, yhat_test,g)  if gate_gene else 0</pre>
 
-    <h2>2. HistoBridge — evaluation hygiene before model novelty</h2>
-    <ul>
+    <h2 data-lang="en">2. HistoBridge — hygiene before novelty</h2>
+    <h2 data-lang="zh">2. HistoBridge — 评价规范先于模型花样</h2>
+    <ul data-lang="en">
       <li>Specimen / patient-aware splits (Wang 4-fold).</li>
       <li>Trivial baseline in every table.</li>
       <li>Separate tracks: gated vs open vs literature.</li>
       <li>Same gene panel for local methods.</li>
     </ul>
+    <ul data-lang="zh">
+      <li>样本 / 患者感知划分（Wang 四折）。</li>
+      <li>每张表都有平凡基线。</li>
+      <li>分轨：门控 / 开放 / 文献。</li>
+      <li>本地方法共用同一基因面板。</li>
+    </ul>
 
-    <h2>3. Path2Space / HEiST — features + light head + robust genes</h2>
-    <p>
-      Foundation-style image features transfer better than training huge predictors from scratch on small ST
-      cohorts. Report genes that are stable across folds; consider downstream SpatioType / biomarker utility
-      as a second success criterion beyond all-gene PCC.
+    <h2 data-lang="en">3. Path2Space / HEiST — features + light head + robust genes</h2>
+    <h2 data-lang="zh">3. Path2Space / HEiST — 特征 + 轻量头 + 稳健基因</h2>
+    <p data-lang="en">
+      Foundation-style image features transfer better on small ST cohorts. Prefer genes stable across folds;
+      consider SpatioType / biomarker utility beyond all-gene PCC.
+    </p>
+    <p data-lang="zh">
+      在小样本空间转录组队列上，基础模型式图像特征更易迁移。优先报告跨折稳定的基因；
+      除全基因 PCC 外，还应考虑 SpatioType / 生物标志物效用。
     </p>
 
-    <h2>4. Exploration 2026 — multi-scale context and retrieval</h2>
-    <p>
-      Neighbor patches, retrieval in embedding space, and residual program structure often beat deeper stacks
-      when data are limited. MorphBridge therefore uses neighbor context + ridge / kNN / prototype blends
-      rather than a single heavy decoder.
+    <h2 data-lang="en">4. Exploration 2026 — multi-scale context and retrieval</h2>
+    <h2 data-lang="zh">4. Exploration 2026 — 多尺度上下文与检索</h2>
+    <p data-lang="en">
+      Neighbor patches, embedding retrieval, and residual structure often beat deeper stacks when data are limited.
+    </p>
+    <p data-lang="zh">
+      数据有限时，邻域斑块、嵌入检索与残差结构往往优于更深堆叠。
     </p>
 
-    <h2>5. R<sub>max</sub> — the ceiling is biological</h2>
-    <p>
-      Many transcripts are invisible on H&amp;E. Optimizing them wastes capacity and distorts averages.
-      Prefer high Moran’s I / high expression genes for discovery panels; accept that all-gene PCC has a soft upper bound.
+    <h2 data-lang="en">5. R<sub>max</sub> — the ceiling is biological</h2>
+    <h2 data-lang="zh">5. R<sub>max</sub> — 上限在生物学</h2>
+    <p data-lang="en">
+      Many transcripts are invisible on H&amp;E. Prefer high Moran / high expression genes for discovery panels.
+    </p>
+    <p data-lang="zh">
+      许多转录本在 H&amp;E 上不可见。发现面板应优先高 Moran / 高表达基因。
     </p>
 
-    <h2>6. GHIST comparison — never mix literature into same-run means</h2>
-    <p>
-      Local GHIST-spot is a reimplementation under Wang folds. Published Fu GHIST (~0.16 / 0.27 on HER2ST)
-      is a literature line. Mixing them silently creates false “wins.” MorphBridge tables always label the track.
+    <h2 data-lang="en">6. GHIST comparison — never mix literature into same-run means</h2>
+    <h2 data-lang="zh">6. GHIST 比较 — 绝不把文献数字混进同次均值</h2>
+    <p data-lang="en">
+      Local GHIST-spot is a Wang-fold reimplementation. Published Fu GHIST is a literature line. Tables always label the track.
+    </p>
+    <p data-lang="zh">
+      本地 GHIST-spot 是 Wang 折复现；已发表 Fu GHIST 是文献线。表格必须标注轨道。
     </p>
 
-    <div class="note">
-      Practical rule: if removing the gate, the trivial baseline, or the literature label would change the
-      story, the story was not ready to publish.
+    <div class="note" data-lang="en">
+      Practical rule: if removing the gate, the trivial baseline, or the literature label changes the story, the story was not ready.
+    </div>
+    <div class="note" data-lang="zh">
+      实用规则：若拿掉门控、平凡基线或文献标签就会改写结论，则结论尚未准备好发表。
     </div>
   </main>
 
-  <footer>MorphBridge principles · 原理解释</footer>
+  <footer>
+    <span data-lang="en">MorphBridge principles</span>
+    <span data-lang="zh">MorphBridge 原理 · 原理解释</span>
+  </footer>
 </body>
 </html>
