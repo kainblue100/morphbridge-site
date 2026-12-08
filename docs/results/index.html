@@ -6,8 +6,9 @@
   <title>MorphBridge Results</title>
   <link rel="stylesheet" href="../assets/styles.css?v=3" />
   <script src="../assets/i18n.js?v=2"></script>
+  <script src="../assets/live.js?v=1" defer></script>
 </head>
-<body>
+<body data-refresh-sec="45">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="../index.html">MorphBridge</a>
@@ -27,24 +28,43 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow" data-lang="en">Fair comparison · updated 2026-12-07</p>
-      <p class="eyebrow" data-lang="zh">比较结果 · 更新 2026-12-07</p>
+      <p class="eyebrow" data-lang="en">Live · auto-refresh 45s</p>
+      <p class="eyebrow" data-lang="zh">实时 · 45 秒自动刷新</p>
       <h1 data-lang="en">Protocol-matched results</h1>
       <h1 data-lang="zh">协议对齐的结果</h1>
       <p class="lead" data-lang="en">
-        Wang 4-fold HER2ST / cSCC, plus CellField graph+flow on HER2ST spots and Xenium single cells.
+        Live Xenium HEX-SIFT holdout e2e (below) updates from server JSON. HER2ST / cSCC tables further down stay Wang-fold archives.
         Published Fu GHIST (~0.16 / ~0.27) remains literature-only.
       </p>
       <p class="lead" data-lang="zh">
-        Wang 四折 HER2ST / cSCC，以及 CellField 图+流匹配（HER2ST spot 与 Xenium 单细胞）。
+        下方 Xenium HEX-SIFT holdout e2e 从服务器 JSON 实时刷新；更下方 HER2ST / cSCC 表仍为 Wang 折存档。
         已发表 Fu GHIST（~0.16 / ~0.27）仍仅作文献参照。
       </p>
     </section>
 
+    <h2 data-lang="en">Live — Xenium HEX-SIFT e2e holdout</h2>
+    <h2 data-lang="zh">实时 — Xenium HEX-SIFT 端到端 holdout</h2>
+    <div id="live-status" class="card">…</div>
+    <div id="live-e2e" class="card">…</div>
+    <p data-lang="en">Also see <a href="../compare/index.html">multi-sample H&amp;E labels</a> and <a href="../modules/index.html">product modules</a>.</p>
+    <p data-lang="zh">另见 <a href="../compare/index.html">多样本 H&amp;E 标注</a> 与 <a href="../modules/index.html">产品模块</a>。</p>
+    <p class="note" data-lang="en"><strong>Why CellField’s table looks ahead of GHIST, but our holdout e2e does not yet:</strong> CellField’s 0.21/0.27 win is HER2ST <em>spot-as-node</em> (Wang folds)—same table as Fu GHIST spots, not Xenium single-cell. On Xenium, CellField’s own UNI e2e is an <em>in-slide</em> 85/15 split (~0.10 PCC), not whole-sample holdout. Our last-6 UNI holdout topped out ~0.108. Live now: CellField-faithful <code>beat-GHIST</code> = 0.5&nbsp;mpp FOV, <strong>full UNI unfreeze</strong>, CT + type-mean conditioning, AdamW 5e-4, holdout No17+TSU-41.</p>
+    <p class="note" data-lang="zh"><strong>为何 CellField 表上像超了 GHIST、我们 holdout 还没：</strong>CellField 的 0.21/0.27 赢在 HER2ST <em>spot 代理节点</em>（Wang 折），与 Fu GHIST spot 同表，不是 Xenium 单细胞。Xenium 上 CellField 自己的 UNI e2e 是<strong>片内</strong> 85/15（约 PCC 0.10），不是整例留出。我们 last-6 UNI holdout 最高约 0.108。当前已切到 CellField 同款 <code>beat-GHIST</code>：0.5&nbsp;mpp 视野、<strong>全量解冻 UNI</strong>、CT + type-mean 条件、AdamW 5e-4、holdout No17+TSU-41。</p>
+
     <figure>
-      <img src="../assets/figures/fig2_results.png" alt="Main comparison" />
-      <figcaption data-lang="en"><strong>Figure 2.</strong> Early MorphBridge vs local baselines (paper page).</figcaption>
-      <figcaption data-lang="zh"><strong>图 2。</strong> 早期 MorphBridge 与本地基线（论文页）。</figcaption>
+      <img src="../assets/figures/fig_holdout_benchmark.png?v=2" alt="Holdout benchmark" />
+      <figcaption data-lang="en"><strong>Figure 2.</strong> Xenium HEX-SIFT holdout e2e (PCC / SVG50 / CT / within-type) vs GHIST literature refs — GHIST+ Fig.3-style grid.</figcaption>
+      <figcaption data-lang="zh"><strong>图 2。</strong> Xenium HEX-SIFT holdout e2e（PCC / SVG50 / CT / 同类型内）对照 GHIST 文献线 — GHIST+ Fig.3 风格定量网格。</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/figures/fig_protocol_compare.png?v=2" alt="Protocol compare" />
+      <figcaption data-lang="en"><strong>Figure 2b.</strong> Protocol honesty: CellField HER2ST spot-as-node vs MorphBridge Xenium single-cell holdout.</figcaption>
+      <figcaption data-lang="zh"><strong>图 2b。</strong> 协议诚实对照：CellField HER2ST spot 代理 vs MorphBridge Xenium 单细胞 holdout。</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/figures/fig_pipeline_schematic.png?v=2" alt="Pipeline" />
+      <figcaption data-lang="en"><strong>Figure 2c.</strong> MorphBridge single-cell path (HEX-SIFT → CXG labels → UNI e2e → holdout → live docs).</figcaption>
+      <figcaption data-lang="zh"><strong>图 2c。</strong> MorphBridge 单细胞路径（HEX-SIFT → CXG 标注 → UNI e2e → holdout → 实时文档）。</figcaption>
     </figure>
 
     <h2 data-lang="en">Headline — beat published GHIST on HER2ST spots?</h2>

@@ -1,0 +1,311 @@
+{
+  "label_col": "cell_type",
+  "n_types": 50,
+  "types": [
+    "B cell",
+    "CD1c-positive myeloid dendritic cell",
+    "CD4-positive, alpha-beta T cell",
+    "CD8-positive, alpha-beta T cell",
+    "T cell",
+    "acinar cell",
+    "alveolar adventitial fibroblast",
+    "alveolar macrophage",
+    "alveolar type 1 fibroblast cell",
+    "bronchial goblet cell",
+    "bronchus fibroblast of lung",
+    "brush cell of tracheobronchial tree",
+    "capillary endothelial cell",
+    "classical monocyte",
+    "club cell",
+    "conventional dendritic cell",
+    "dendritic cell",
+    "elicited macrophage",
+    "endothelial cell of lymphatic vessel",
+    "epithelial cell of lower respiratory tract",
+    "fibroblast",
+    "hematopoietic stem cell",
+    "ionocyte",
+    "lung macrophage",
+    "lung pericyte",
+    "mast cell",
+    "mesothelial cell",
+    "mucus secreting cell",
+    "multiciliated columnar cell of tracheobronchial tree",
+    "multiciliated epithelial cell",
+    "myofibroblast cell",
+    "nasal mucosa goblet cell",
+    "natural killer cell",
+    "non-classical monocyte",
+    "plasma cell",
+    "plasmacytoid dendritic cell",
+    "pulmonary alveolar epithelial cell",
+    "pulmonary alveolar type 1 cell",
+    "pulmonary alveolar type 2 cell",
+    "pulmonary artery endothelial cell",
+    "pulmonary neuroendocrine cell",
+    "respiratory basal cell",
+    "respiratory tract hillock cell",
+    "serous secreting cell",
+    "smooth muscle cell",
+    "stromal cell",
+    "tracheobronchial goblet cell",
+    "tracheobronchial serous cell",
+    "tracheobronchial smooth muscle cell",
+    "vein endothelial cell"
+  ],
+  "overlap": 301,
+  "samples": {
+    "Xenium_LUAD_No14": {
+      "n": 20000,
+      "n_types_present": 42,
+      "top": {
+        "B cell": 65,
+        "CD1c-positive myeloid dendritic cell": 260,
+        "CD4-positive, alpha-beta T cell": 316,
+        "CD8-positive, alpha-beta T cell": 343,
+        "T cell": 40,
+        "acinar cell": 317,
+        "alveolar adventitial fibroblast": 35,
+        "alveolar macrophage": 152,
+        "alveolar type 1 fibroblast cell": 564,
+        "bronchus fibroblast of lung": 1632,
+        "brush cell of tracheobronchial tree": 509,
+        "capillary endothelial cell": 215
+      }
+    },
+    "Xenium_LUAD_No16": {
+      "n": 20000,
+      "n_types_present": 41,
+      "top": {
+        "B cell": 117,
+        "CD1c-positive myeloid dendritic cell": 305,
+        "CD4-positive, alpha-beta T cell": 702,
+        "CD8-positive, alpha-beta T cell": 346,
+        "T cell": 50,
+        "acinar cell": 452,
+        "alveolar adventitial fibroblast": 13,
+        "alveolar macrophage": 164,
+        "alveolar type 1 fibroblast cell": 404,
+        "bronchial goblet cell": 18,
+        "bronchus fibroblast of lung": 2938,
+        "brush cell of tracheobronchial tree": 122
+      }
+    },
+    "Xenium_LUAD_No17": {
+      "n": 20000,
+      "n_types_present": 42,
+      "top": {
+        "B cell": 30,
+        "CD1c-positive myeloid dendritic cell": 130,
+        "CD4-positive, alpha-beta T cell": 173,
+        "CD8-positive, alpha-beta T cell": 192,
+        "T cell": 28,
+        "acinar cell": 921,
+        "alveolar adventitial fibroblast": 27,
+        "alveolar macrophage": 12,
+        "alveolar type 1 fibroblast cell": 294,
+        "bronchus fibroblast of lung": 8075,
+        "brush cell of tracheobronchial tree": 315,
+        "capillary endothelial cell": 100
+      }
+    },
+    "Xenium_LUAD_No3": {
+      "n": 20000,
+      "n_types_present": 41,
+      "top": {
+        "B cell": 2159,
+        "CD1c-positive myeloid dendritic cell": 197,
+        "CD4-positive, alpha-beta T cell": 1275,
+        "CD8-positive, alpha-beta T cell": 719,
+        "T cell": 51,
+        "acinar cell": 132,
+        "alveolar adventitial fibroblast": 3,
+        "alveolar type 1 fibroblast cell": 1492,
+        "bronchus fibroblast of lung": 1407,
+        "brush cell of tracheobronchial tree": 33,
+        "capillary endothelial cell": 28,
+        "classical monocyte": 1
+      }
+    },
+    "Xenium_TSU-20": {
+      "n": 20000,
+      "n_types_present": 32,
+      "top": {
+        "B cell": 13,
+        "CD1c-positive myeloid dendritic cell": 10,
+        "CD4-positive, alpha-beta T cell": 14,
+        "CD8-positive, alpha-beta T cell": 22,
+        "T cell": 1,
+        "acinar cell": 1,
+        "alveolar macrophage": 89,
+        "alveolar type 1 fibroblast cell": 616,
+        "bronchus fibroblast of lung": 154,
+        "brush cell of tracheobronchial tree": 17,
+        "capillary endothelial cell": 7,
+        "club cell": 1517
+      }
+    },
+    "Xenium_TSU-23": {
+      "n": 19628,
+      "n_types_present": 42,
+      "top": {
+        "B cell": 446,
+        "CD1c-positive myeloid dendritic cell": 204,
+        "CD4-positive, alpha-beta T cell": 676,
+        "CD8-positive, alpha-beta T cell": 180,
+        "T cell": 33,
+        "acinar cell": 52,
+        "alveolar adventitial fibroblast": 22,
+        "alveolar macrophage": 380,
+        "alveolar type 1 fibroblast cell": 1044,
+        "bronchus fibroblast of lung": 534,
+        "brush cell of tracheobronchial tree": 9,
+        "capillary endothelial cell": 522
+      }
+    },
+    "Xenium_TSU-24": {
+      "n": 20000,
+      "n_types_present": 41,
+      "top": {
+        "B cell": 17,
+        "CD1c-positive myeloid dendritic cell": 45,
+        "CD4-positive, alpha-beta T cell": 97,
+        "CD8-positive, alpha-beta T cell": 118,
+        "T cell": 12,
+        "acinar cell": 6,
+        "alveolar adventitial fibroblast": 6,
+        "alveolar macrophage": 60,
+        "alveolar type 1 fibroblast cell": 450,
+        "bronchus fibroblast of lung": 403,
+        "brush cell of tracheobronchial tree": 27,
+        "capillary endothelial cell": 59
+      }
+    },
+    "Xenium_TSU-25": {
+      "n": 20000,
+      "n_types_present": 40,
+      "top": {
+        "B cell": 46,
+        "CD1c-positive myeloid dendritic cell": 359,
+        "CD4-positive, alpha-beta T cell": 1353,
+        "CD8-positive, alpha-beta T cell": 362,
+        "T cell": 43,
+        "alveolar adventitial fibroblast": 123,
+        "alveolar macrophage": 693,
+        "alveolar type 1 fibroblast cell": 2729,
+        "bronchus fibroblast of lung": 859,
+        "brush cell of tracheobronchial tree": 3,
+        "capillary endothelial cell": 930,
+        "classical monocyte": 73
+      }
+    },
+    "Xenium_TSU-27": {
+      "n": 20000,
+      "n_types_present": 44,
+      "top": {
+        "B cell": 473,
+        "CD1c-positive myeloid dendritic cell": 217,
+        "CD4-positive, alpha-beta T cell": 1177,
+        "CD8-positive, alpha-beta T cell": 204,
+        "T cell": 24,
+        "acinar cell": 55,
+        "alveolar adventitial fibroblast": 143,
+        "alveolar macrophage": 538,
+        "alveolar type 1 fibroblast cell": 1245,
+        "bronchial goblet cell": 2,
+        "bronchus fibroblast of lung": 610,
+        "brush cell of tracheobronchial tree": 6
+      }
+    },
+    "Xenium_TSU-30": {
+      "n": 20000,
+      "n_types_present": 43,
+      "top": {
+        "B cell": 62,
+        "CD1c-positive myeloid dendritic cell": 321,
+        "CD4-positive, alpha-beta T cell": 223,
+        "CD8-positive, alpha-beta T cell": 151,
+        "T cell": 6,
+        "acinar cell": 89,
+        "alveolar adventitial fibroblast": 31,
+        "alveolar macrophage": 50,
+        "alveolar type 1 fibroblast cell": 3562,
+        "bronchial goblet cell": 7,
+        "bronchus fibroblast of lung": 1699,
+        "brush cell of tracheobronchial tree": 9
+      }
+    },
+    "Xenium_TSU-33": {
+      "n": 20000,
+      "n_types_present": 40,
+      "top": {
+        "B cell": 567,
+        "CD1c-positive myeloid dendritic cell": 255,
+        "CD4-positive, alpha-beta T cell": 642,
+        "CD8-positive, alpha-beta T cell": 493,
+        "T cell": 26,
+        "acinar cell": 11,
+        "alveolar adventitial fibroblast": 10,
+        "alveolar macrophage": 518,
+        "alveolar type 1 fibroblast cell": 2653,
+        "bronchus fibroblast of lung": 581,
+        "brush cell of tracheobronchial tree": 9,
+        "capillary endothelial cell": 1838
+      }
+    },
+    "Xenium_TSU-35": {
+      "n": 20000,
+      "n_types_present": 43,
+      "top": {
+        "B cell": 73,
+        "CD1c-positive myeloid dendritic cell": 441,
+        "CD4-positive, alpha-beta T cell": 1150,
+        "CD8-positive, alpha-beta T cell": 621,
+        "T cell": 41,
+        "acinar cell": 60,
+        "alveolar adventitial fibroblast": 129,
+        "alveolar macrophage": 178,
+        "alveolar type 1 fibroblast cell": 1715,
+        "bronchial goblet cell": 1,
+        "bronchus fibroblast of lung": 1881,
+        "brush cell of tracheobronchial tree": 17
+      }
+    },
+    "Xenium_TSU-36": {
+      "n": 8877,
+      "n_types_present": 41,
+      "top": {
+        "B cell": 107,
+        "CD1c-positive myeloid dendritic cell": 77,
+        "CD4-positive, alpha-beta T cell": 234,
+        "CD8-positive, alpha-beta T cell": 177,
+        "T cell": 8,
+        "acinar cell": 4,
+        "alveolar adventitial fibroblast": 36,
+        "alveolar macrophage": 73,
+        "alveolar type 1 fibroblast cell": 1639,
+        "bronchus fibroblast of lung": 519,
+        "brush cell of tracheobronchial tree": 6,
+        "capillary endothelial cell": 43
+      }
+    },
+    "Xenium_TSU-41": {
+      "n": 19982,
+      "n_types_present": 43,
+      "top": {
+        "B cell": 388,
+        "CD1c-positive myeloid dendritic cell": 328,
+        "CD4-positive, alpha-beta T cell": 1002,
+        "CD8-positive, alpha-beta T cell": 432,
+        "T cell": 58,
+        "acinar cell": 2,
+        "alveolar adventitial fibroblast": 18,
+        "alveolar macrophage": 274,
+        "alveolar type 1 fibroblast cell": 3141,
+        "bronchus fibroblast of lung": 1212,
+        "brush cell of tracheobronchial tree": 1,
+        "capillary endothelial cell": 44
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "protocol": "Transcript-proxy protein scores (Hist2Prot placeholder until HEMIT/CODEX)",
+  "next": [
+    "download HEMIT",
+    "Hist2Prot train",
+    "STEP Xenium+CITE+IMC path"
+  ],
+  "proteins": [
+    "PanCK",
+    "CD3",
+    "CD8",
+    "CD20",
+    "CD68",
+    "aSMA",
+    "CD31",
+    "PDPN"
+  ],
+  "samples": {
+    "Xenium_LUAD_No14": {
+      "n": 20000,
+      "gene_map": {
+        "PanCK": [
+          "KRT8"
+        ],
+        "CD3": [
+          "CD3E"
+        ],
+        "CD8": [
+          "CD8A"
+        ],
+        "CD20": [],
+        "CD68": [
+          "CD68"
+        ],
+        "aSMA": [
+          "ACTA2"
+        ],
+        "CD31": [
+          "PECAM1"
+        ],
+        "PDPN": [
+          "PDPN"
+        ]
+      }
+    },
+    "Xenium_LUAD_No16": {
+      "n": 20000,
+      "gene_map": {
+        "PanCK": [
+          "KRT8"
+        ],
+        "CD3": [
+          "CD3E"
+        ],
+        "CD8": [
+          "CD8A"
+        ],
+        "CD20": [],
+        "CD68": [
+          "CD68"
+        ],
+        "aSMA": [
+          "ACTA2"
+        ],
+        "CD31": [
+          "PECAM1"
+        ],
+        "PDPN": [
+          "PDPN"
+        ]
+      }
+    },
+    "Xenium_LUAD_No17": {
+      "n": 20000,
+      "gene_map": {
+        "PanCK": [
+          "KRT8"
+        ],
+        "CD3": [
+          "CD3E"
+        ],
+        "CD8": [
+          "CD8A"
+        ],
+        "CD20": [],
+        "CD68": [
+          "CD68"
+        ],
+        "aSMA": [
+          "ACTA2"
+        ],
+        "CD31": [
+          "PECAM1"
+        ],
+        "PDPN": [
+          "PDPN"
+        ]
+      }
+    },
+    "Xenium_TSU-41": {
+      "n": 19982,
+      "gene_map": {
+        "PanCK": [
+          "KRT8"
+        ],
+        "CD3": [
+          "CD3E"
+        ],
+        "CD8": [
+          "CD8A"
+        ],
+        "CD20": [],
+        "CD68": [
+          "CD68"
+        ],
+        "aSMA": [
+          "ACTA2"
+        ],
+        "CD31": [
+          "PECAM1"
+        ],
+        "PDPN": [
+          "PDPN"
+        ]
+      }
+    }
+  }
+}

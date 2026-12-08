@@ -9,3 +9,7 @@ venv/
 *.log partial.txt
 data/*partial*
 data/*.log*
+.tmp_skills/
+.cursor/skills/nature-figure/**
+!.cursor/skills/nature-figure/SKILL.md
+scripts/_restart_beat.sh

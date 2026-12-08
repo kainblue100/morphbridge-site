@@ -1,0 +1,29 @@
+{
+  "updated_at": "2026-12-08T08:52:37Z",
+  "gpu": [
+    {
+      "index": "0",
+      "memory": "10528 MiB",
+      "util": "99 %"
+    },
+    {
+      "index": "1",
+      "memory": "1581 MiB",
+      "util": "88 %"
+    }
+  ],
+  "jobs": [
+    "bash /mnt/storage/bzhang/morphbridge-site/scripts/launch_beat_ghist_now.sh",
+    "/home/bzhang/miniforge3/envs/ghist/bin/python -u /mnt/storage/bzhang/morphbridge-site/scripts/train_e2e_beat_ghist.py"
+  ],
+  "assets": {
+    "e2e_all5_summary": true,
+    "hexsift_multi_compare_summary": true,
+    "fulltx_ridge_summary": true,
+    "cnv_infer_summary": true,
+    "spatial_subtype_summary": true,
+    "proteomics_stub_summary": true,
+    "cross_cancer_summary": true,
+    "cxg_hlca_celltype50_summary": true
+  }
+}

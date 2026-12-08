@@ -1,0 +1,63 @@
+{
+  "updated_at": "2026-12-08T08:52:37Z",
+  "protocol": "E2E UNI last-6 vs CELLxGENE refs on HEX-SIFT packs; whole-sample holdout No17+TSU-41",
+  "published_ghist": {
+    "spot_pcc": 0.16,
+    "spot_svg": 0.27,
+    "celltype_acc": 0.66,
+    "top_svg_pcc": 0.7
+  },
+  "best_tag": "luad",
+  "best_pcc": 0.10786318322109448,
+  "beats_ghist_spot_pcc": false,
+  "running_tag": "luca_core",
+  "running_last_ep": "ep 4 loss 4.6178",
+  "beat_ghist_status": "running",
+  "results": [
+    {
+      "tag": "luad",
+      "pcc_mean": 0.10786318322109448,
+      "svg50_pcc": 0.29978982598297377,
+      "within_type_pcc": 0.04935057130987507,
+      "celltype_accuracy": 0.2816767545395428,
+      "celltype_macro_f1": 0.1723471810258606,
+      "neighbor_delta_corr": 0.03132596839010996,
+      "n_train_patches": 72000,
+      "n_test_patches": 39982,
+      "holdout_samples": [
+        "Xenium_LUAD_No17",
+        "Xenium_TSU-41"
+      ]
+    },
+    {
+      "tag": "hlca_core",
+      "pcc_mean": 0.09705004546124942,
+      "svg50_pcc": 0.29165760890976244,
+      "within_type_pcc": 0.03106109756375981,
+      "celltype_accuracy": 0.33532589665349405,
+      "celltype_macro_f1": 0.12721606783774994,
+      "neighbor_delta_corr": 0.033393780372685894,
+      "n_train_patches": 72000,
+      "n_test_patches": 39982,
+      "holdout_samples": [
+        "Xenium_LUAD_No17",
+        "Xenium_TSU-41"
+      ]
+    },
+    {
+      "tag": "hlca_full",
+      "pcc_mean": 0.0993341671037868,
+      "svg50_pcc": 0.29232321906888353,
+      "within_type_pcc": 0.027927404140961752,
+      "celltype_accuracy": 0.27287279275674053,
+      "celltype_macro_f1": 0.11402346631890242,
+      "neighbor_delta_corr": 0.034772677732432346,
+      "n_train_patches": 72000,
+      "n_test_patches": 39982,
+      "holdout_samples": [
+        "Xenium_LUAD_No17",
+        "Xenium_TSU-41"
+      ]
+    }
+  ]
+}

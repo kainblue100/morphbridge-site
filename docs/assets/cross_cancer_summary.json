@@ -1,0 +1,80 @@
+{
+  "protocol": "cross-atlas coarse agreement after synonym normalize",
+  "samples": {
+    "Xenium_LUAD_No14": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.28585,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.39555,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.54915
+    },
+    "Xenium_LUAD_No16": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.3483,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.46355,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.52585
+    },
+    "Xenium_LUAD_No17": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.5879,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.72425,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.59875
+    },
+    "Xenium_LUAD_No3": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.5349,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.6673,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.53795
+    },
+    "Xenium_TSU-20": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.0224,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.3879,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.02605
+    },
+    "Xenium_TSU-23": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.6166191155492154,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.7319645404524149,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.6185551253311595
+    },
+    "Xenium_TSU-24": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.19875,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.333,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.3945
+    },
+    "Xenium_TSU-25": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.7046,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.80775,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.67505
+    },
+    "Xenium_TSU-27": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.7077,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.79075,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.69815
+    },
+    "Xenium_TSU-30": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.7587,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.82825,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.7201
+    },
+    "Xenium_TSU-33": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.5746,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.76325,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.57385
+    },
+    "Xenium_TSU-35": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.71955,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.7257,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.6104
+    },
+    "Xenium_TSU-36": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.6182268784499267,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.7331305621268447,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.5677593781683001
+    },
+    "Xenium_TSU-41": {
+      "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.7576819137223502,
+      "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.8561705534981483,
+      "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.7486738064257832
+    }
+  },
+  "macro": {
+    "type_coarse_luad.npy|type_coarse_luca_core.npy": 0.5311269934086781,
+    "type_coarse_hlca_core.npy|type_coarse_luca_core.npy": 0.6577511182912436,
+    "type_coarse_luad.npy|type_coarse_hlca_core.npy": 0.5603420221375174
+  }
+}

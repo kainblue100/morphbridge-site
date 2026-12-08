@@ -1,25 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-title-en="MorphBridge — UMAP & cell annotation" data-title-zh="MorphBridge — UMAP 与细胞标注">
+<html lang="en" data-title-en="MorphBridge — multi-sample HEX-SIFT labels" data-title-zh="MorphBridge — 多样本 HEX-SIFT 标注">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MorphBridge — UMAP &amp; cell annotation</title>
+  <title>MorphBridge — Compare</title>
   <link rel="stylesheet" href="../assets/styles.css?v=3" />
   <script src="../assets/i18n.js?v=2"></script>
+  <script src="../assets/live.js?v=1" defer></script>
 </head>
-<body>
+<body data-refresh-sec="45">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="../index.html">MorphBridge</a>
       <div class="topbar-right">
         <nav class="nav">
           <a href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
-          <a href="../paper/index.html"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
-          <a href="../principles/index.html"><span data-lang="en">Principles</span><span data-lang="zh">原理</span></a>
-          <a href="../tutorial/index.html"><span data-lang="en">Tutorial</span><span data-lang="zh">教程</span></a>
           <a href="../results/index.html"><span data-lang="en">Results</span><span data-lang="zh">结果</span></a>
           <a class="active" href="index.html"><span data-lang="en">UMAP / Labels</span><span data-lang="zh">UMAP / 标注</span></a>
-          <a href="../gap/index.html"><span data-lang="en">Gap / Redesign</span><span data-lang="zh">差距 / 重设计</span></a>
+          <a href="../modules/index.html"><span data-lang="en">Modules</span><span data-lang="zh">模块</span></a>
+          <a href="../gap/index.html"><span data-lang="en">Gap</span><span data-lang="zh">差距</span></a>
         </nav>
       </div>
     </div>
@@ -27,150 +26,42 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow" data-lang="en">Three-way single-cell compare</p>
-      <p class="eyebrow" data-lang="zh">单细胞三方对比</p>
-      <h1 data-lang="en">Truth · CellField · GHIST-style on Xenium LUAD</h1>
-      <h1 data-lang="zh">真实值 · CellField · GHIST 式基线（Xenium 肺腺癌）</h1>
+      <p class="eyebrow" data-lang="en">Live · MorphBridge QA · auto-refresh 45s</p>
+      <p class="eyebrow" data-lang="zh">实时 · MorphBridge QA · 45 秒刷新</p>
+      <h1 data-lang="en">HEX-SIFT multi-sample cell labels on H&amp;E</h1>
+      <h1 data-lang="zh">HEX-SIFT 多样本：H&amp;E 上的细粒度细胞标注</h1>
       <p class="lead" data-lang="en">
-        Same layout as <a href="https://kainblue100.github.io/CellField/comparison.html">CellField comparison</a>:
-        expression UMAP and H&amp;E cell-type overlays for measured truth, our CellField predictions,
-        and a GHIST-style multitask baseline on identical UNI features / splits.
+        Same-sample HEX-SIFT registration, HLCA <code>cell_type</code> fine labels (~40 classes), six Xenium samples.
+        Does not modify CellField’s public comparison page.
       </p>
       <p class="lead" data-lang="zh">
-        对齐 <a href="https://kainblue100.github.io/CellField/comparison.html">CellField comparison</a> 的版式：
-        对实测真值、本工作 CellField 预测、以及同 UNI 特征/划分上的 GHIST 式多任务基线，
-        给出表达 UMAP 与 H&amp;E 细胞类型叠加图。
+        同样本 HEX-SIFT 配准、HLCA <code>cell_type</code> 细分类（约 40 类）、六个 Xenium 样本。
+        不修改 CellField 公开 comparison 页。
       </p>
     </section>
 
-    <div class="note" data-lang="en">
-      Official GHIST has no released cell-level expression maps for this LUAD Xenium sample.
-      <strong>GHIST-style</strong> = pointwise multitask MLP (expression + cell-type + neighborhood) on the same UNI embeds —
-      GHIST’s inductive bias without CellField graph/flow. Published GHIST spot numbers (~0.16 / ~0.27) stay literature-only.
-    </div>
-    <div class="note" data-lang="zh">
-      官方 GHIST 未提供该 LUAD Xenium 样本的细胞级表达预测。
-      <strong>GHIST 式</strong> = 同 UNI 嵌入上的逐点多任务 MLP（表达 + 细胞类型 + 邻域）——保留 GHIST 归纳偏置，不含 CellField 图/流匹配。
-      发表 GHIST spot 数字（~0.16 / ~0.27）仍仅作文献对照。
-    </div>
+    <div id="live-status" class="card">…</div>
+    <div id="live-e2e" class="card">…</div>
 
-    <h2 data-lang="en">① Gene expression (test cells)</h2>
-    <h2 data-lang="zh">① 基因表达（测试细胞）</h2>
-    <figure>
-      <img src="../assets/figures/fig_gene_triple.png" alt="Gene PCC CellField vs GHIST-style" />
-      <figcaption data-lang="en"><strong>Figure A.</strong> Per-gene PCC histograms (CellField vs GHIST-style) and CellField top genes.</figcaption>
-      <figcaption data-lang="zh"><strong>图 A。</strong> Per-gene PCC 分布（CellField vs GHIST 式）与 CellField top 基因。</figcaption>
-    </figure>
-
-    <h2 data-lang="en">② UMAP clustering — truth · ours · GHIST-style</h2>
-    <h2 data-lang="zh">② UMAP 聚类 — 真值 · 本工作 · GHIST 式</h2>
-    <figure>
-      <img src="../assets/figures/fig_umap_triple.png" alt="UMAP triple comparison" />
-      <figcaption data-lang="en"><strong>Figure B.</strong> Expression UMAP colored by z-scored marker cell types (9 classes). Left: measured. Middle: CellField. Right: GHIST-style.</figcaption>
-      <figcaption data-lang="zh"><strong>图 B。</strong> 按 z-score marker 注释的 9 类细胞表达 UMAP。左：实测。中：CellField。右：GHIST 式。</figcaption>
-    </figure>
-
-    <h2 data-lang="en">③ Cell types on H&amp;E — truth · ours · GHIST-style</h2>
-    <h2 data-lang="zh">③ H&amp;E 上细胞标注 — 真值 · 本工作 · GHIST 式</h2>
-    <figure>
-      <img src="../assets/figures/fig_annot_he_triple.png" alt="H&E cell annotation triple" />
-      <figcaption data-lang="en"><strong>Figure C.</strong> Marker-derived cell types painted back onto the aligned H&amp;E whole-slide image.</figcaption>
-      <figcaption data-lang="zh"><strong>图 C。</strong> 将 marker 推导的细胞类型画回配准后的 H&amp;E 全切片。</figcaption>
-    </figure>
-
-    <h2 data-lang="en">Cell-type counts &amp; agreement</h2>
-    <h2 data-lang="zh">细胞类型计数与一致率</h2>
-    <div id="triple-metrics" class="card">…</div>
-    <pre id="triple-json"></pre>
-
-    <hr />
-
-    <h2 data-lang="en">HER2ST spot-level (legacy MorphBridge-open)</h2>
-    <h2 data-lang="zh">HER2ST spot 级（既有 MorphBridge-open）</h2>
-    <p class="lead" data-lang="en">Wang 4-fold MorphBridge-open on annotated HER2ST sections (pathologist tissue labels).</p>
-    <p class="lead" data-lang="zh">标注 HER2ST 切片上的 MorphBridge-open Wang 四折（病理组织标签）。</p>
+    <h2 data-lang="en">Per-sample QA</h2>
+    <h2 data-lang="zh">分样本 QA</h2>
+    <div id="qa-table" class="card">…</div>
 
     <figure>
-      <img src="../assets/figures/fig5_umap_expr.png" alt="UMAP truth vs prediction" />
-      <figcaption data-lang="en"><strong>Figure 5.</strong> Joint UMAP of top-50 HVGs: true (a) vs MorphBridge (b).</figcaption>
-      <figcaption data-lang="zh"><strong>图 5。</strong> top-50 HVG 联合 UMAP：真实（a）vs MorphBridge（b）。</figcaption>
+      <img src="../assets/figures/fig_hexsift_multisample.png?v=2" alt="HEX-SIFT multi-sample plate" />
+      <figcaption data-lang="en"><strong>Plate.</strong> Same-sample HEX-SIFT H&amp;E with HLCA fine labels (publication composite).</figcaption>
+      <figcaption data-lang="zh"><strong>拼板。</strong> 同样本 HEX-SIFT H&amp;E + HLCA 细分类（投稿级拼图）。</figcaption>
     </figure>
-    <figure>
-      <img src="../assets/figures/fig7_he_celltype.png" alt="H&E true vs predicted labels" />
-      <figcaption data-lang="en"><strong>Figure 7.</strong> Pathologist labels (left) vs labels from predicted expression (right).</figcaption>
-      <figcaption data-lang="zh"><strong>图 7。</strong> 病理标注（左）vs 预测表达推断标注（右）。</figcaption>
-    </figure>
-    <figure>
-      <img src="../assets/figures/fig8_confusion.png" alt="Confusion matrix" />
-      <figcaption data-lang="en"><strong>Figure 8.</strong> True pathologist label vs prediction-derived label.</figcaption>
-      <figcaption data-lang="zh"><strong>图 8。</strong> 真实病理标签 vs 预测衍生标签。</figcaption>
-    </figure>
-    <div id="metrics" class="card">…</div>
-    <pre id="metrics-json"></pre>
+
+    <h2 data-lang="en">H&amp;E overlays (fine labels)</h2>
+    <h2 data-lang="zh">H&amp;E 叠加（细分类）</h2>
+    <div id="overlays" class="grid"></div>
+    <pre id="qa-json"></pre>
   </main>
 
   <footer>
-    <span data-lang="en">MorphBridge · Xenium triple compare + HER2ST UMAP</span>
-    <span data-lang="zh">MorphBridge · Xenium 三方对比 + HER2ST UMAP</span>
+    <span data-lang="en">MorphBridge · HEX-SIFT multi-sample compare</span>
+    <span data-lang="zh">MorphBridge · HEX-SIFT 多样本对比</span>
   </footer>
-  <script>
-    function fmtCounts(obj) {
-      if (!obj) return "";
-      return Object.entries(obj).map(([k,v]) => `<tr><td>${k}</td><td class="num">${v}</td></tr>`).join("");
-    }
-    async function loadTriple() {
-      const lang = document.documentElement.lang || "en";
-      try {
-        const res = await fetch("../assets/triple_compare_summary.json");
-        if (!res.ok) throw new Error("missing");
-        const j = await res.json();
-        const table = `
-          <table>
-            <thead><tr><th></th><th>CellField</th><th>GHIST-style</th><th>Truth</th></tr></thead>
-            <tbody>
-              <tr><td>Per-gene PCC (mean)</td><td class="num">${Number(j.pcc_cellfield_mean).toFixed(3)}</td><td class="num">${Number(j.pcc_ghist_style_mean).toFixed(3)}</td><td>—</td></tr>
-              <tr><td>Annotation agreement vs truth</td><td class="num">${Number(j.agreement_cf_vs_gt).toFixed(3)}</td><td class="num">${Number(j.agreement_ghist_vs_gt).toFixed(3)}</td><td>1.000</td></tr>
-            </tbody>
-          </table>
-          <table style="margin-top:1rem">
-            <thead><tr><th>Cell type</th><th>Truth</th><th>CellField</th><th>GHIST-style</th></tr></thead>
-            <tbody>
-              ${Object.keys(j.gt_counts||{}).map(k => `<tr><td>${k}</td><td class="num">${j.gt_counts[k]}</td><td class="num">${(j.cellfield_counts||{})[k]||0}</td><td class="num">${(j.ghist_style_counts||{})[k]||0}</td></tr>`).join("")}
-            </tbody>
-          </table>
-          <p class="note">${j.ghist_note||""}</p>`;
-        document.getElementById("triple-metrics").innerHTML = table;
-        document.getElementById("triple-json").textContent = JSON.stringify(j, null, 2);
-      } catch (err) {
-        document.getElementById("triple-metrics").textContent =
-          lang === "zh" ? "三方汇总尚未生成（训练/作图进行中）。" : "Triple summary not generated yet (plot job running).";
-      }
-    }
-    async function loadSummary() {
-      const lang = document.documentElement.lang || "en";
-      try {
-        const res = await fetch("../assets/umap_celltype_summary.json");
-        if (!res.ok) throw new Error("missing json");
-        const j = await res.json();
-        const en = `<ul>
-          <li>Annotated spots: <strong>${j.n_spots_with_pathologist_label}</strong> / ${j.n_spots_annotated_sections}</li>
-          <li>UMAP cluster ARI: <strong>${Number(j.umap_cluster_ari_true_vs_pred).toFixed(3)}</strong></li>
-          <li>Tissue-label accuracy: <strong>${Number(j.tissue_label_accuracy).toFixed(3)}</strong></li>
-        </ul>`;
-        const zh = `<ul>
-          <li>有病理标签 spot：<strong>${j.n_spots_with_pathologist_label}</strong> / ${j.n_spots_annotated_sections}</li>
-          <li>UMAP 聚类 ARI：<strong>${Number(j.umap_cluster_ari_true_vs_pred).toFixed(3)}</strong></li>
-          <li>组织标签准确率：<strong>${Number(j.tissue_label_accuracy).toFixed(3)}</strong></li>
-        </ul>`;
-        document.getElementById("metrics").innerHTML = `<div data-lang="en">${en}</div><div data-lang="zh">${zh}</div>`;
-        document.getElementById("metrics-json").textContent = JSON.stringify(j, null, 2);
-      } catch (err) {
-        document.getElementById("metrics").textContent =
-          lang === "zh" ? "无法加载 HER2ST 汇总 JSON。" : "Could not load HER2ST summary JSON.";
-      }
-    }
-    document.addEventListener("DOMContentLoaded", () => { loadTriple(); loadSummary(); });
-    document.addEventListener("morphbridge:lang", () => { loadTriple(); loadSummary(); });
-  </script>
 </body>
 </html>

@@ -6,8 +6,9 @@
   <title>MorphBridge</title>
   <link rel="stylesheet" href="assets/styles.css?v=2" />
   <script src="assets/i18n.js?v=2"></script>
+  <script src="assets/live.js?v=1" defer></script>
 </head>
-<body>
+<body data-refresh-sec="45">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">MorphBridge</a>
@@ -20,6 +21,7 @@
           <a href="results/index.html"><span data-lang="en">Results</span><span data-lang="zh">结果</span></a>
           <a href="compare/index.html"><span data-lang="en">UMAP / Labels</span><span data-lang="zh">UMAP / 标注</span></a>
           <a href="gap/index.html"><span data-lang="en">Gap / Redesign</span><span data-lang="zh">差距 / 重设计</span></a>
+          <a href="modules/index.html"><span data-lang="en">Modules</span><span data-lang="zh">模块</span></a>
         </nav>
       </div>
     </div>
@@ -48,8 +50,14 @@
         <a class="btn" href="compare/index.html"><span data-lang="en">UMAP &amp; labels</span><span data-lang="zh">UMAP 与标注</span></a>
         <a class="btn" href="principles/index.html"><span data-lang="en">Design principles</span><span data-lang="zh">设计原理</span></a>
         <a class="btn" href="gap/index.html"><span data-lang="en">Gap / redesign</span><span data-lang="zh">差距 / 重设计</span></a>
+        <a class="btn" href="modules/index.html"><span data-lang="en">Product modules</span><span data-lang="zh">产品模块</span></a>
       </div>
     </section>
+
+    <h2 data-lang="en">Live status</h2>
+    <h2 data-lang="zh">实时状态</h2>
+    <div id="live-status" class="card">…</div>
+    <div id="live-e2e" class="card">…</div>
 
     <div class="grid">
       <article class="card">
@@ -79,9 +87,14 @@
     </div>
 
     <figure>
-      <img src="assets/figures/fig1_overview.png" alt="MorphBridge overview" />
-      <figcaption data-lang="en"><strong>Figure 1.</strong> MorphBridge pipeline: multi-scale H&amp;E features, light predictors, MorphGate gene discipline, and protocol-matched evaluation.</figcaption>
-      <figcaption data-lang="zh"><strong>图 1。</strong> MorphBridge 流程：多尺度 H&amp;E 特征、轻量预测器、MorphGate 基因纪律，以及协议对齐的评价。</figcaption>
+      <img src="assets/figures/fig_pipeline_schematic.png?v=2" alt="MorphBridge pipeline" />
+      <figcaption data-lang="en"><strong>Figure 1.</strong> Current single-cell path: HEX-SIFT → CXG/LuCA labels → UNI e2e (0.5 mpp) → holdout No17+TSU-41 → live docs.</figcaption>
+      <figcaption data-lang="zh"><strong>图 1。</strong> 当前单细胞路径：HEX-SIFT → CXG/LuCA 标注 → UNI e2e（0.5 mpp）→ holdout No17+TSU-41 → 实时文档。</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/figures/fig_holdout_benchmark.png?v=2" alt="Holdout benchmark" />
+      <figcaption data-lang="en"><strong>Figure 2.</strong> Live holdout metrics vs GHIST literature references (Nature-style quantitative grid).</figcaption>
+      <figcaption data-lang="zh"><strong>图 2。</strong> 实时 holdout 指标对照 GHIST 文献线（Nature 风格定量网格）。</figcaption>
     </figure>
 
     <h2 data-lang="en">What you can do here</h2>
