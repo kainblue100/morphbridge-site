@@ -1,0 +1,84 @@
+{
+  "folder": "Xenium_LUAD_No3",
+  "run_id": "heqc_20261208T0947Z",
+  "generated_at": "2026-12-08T09:49:01Z",
+  "raw_he_path": "/mnt/storage/bzhang/data/lung_cancer_model/takano_kero/Xenium_HE/XeniumHE_LUAD_No3.tif",
+  "aligned_he_path": "/mnt/storage/bzhang/morphgate/results/hexsift/Xenium_LUAD_No3/final/he_aligned.ome.tif",
+  "raw_exists": true,
+  "aligned_exists": true,
+  "stages": {
+    "A_raw_decode": {
+      "black_frac": 0.004116695221778032,
+      "white_frac": 0.0,
+      "corner_black": {
+        "tl": 0.016736106207188756,
+        "tr": 0.008403361344537815,
+        "bl": 0.016736106207188756,
+        "br": 0.008403361344537815
+      },
+      "stripe_std": 0.04914180946617131,
+      "artifact_suspect": false
+    },
+    "B_aligned_decode_chw_fix": {
+      "black_frac": 0.9372899335807348,
+      "white_frac": 0.0,
+      "corner_black": {
+        "tl": 1.0,
+        "tr": 1.0,
+        "bl": 1.0,
+        "br": 1.0
+      },
+      "stripe_std": 0.07238236154610272,
+      "artifact_suspect": true
+    },
+    "B_aligned_decode_as_is": {
+      "black_frac": 0.8995037220843672,
+      "white_frac": 0.0,
+      "corner_black": {
+        "tl": 1.0,
+        "tr": 1.0,
+        "bl": 1.0,
+        "br": 1.0
+      },
+      "stripe_std": 0.3006605661551522,
+      "artifact_suspect": true
+    },
+    "C_plot_downsample": {
+      "black_frac": 0.9373245086241476,
+      "white_frac": 0.0,
+      "corner_black": {
+        "tl": 1.0,
+        "tr": 1.0,
+        "bl": 1.0,
+        "br": 1.0
+      },
+      "stripe_std": 0.0723876234846628,
+      "artifact_suspect": true,
+      "vs_full_black_delta": 3.457504341286555e-05
+    }
+  },
+  "first_failure_stage": "B_aligned_decode_chw_fix",
+  "registration_pass": false,
+  "registration_pass_note": "Never true from bbox-out alone; requires landmark/nucleus QC.",
+  "plate_eligible": false,
+  "raw_shape": [
+    11524,
+    9996,
+    3
+  ],
+  "raw_dtype": "uint8",
+  "raw_sha16": "3fb6ac08635a0fd7",
+  "aligned_shape": [
+    3,
+    33022,
+    39857
+  ],
+  "aligned_dtype": "uint8",
+  "aligned_sha16": "7d02d9b5c5432df0",
+  "coords_n": 20000,
+  "frac_bbox_out": 0.0,
+  "frac_on_nonwhite_tissue": 1.0,
+  "bbox_out_is_not_registration_pass": true,
+  "visual_status": "artifact_suspect",
+  "qc_pass": false
+}

@@ -1,7 +1,5 @@
-/* MorphBridge live result widgets — cache-busted fetch + optional auto-refresh */
+/* MorphBridge live widgets — audit-compliant CUR-01 (no cross-task win/lose) */
 (function () {
-  // deferred scripts → currentScript is null; infer from page path
-  // http.server may root at docs/ so path is /results/... not /docs/results/...
   const ASSET_BASE = (function () {
     const p = location.pathname.replace(/\\/g, "/");
     if (/(^|\/)(results|compare|modules|gap|paper|principles|tutorial)(\/|$)/.test(p)) {
@@ -38,8 +36,11 @@
         .join(" · ");
       const jobs = (s.jobs || []).length
         ? `<ul>${s.jobs.map((j) => `<li><code>${j}</code></li>`).join("")}</ul>`
-        : "<p>No MorphBridge train jobs visible.</p>";
-      box.innerHTML = `<p><strong>Updated</strong> ${s.updated_at || "?"} · ${gpu || "GPU n/a"}</p>${jobs}`;
+        : "<p>No MorphBridge train jobs visible on this host snapshot.</p>";
+      box.innerHTML =
+        `<p><strong>Snapshot</strong> ${s.updated_at || "?"} · ${gpu || "GPU n/a"}</p>` +
+        `<p class="note">Live JSON refresh only — static PNG figures are versioned snapshots (not redrawn by this timer).</p>` +
+        jobs;
     } catch (e) {
       box.textContent = "live_status.json not available yet.";
     }
@@ -52,23 +53,27 @@
       const rows = (j.results || [])
         .map(
           (r) =>
-            `<tr><td>${r.tag}</td><td class="num">${fmt(r.pcc_mean)}</td>` +
+            `<tr><td>${r.tag || r.run_id || "?"}</td><td class="num">${fmt(r.pcc_mean)}</td>` +
             `<td class="num">${fmt(r.svg50_pcc)}</td>` +
+            `<td class="num">${fmt(r.within_type_pcc)}</td>` +
             `<td class="num">${fmt(r.celltype_accuracy)}</td>` +
-            `<td class="num">${fmt(r.celltype_macro_f1)}</td></tr>`
+            `<td class="num">${fmt(r.celltype_macro_f1)}</td>` +
+            `<td class="num">${r.n_test_patches != null ? r.n_test_patches : "—"}</td></tr>`
         )
         .join("");
-      const g = j.published_ghist || {};
-      const beat = j.beats_ghist_spot_pcc
-        ? '<span style="color:#0b7a0b">best PCC &gt; GHIST lit. 0.16</span>'
-        : '<span style="color:#b00020">best PCC still below GHIST lit. 0.16</span>';
+      const stage = j.beat_ghist_status || (j.beat_ghist && j.beat_ghist.status) || "unknown";
+      const nDone = (j.results || []).length;
+      const nSvg = (j.svg50_meta && (j.svg50_meta.svg50_gene_ids || []).length) || "?";
+      const beat = j.beat_ghist
+        ? ` · beat-GHIST <code>${j.beat_ghist.run_id || "?"}</code> PCC ${fmt(j.beat_ghist.pcc_mean)}`
+        : ` · beat-GHIST: <code>${stage}</code>`;
       box.innerHTML =
-        `<p><strong>Updated</strong> ${j.updated_at || "?"} · best=<b>${j.best_tag || "—"}</b> ` +
-        `(PCC ${fmt(j.best_pcc)}) · ${beat}<br/>` +
-        `running: <code>${j.running_tag || "—"}</code> ${j.running_last_ep || ""} · beat-GHIST: <code>${j.beat_ghist_status || "?"}</code></p>` +
-        `<table><thead><tr><th>CXG ref</th><th>PCC</th><th>SVG50</th><th>CT acc</th><th>macro-F1</th></tr></thead>` +
-        `<tbody>${rows || "<tr><td colspan=5>pending</td></tr>"}</tbody></table>` +
-        `<p class="note">Holdout No17+TSU-41 · GHIST lit. spot PCC ${g.spot_pcc} / SVG ${g.spot_svg} / CT ${g.celltype_acc}</p>`;
+        `<p><strong>Run</strong> <code>${j.run_id || j.updated_at || "?"}</code> · updated ${j.updated_at || "?"}<br/>` +
+        `lung Xenium HEX-SIFT holdout · CXG refs done: <b>${nDone}</b>/5 · SVG50 gene IDs: <b>${nSvg}</b>${beat}</p>` +
+        `<table><thead><tr><th>CXG ref</th><th>PCC</th><th>SVG50</th><th>within-type</th><th>CT acc</th><th>macro-F1</th><th>n_test</th></tr></thead>` +
+        `<tbody>${rows || "<tr><td colspan=7>pending</td></tr>"}</tbody></table>` +
+        `<p class="note">Lung Xenium single-cell only — not ranked vs Fu GHIST breast HER2ST spot (~0.16/~0.27) or breast CT (~0.66). ` +
+        `SVG50 genes: <code>svg50_gene_ids.json</code>. n_test = filtered patches. bbox-out=0 ≠ registration pass.</p>`;
     } catch (e) {
       box.textContent = "e2e_all5_summary.json missing.";
     }
@@ -77,84 +82,93 @@
     const box = el("live-modules");
     if (!box) return;
     const specs = [
-      ["fulltx_ridge_summary.json", "Full transcriptome"],
-      ["cnv_infer_summary.json", "CNV / clones"],
-      ["spatial_subtype_summary.json", "Spatial subtypes"],
-      ["proteomics_stub_summary.json", "Proteomics stub"],
-      ["cross_cancer_summary.json", "Cross-atlas"],
-      ["cxg_hlca_celltype50_summary.json", "HLCA cell_type~50"],
-      ["hexsift_multi_compare_summary.json", "HEX-SIFT multi-sample QA"],
+      ["fulltx_ridge_summary.json", "Full TX ridge", "reference extrapolation", "exploratory"],
+      ["cnv_infer_summary.json", "Expr-window CNV score", "KMeans proxy", "exploratory"],
+      ["spatial_subtype_summary.json", "Spatial domains", "8 preset clusters", "exploratory"],
+      ["proteomics_stub_summary.json", "RNA protein proxy", "not molecular protein", "stub"],
+      ["cross_cancer_summary.json", "Cross-atlas agree", "not independent cancer val.", "consistency"],
+      ["cxg_hlca_celltype50_summary.json", "HLCA cell_type~50", "RNA reference annotation", "annotation"],
+      ["hexsift_multi_compare_summary.json", "HEX-SIFT overlays", "registration QA blocked", "QA blocked"],
+      ["he_qc_summary.json", "HE artifact QC", "raw vs aligned vs downsample", "QA"],
     ];
     const parts = [];
-    for (const [file, title] of specs) {
+    for (const [file, title, meaning, level] of specs) {
       try {
-        const j = await getJSON(assetURL(file));
-        let line = "";
-        if (file.startsWith("hexsift")) {
-          line = `${j.n_samples || (j.samples || []).length} samples · fine labels`;
-        } else if (file.startsWith("cross")) {
-          const m = j.macro || {};
-          line = Object.entries(m)
-            .map(([k, v]) => `${k.split("|")[0].replace("type_coarse_", "")}↔…=${fmt(v, 3)}`)
-            .slice(0, 3)
-            .join("; ");
-        } else if (file.startsWith("fulltx")) {
-          line = `${Object.keys(j.samples || {}).length} samples · ${ (j.targets || []).length || j.samples && Object.values(j.samples)[0] && Object.values(j.samples)[0].n_imputed_genes || "?"} genes`;
-        } else if (file.startsWith("cnv")) {
-          line = Object.entries(j.samples || {})
-            .map(([k, v]) => `${k}: epi=${v.n_epi}`)
-            .slice(0, 3)
-            .join("; ");
-        } else if (file.startsWith("spatial")) {
-          line = `${Object.keys(j.samples || {}).length} samples · 8 domains`;
-        } else if (file.startsWith("proteomics")) {
-          line = `${(j.proteins || []).length} proxy proteins · ${Object.keys(j.samples || {}).length} samples`;
-        } else if (file.startsWith("cxg_hlca")) {
-          line = `${j.n_types || "?"} types · ${Object.keys(j.samples || {}).length} samples`;
-        } else {
-          line = "ok";
-        }
-        parts.push(`<tr><td>${title}</td><td>${line}</td><td><code>${file}</code></td></tr>`);
+        await getJSON(assetURL(file));
+        parts.push(
+          `<tr><td>${title}</td><td>present</td><td>${meaning}</td><td><code>${level}</code></td><td><code>${file}</code></td></tr>`
+        );
       } catch (e) {
-        parts.push(`<tr><td>${title}</td><td>pending</td><td><code>${file}</code></td></tr>`);
+        parts.push(
+          `<tr><td>${title}</td><td>missing</td><td>${meaning}</td><td><code>${level}</code></td><td><code>${file}</code></td></tr>`
+        );
       }
     }
     box.innerHTML =
-      `<table><thead><tr><th>Module</th><th>Latest</th><th>JSON</th></tr></thead><tbody>${parts.join("")}</tbody></table>`;
+      `<table><thead><tr><th>Module</th><th>JSON</th><th>Meaning</th><th>Evidence</th><th>File</th></tr></thead>` +
+      `<tbody>${parts.join("")}</tbody></table>` +
+      `<p class="note">JSON presence ≠ validation. Multi-sample plate remains BLOCKED.</p>`;
   }
   async function renderCompareQA() {
     const box = el("qa-table");
     const overlays = el("overlays");
+    const heqc = el("he-qc");
     if (!box) return;
     try {
       const j = await getJSON(assetURL("hexsift_multi_compare_summary.json"));
+      let qc = null;
+      try {
+        qc = await getJSON(assetURL("he_qc_summary.json"));
+      } catch (e) {
+        qc = null;
+      }
+      const failMap = (qc && qc.first_failure_by_sample) || {};
       const rows = (j.samples || [])
-        .map(
-          (s) =>
+        .map((s) => {
+          const ff = failMap[s.folder] || "unchecked";
+          const blocked = ff !== "none_detected_by_heuristic" && ff !== "unchecked";
+          const qa = `first≈${ff}` + (blocked ? " · QA blocked" : " · pending landmark QC");
+          return (
             `<tr><td>${s.folder}</td><td class="num">${s.n_types}</td><td>${s.label_file}</td>` +
             `<td class="num">${s.n_cells_in}</td><td class="num">${fmt(s.frac_out_of_he, 4)}</td>` +
-            `<td><code>${JSON.stringify(s.he_shape)}</code></td></tr>`
-        )
+            `<td>${qa}</td></tr>`
+          );
+        })
         .join("");
       box.innerHTML =
-        `<table><thead><tr><th>Sample</th><th>#types</th><th>Label</th><th>In-HE</th><th>Out frac</th><th>HE shape</th></tr></thead>` +
-        `<tbody>${rows}</tbody></table>` +
-        `<p class="note">${(j.corrections_vs_prior_single_slide_page || j.protocol || "").toString()}</p>`;
+        `<p class="note"><strong>Registration:</strong> bbox-out=0 is NOT a pass. Plate: <code>${(qc && qc.plate_status) || "BLOCKED"}</code> · <code>${(qc && qc.run_id) || "he_qc?"}</code>.</p>` +
+        `<table><thead><tr><th>Sample</th><th>#types</th><th>Label</th><th>N</th><th>bbox-out</th><th>Visual QC</th></tr></thead>` +
+        `<tbody>${rows}</tbody></table>`;
+      if (heqc && qc) {
+        heqc.innerHTML = (qc.samples || [])
+          .map((s) => {
+            const base = assetURL(`figures/he_qc/${s.folder}/`);
+            return (
+              `<article class="card"><h3>${s.folder}</h3>` +
+              `<p class="meta">first_failure=<code>${s.first_failure_stage}</code></p>` +
+              `<div class="grid" style="grid-template-columns:repeat(3,1fr);gap:.4rem">` +
+              `<figure><img src="${bust(base + "thumb_raw.png")}" alt="raw"/><figcaption>raw</figcaption></figure>` +
+              `<figure><img src="${bust(base + "thumb_aligned.png")}" alt="aligned"/><figcaption>aligned</figcaption></figure>` +
+              `<figure><img src="${bust(base + "thumb_plot_downsample.png")}" alt="plot"/><figcaption>plot-ds</figcaption></figure>` +
+              `</div></article>`
+            );
+          })
+          .join("");
+      }
       if (overlays) {
         overlays.innerHTML = (j.samples || [])
           .map((s) => {
             const fig = (s.figure || "").replace(/^assets\//, "");
-            const src = assetURL(fig) + "?t=" + Date.now();
             return (
-              `<article class="card"><h3>${s.folder}</h3>` +
-              `<img src="${src}" alt="${s.folder}" style="width:100%;height:auto"/>` +
-              `<p class="meta">${s.n_types} types · out=${fmt(s.frac_out_of_he, 4)}</p></article>`
+              `<article class="card"><h3>${s.folder} (debug)</h3>` +
+              `<img src="${assetURL(fig)}?t=${Date.now()}" style="width:100%;opacity:.55"/>` +
+              `<p class="meta">bbox-out=${fmt(s.frac_out_of_he, 4)} · NOT pass</p></article>`
             );
           })
           .join("");
       }
       const pre = el("qa-json");
-      if (pre) pre.textContent = JSON.stringify(j, null, 2);
+      if (pre) pre.textContent = JSON.stringify({ compare: j, he_qc: qc }, null, 2);
     } catch (e) {
       box.textContent = "hexsift_multi_compare_summary.json missing.";
     }

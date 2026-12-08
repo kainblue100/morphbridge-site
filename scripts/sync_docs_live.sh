@@ -22,6 +22,7 @@ for tag in "luad hlca_core hlca_full luca_core luca_ext".split():
     d = json.loads(p.read_text())
     row = {
         "tag": tag,
+        "run_id": d.get("run_id") or f"e2e_hexsift_{tag}",
         "pcc_mean": d.get("pcc_mean"),
         "svg50_pcc": d.get("svg50_pcc"),
         "within_type_pcc": d.get("within_type_pcc"),
@@ -32,6 +33,8 @@ for tag in "luad hlca_core hlca_full luca_core luca_ext".split():
         "n_test_patches": d.get("n_test_patches"),
         "holdout_samples": d.get("holdout_samples"),
     }
+    if d.get("svg50_meta"):
+        row["svg50_n_genes"] = len((d.get("svg50_meta") or {}).get("svg50_gene_ids") or [])
     rows.append(row)
     if d.get("pcc_mean", -1) is not None and d["pcc_mean"] > best_pcc:
         best_pcc = d["pcc_mean"]
@@ -81,8 +84,34 @@ elif beat_log.exists() and "start beat-ghist" in beat_log.read_text(errors="igno
 elif beat_log.exists():
     beat_status = "waiting"
 
+stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+svg_meta = None
+svg_path = Path("/mnt/storage/bzhang/morphbridge-site/docs/assets/svg50_gene_ids.json")
+if svg_path.exists():
+    svg_meta = json.loads(svg_path.read_text())
+elif rows:
+    # fall back to first enriched tag summary
+    for tag in "luad hlca_core hlca_full luca_core luca_ext".split():
+        p = base / f"e2e_hexsift_{tag}" / "summary.json"
+        if p.exists():
+            dd = json.loads(p.read_text())
+            if dd.get("svg50_meta"):
+                svg_meta = dd["svg50_meta"]
+                break
+beat_blob = None
+if beat.exists():
+    bd = json.loads(beat.read_text())
+    beat_blob = {
+        "run_id": bd.get("run_id") or "e2e_beat_ghist",
+        "pcc_mean": bd.get("pcc_mean"),
+        "svg50_pcc": bd.get("svg50_pcc"),
+        "celltype_accuracy": bd.get("celltype_accuracy"),
+        "celltype_macro_f1": bd.get("celltype_macro_f1"),
+        "status": "done",
+    }
 out = {
-    "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "updated_at": stamp,
+    "run_id": f"e2e_all5_snapshot_{stamp}",
     "protocol": "E2E UNI last-6 vs CELLxGENE refs on HEX-SIFT packs; whole-sample holdout No17+TSU-41",
     "published_ghist": {"spot_pcc": 0.16, "spot_svg": 0.27, "celltype_acc": 0.66, "top_svg_pcc": 0.70},
     "best_tag": best_tag,
@@ -93,6 +122,8 @@ out = {
     "running_tag": running,
     "running_last_ep": running_ep,
     "beat_ghist_status": beat_status,
+    "beat_ghist": beat_blob,
+    "svg50_meta": svg_meta,
     "results": rows,
 }
 (base / "e2e_all5_summary.json").write_text(json.dumps(out, indent=2))

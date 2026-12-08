@@ -1,0 +1,84 @@
+{
+  "folder": "Xenium_TSU-25",
+  "run_id": "heqc_20261208T0947Z",
+  "generated_at": "2026-12-08T09:49:26Z",
+  "raw_he_path": "/mnt/storage/bzhang/data/lung_cancer_model/takano_kero/Xenium_HE/XeniumHE_TSU-25.tif",
+  "aligned_he_path": "/mnt/storage/bzhang/morphgate/results/hexsift/Xenium_TSU-25/final/he_aligned.ome.tif",
+  "raw_exists": true,
+  "aligned_exists": true,
+  "stages": {
+    "A_raw_decode": {
+      "black_frac": 0.0027004640309235195,
+      "white_frac": 0.0,
+      "corner_black": {
+        "tl": 0.018518518518518517,
+        "tr": 0.009259259259259259,
+        "bl": 0.009259259259259259,
+        "br": 0.0
+      },
+      "stripe_std": 0.03917770430015842,
+      "artifact_suspect": false
+    },
+    "B_aligned_decode_chw_fix": {
+      "black_frac": 0.9806092835144008,
+      "white_frac": 0.0,
+      "corner_black": {
+        "tl": 1.0,
+        "tr": 1.0,
+        "bl": 1.0,
+        "br": 1.0
+      },
+      "stripe_std": 0.035009453317690335,
+      "artifact_suspect": true
+    },
+    "B_aligned_decode_as_is": {
+      "black_frac": 0.9589552238805971,
+      "white_frac": 0.0,
+      "corner_black": {
+        "tl": 1.0,
+        "tr": 1.0,
+        "bl": 1.0,
+        "br": 1.0
+      },
+      "stripe_std": 0.19839380653818575,
+      "artifact_suspect": true
+    },
+    "C_plot_downsample": {
+      "black_frac": 0.980621496589451,
+      "white_frac": 0.0,
+      "corner_black": {
+        "tl": 1.0,
+        "tr": 1.0,
+        "bl": 1.0,
+        "br": 1.0
+      },
+      "stripe_std": 0.03500550680918537,
+      "artifact_suspect": true,
+      "vs_full_black_delta": 1.221307505017144e-05
+    }
+  },
+  "first_failure_stage": "B_aligned_decode_chw_fix",
+  "registration_pass": false,
+  "registration_pass_note": "Never true from bbox-out alone; requires landmark/nucleus QC.",
+  "plate_eligible": false,
+  "raw_shape": [
+    6486,
+    8650,
+    3
+  ],
+  "raw_dtype": "uint8",
+  "raw_sha16": "bb6eef0f22ab70e7",
+  "aligned_shape": [
+    3,
+    27316,
+    19962
+  ],
+  "aligned_dtype": "uint8",
+  "aligned_sha16": "da2e32ee0d5bd8b7",
+  "coords_n": 20000,
+  "frac_bbox_out": 0.0,
+  "frac_on_nonwhite_tissue": 1.0,
+  "bbox_out_is_not_registration_pass": true,
+  "visual_status": "artifact_suspect",
+  "qc_pass": false
+}

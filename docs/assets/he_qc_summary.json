@@ -1,0 +1,520 @@
+{
+  "run_id": "heqc_20261208T0947Z",
+  "generated_at": "2026-12-08T09:49:57Z",
+  "protocol": "CUR-01 HE artifact trace: raw vs aligned vs plot-downsample; bbox-out \u2260 registration pass",
+  "plate_status": "BLOCKED",
+  "samples": [
+    {
+      "folder": "Xenium_LUAD_No14",
+      "run_id": "heqc_20261208T0947Z",
+      "generated_at": "2026-12-08T09:47:56Z",
+      "raw_he_path": "/mnt/storage/bzhang/data/lung_cancer_model/takano_kero/Xenium_HE/XeniumHE_LUAD_No14.tif",
+      "aligned_he_path": "/mnt/storage/bzhang/morphgate/results/hexsift/Xenium_LUAD_No14/final/he_aligned.ome.tif",
+      "raw_exists": true,
+      "aligned_exists": true,
+      "stages": {
+        "A_raw_decode": {
+          "black_frac": 0.003334123440925092,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 0.018956916099773242,
+            "tr": 0.014603174603174604,
+            "bl": 0.009523809523809525,
+            "br": 0.0022675736961451248
+          },
+          "stripe_std": 0.04155296558876145,
+          "artifact_suspect": false
+        },
+        "B_aligned_decode_chw_fix": {
+          "black_frac": 0.011443174434273702,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 0.0,
+            "tr": 0.0,
+            "bl": 0.0,
+            "br": 0.0
+          },
+          "stripe_std": 0.0873331213172929,
+          "artifact_suspect": false
+        },
+        "B_aligned_decode_as_is": {
+          "black_frac": 0.0,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 0.0,
+            "tr": 0.0,
+            "bl": 0.0,
+            "br": 0.0
+          },
+          "stripe_std": 0.0,
+          "artifact_suspect": false
+        },
+        "C_plot_downsample": {
+          "black_frac": 0.011452560550082102,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 0.0,
+            "tr": 0.0,
+            "bl": 0.0,
+            "br": 0.0
+          },
+          "stripe_std": 0.08716933334886152,
+          "artifact_suspect": false,
+          "vs_full_black_delta": 9.386115808399445e-06
+        }
+      },
+      "first_failure_stage": "none_detected_by_heuristic",
+      "registration_pass": false,
+      "registration_pass_note": "Never true from bbox-out alone; requires landmark/nucleus QC.",
+      "plate_eligible": false,
+      "raw_shape": [
+        14555,
+        11343,
+        3
+      ],
+      "raw_dtype": "uint8",
+      "raw_sha16": "7ee5d60f9cd36a56",
+      "aligned_shape": [
+        3,
+        34093,
+        48353
+      ],
+      "aligned_dtype": "uint8",
+      "aligned_sha16": "78b0a46c1b09fbf9",
+      "coords_n": 20000,
+      "frac_bbox_out": 0.0,
+      "frac_on_nonwhite_tissue": 1.0,
+      "bbox_out_is_not_registration_pass": true,
+      "visual_status": "heuristic_clean_pending_landmark_qc",
+      "qc_pass": false
+    },
+    {
+      "folder": "Xenium_LUAD_No16",
+      "run_id": "heqc_20261208T0947Z",
+      "generated_at": "2026-12-08T09:48:25Z",
+      "raw_he_path": "/mnt/storage/bzhang/data/lung_cancer_model/takano_kero/Xenium_HE/XeniumHE_LUAD_No16.tif",
+      "aligned_he_path": "/mnt/storage/bzhang/morphgate/results/hexsift/Xenium_LUAD_No16/final/he_aligned.ome.tif",
+      "raw_exists": true,
+      "aligned_exists": true,
+      "stages": {
+        "A_raw_decode": {
+          "black_frac": 0.0028631350739937787,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 0.019323216137241965,
+            "tr": 0.009708737864077669,
+            "bl": 0.009708737864077669,
+            "br": 0.0
+          },
+          "stripe_std": 0.040144599830048526,
+          "artifact_suspect": false
+        },
+        "B_aligned_decode_chw_fix": {
+          "black_frac": 0.9510536929891769,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 1.0,
+            "bl": 1.0,
+            "br": 1.0
+          },
+          "stripe_std": 0.0936617939433409,
+          "artifact_suspect": true
+        },
+        "B_aligned_decode_as_is": {
+          "black_frac": 1.0,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 1.0,
+            "bl": 1.0,
+            "br": 1.0
+          },
+          "stripe_std": 0.0,
+          "artifact_suspect": true
+        },
+        "C_plot_downsample": {
+          "black_frac": 0.9510934965730131,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 1.0,
+            "bl": 1.0,
+            "br": 1.0
+          },
+          "stripe_std": 0.09363074243840713,
+          "artifact_suspect": true,
+          "vs_full_black_delta": 3.9803583836262035e-05
+        }
+      },
+      "first_failure_stage": "B_aligned_decode_chw_fix",
+      "registration_pass": false,
+      "registration_pass_note": "Never true from bbox-out alone; requires landmark/nucleus QC.",
+      "plate_eligible": false,
+      "raw_shape": [
+        11529,
+        8652,
+        3
+      ],
+      "raw_dtype": "uint8",
+      "raw_sha16": "281541a90f723085",
+      "aligned_shape": [
+        3,
+        27298,
+        39873
+      ],
+      "aligned_dtype": "uint8",
+      "aligned_sha16": "13eb47e080653e5c",
+      "coords_n": 20000,
+      "frac_bbox_out": 0.0,
+      "frac_on_nonwhite_tissue": 1.0,
+      "bbox_out_is_not_registration_pass": true,
+      "visual_status": "artifact_suspect",
+      "qc_pass": false
+    },
+    {
+      "folder": "Xenium_LUAD_No17",
+      "run_id": "heqc_20261208T0947Z",
+      "generated_at": "2026-12-08T09:48:45Z",
+      "raw_he_path": "/mnt/storage/bzhang/data/lung_cancer_model/takano_kero/Xenium_HE/XeniumHE_LUAD_No17.tif",
+      "aligned_he_path": "/mnt/storage/bzhang/morphgate/results/hexsift/Xenium_LUAD_No17/final/he_aligned.ome.tif",
+      "raw_exists": true,
+      "aligned_exists": true,
+      "stages": {
+        "A_raw_decode": {
+          "black_frac": 0.002549507218513345,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 0.016460624274298202,
+            "tr": 0.008264462809917356,
+            "bl": 0.008264462809917356,
+            "br": 0.0
+          },
+          "stripe_std": 0.036917579557872414,
+          "artifact_suspect": false
+        },
+        "B_aligned_decode_chw_fix": {
+          "black_frac": 0.6326215800744631,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 0.0,
+            "bl": 0.0,
+            "br": 1.0
+          },
+          "stripe_std": 0.125838242402405,
+          "artifact_suspect": true
+        },
+        "B_aligned_decode_as_is": {
+          "black_frac": 0.5860349127182045,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 0.0,
+            "bl": 1.0,
+            "br": 0.0
+          },
+          "stripe_std": 0.49254237766264436,
+          "artifact_suspect": true
+        },
+        "C_plot_downsample": {
+          "black_frac": 0.6325891556929772,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 0.0,
+            "bl": 0.0,
+            "br": 1.0
+          },
+          "stripe_std": 0.12598478031131735,
+          "artifact_suspect": true,
+          "vs_full_black_delta": 3.242438148587379e-05
+        }
+      },
+      "first_failure_stage": "B_aligned_decode_chw_fix",
+      "registration_pass": false,
+      "registration_pass_note": "Never true from bbox-out alone; requires landmark/nucleus QC.",
+      "plate_eligible": false,
+      "raw_shape": [
+        8505,
+        7308,
+        3
+      ],
+      "raw_dtype": "uint8",
+      "raw_sha16": "0476b3f4e5b8f71e",
+      "aligned_shape": [
+        3,
+        27248,
+        31378
+      ],
+      "aligned_dtype": "uint8",
+      "aligned_sha16": "f0909e662d0dbbdc",
+      "coords_n": 20000,
+      "frac_bbox_out": 0.0,
+      "frac_on_nonwhite_tissue": 1.0,
+      "bbox_out_is_not_registration_pass": true,
+      "visual_status": "artifact_suspect",
+      "qc_pass": false
+    },
+    {
+      "folder": "Xenium_LUAD_No3",
+      "run_id": "heqc_20261208T0947Z",
+      "generated_at": "2026-12-08T09:49:01Z",
+      "raw_he_path": "/mnt/storage/bzhang/data/lung_cancer_model/takano_kero/Xenium_HE/XeniumHE_LUAD_No3.tif",
+      "aligned_he_path": "/mnt/storage/bzhang/morphgate/results/hexsift/Xenium_LUAD_No3/final/he_aligned.ome.tif",
+      "raw_exists": true,
+      "aligned_exists": true,
+      "stages": {
+        "A_raw_decode": {
+          "black_frac": 0.004116695221778032,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 0.016736106207188756,
+            "tr": 0.008403361344537815,
+            "bl": 0.016736106207188756,
+            "br": 0.008403361344537815
+          },
+          "stripe_std": 0.04914180946617131,
+          "artifact_suspect": false
+        },
+        "B_aligned_decode_chw_fix": {
+          "black_frac": 0.9372899335807348,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 1.0,
+            "bl": 1.0,
+            "br": 1.0
+          },
+          "stripe_std": 0.07238236154610272,
+          "artifact_suspect": true
+        },
+        "B_aligned_decode_as_is": {
+          "black_frac": 0.8995037220843672,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 1.0,
+            "bl": 1.0,
+            "br": 1.0
+          },
+          "stripe_std": 0.3006605661551522,
+          "artifact_suspect": true
+        },
+        "C_plot_downsample": {
+          "black_frac": 0.9373245086241476,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 1.0,
+            "bl": 1.0,
+            "br": 1.0
+          },
+          "stripe_std": 0.0723876234846628,
+          "artifact_suspect": true,
+          "vs_full_black_delta": 3.457504341286555e-05
+        }
+      },
+      "first_failure_stage": "B_aligned_decode_chw_fix",
+      "registration_pass": false,
+      "registration_pass_note": "Never true from bbox-out alone; requires landmark/nucleus QC.",
+      "plate_eligible": false,
+      "raw_shape": [
+        11524,
+        9996,
+        3
+      ],
+      "raw_dtype": "uint8",
+      "raw_sha16": "3fb6ac08635a0fd7",
+      "aligned_shape": [
+        3,
+        33022,
+        39857
+      ],
+      "aligned_dtype": "uint8",
+      "aligned_sha16": "7d02d9b5c5432df0",
+      "coords_n": 20000,
+      "frac_bbox_out": 0.0,
+      "frac_on_nonwhite_tissue": 1.0,
+      "bbox_out_is_not_registration_pass": true,
+      "visual_status": "artifact_suspect",
+      "qc_pass": false
+    },
+    {
+      "folder": "Xenium_TSU-25",
+      "run_id": "heqc_20261208T0947Z",
+      "generated_at": "2026-12-08T09:49:26Z",
+      "raw_he_path": "/mnt/storage/bzhang/data/lung_cancer_model/takano_kero/Xenium_HE/XeniumHE_TSU-25.tif",
+      "aligned_he_path": "/mnt/storage/bzhang/morphgate/results/hexsift/Xenium_TSU-25/final/he_aligned.ome.tif",
+      "raw_exists": true,
+      "aligned_exists": true,
+      "stages": {
+        "A_raw_decode": {
+          "black_frac": 0.0027004640309235195,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 0.018518518518518517,
+            "tr": 0.009259259259259259,
+            "bl": 0.009259259259259259,
+            "br": 0.0
+          },
+          "stripe_std": 0.03917770430015842,
+          "artifact_suspect": false
+        },
+        "B_aligned_decode_chw_fix": {
+          "black_frac": 0.9806092835144008,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 1.0,
+            "bl": 1.0,
+            "br": 1.0
+          },
+          "stripe_std": 0.035009453317690335,
+          "artifact_suspect": true
+        },
+        "B_aligned_decode_as_is": {
+          "black_frac": 0.9589552238805971,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 1.0,
+            "bl": 1.0,
+            "br": 1.0
+          },
+          "stripe_std": 0.19839380653818575,
+          "artifact_suspect": true
+        },
+        "C_plot_downsample": {
+          "black_frac": 0.980621496589451,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 1.0,
+            "bl": 1.0,
+            "br": 1.0
+          },
+          "stripe_std": 0.03500550680918537,
+          "artifact_suspect": true,
+          "vs_full_black_delta": 1.221307505017144e-05
+        }
+      },
+      "first_failure_stage": "B_aligned_decode_chw_fix",
+      "registration_pass": false,
+      "registration_pass_note": "Never true from bbox-out alone; requires landmark/nucleus QC.",
+      "plate_eligible": false,
+      "raw_shape": [
+        6486,
+        8650,
+        3
+      ],
+      "raw_dtype": "uint8",
+      "raw_sha16": "bb6eef0f22ab70e7",
+      "aligned_shape": [
+        3,
+        27316,
+        19962
+      ],
+      "aligned_dtype": "uint8",
+      "aligned_sha16": "da2e32ee0d5bd8b7",
+      "coords_n": 20000,
+      "frac_bbox_out": 0.0,
+      "frac_on_nonwhite_tissue": 1.0,
+      "bbox_out_is_not_registration_pass": true,
+      "visual_status": "artifact_suspect",
+      "qc_pass": false
+    },
+    {
+      "folder": "Xenium_TSU-41",
+      "run_id": "heqc_20261208T0947Z",
+      "generated_at": "2026-12-08T09:49:37Z",
+      "raw_he_path": "/mnt/storage/bzhang/data/lung_cancer_model/takano_kero/Xenium_HE/XeniumHE_TSU-41.tif",
+      "aligned_he_path": "/mnt/storage/bzhang/morphgate/results/hexsift/Xenium_TSU-41/final/he_aligned.ome.tif",
+      "raw_exists": true,
+      "aligned_exists": true,
+      "stages": {
+        "A_raw_decode": {
+          "black_frac": 0.0,
+          "white_frac": 0.08677864789606488,
+          "corner_black": {
+            "tl": 0.0,
+            "tr": 0.0,
+            "bl": 0.0,
+            "br": 0.0
+          },
+          "stripe_std": 0.0,
+          "artifact_suspect": false
+        },
+        "B_aligned_decode_chw_fix": {
+          "black_frac": 0.10766606787333251,
+          "white_frac": 0.042899110889175675,
+          "corner_black": {
+            "tl": 0.39078768673607966,
+            "tr": 0.4392258940697148,
+            "bl": 0.38682661837935717,
+            "br": 0.441376188320507
+          },
+          "stripe_std": 0.26892985308732104,
+          "artifact_suspect": true
+        },
+        "B_aligned_decode_as_is": {
+          "black_frac": 1.0,
+          "white_frac": 0.0,
+          "corner_black": {
+            "tl": 1.0,
+            "tr": 1.0,
+            "bl": 1.0,
+            "br": 1.0
+          },
+          "stripe_std": 0.0,
+          "artifact_suspect": true
+        },
+        "C_plot_downsample": {
+          "black_frac": 0.10788038624631471,
+          "white_frac": 0.04279117869515075,
+          "corner_black": {
+            "tl": 0.38584710743801653,
+            "tr": 0.4373852157943067,
+            "bl": 0.38613406795224975,
+            "br": 0.4391643709825528
+          },
+          "stripe_std": 0.2686843058160983,
+          "artifact_suspect": true,
+          "vs_full_black_delta": 0.00021431837298220568
+        }
+      },
+      "first_failure_stage": "B_aligned_decode_chw_fix",
+      "registration_pass": false,
+      "registration_pass_note": "Never true from bbox-out alone; requires landmark/nucleus QC.",
+      "plate_eligible": false,
+      "raw_shape": [
+        12151,
+        9051,
+        3
+      ],
+      "raw_dtype": "uint8",
+      "raw_sha16": "14f30d8b5b9d7cc7",
+      "aligned_shape": [
+        3,
+        23895,
+        34116
+      ],
+      "aligned_dtype": "uint8",
+      "aligned_sha16": "66faa784461cc3db",
+      "coords_n": 19982,
+      "frac_bbox_out": 0.0,
+      "frac_on_nonwhite_tissue": 0.8801421279151236,
+      "bbox_out_is_not_registration_pass": true,
+      "visual_status": "artifact_suspect",
+      "qc_pass": false
+    }
+  ],
+  "first_failure_by_sample": {
+    "Xenium_LUAD_No14": "none_detected_by_heuristic",
+    "Xenium_LUAD_No16": "B_aligned_decode_chw_fix",
+    "Xenium_LUAD_No17": "B_aligned_decode_chw_fix",
+    "Xenium_LUAD_No3": "B_aligned_decode_chw_fix",
+    "Xenium_TSU-25": "B_aligned_decode_chw_fix",
+    "Xenium_TSU-41": "B_aligned_decode_chw_fix"
+  }
+}
