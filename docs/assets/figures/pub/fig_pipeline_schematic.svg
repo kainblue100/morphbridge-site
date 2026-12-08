@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="416.16pt" height="114.192pt" viewBox="0 0 416.16 114.192" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="416.16pt" height="158.544pt" viewBox="0 0 416.16 158.544" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-08T16:52:48.108548</dc:date>
+    <dc:date>2026-12-08T17:07:00.803765</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,8 +21,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 114.192 
-L 416.16 114.192 
+   <path d="M 0 158.544 
+L 416.16 158.544 
 L 416.16 0 
 L 0 0 
 z
@@ -30,134 +30,70 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 25.68096 80.54712 
-L 81.12384 80.54712 
-Q 84.33792 80.54712 84.33792 76.55544 
-L 84.33792 35.14176 
-Q 84.33792 31.15008 81.12384 31.15008 
-L 25.68096 31.15008 
-Q 22.46688 31.15008 22.46688 35.14176 
-L 22.46688 76.55544 
-Q 22.46688 80.54712 25.68096 80.54712 
+    <path d="M 20.85984 48.6414 
+L 395.30016 48.6414 
+Q 397.71072 48.6414 397.71072 45.9387 
+L 397.71072 11.25405 
+Q 397.71072 8.55135 395.30016 8.55135 
+L 20.85984 8.55135 
+Q 18.44928 8.55135 18.44928 11.25405 
+L 18.44928 45.9387 
+Q 18.44928 48.6414 20.85984 48.6414 
 z
-" clip-path="url(#pf57fd88a08)" style="fill: #f7f7f7; stroke: #0072b2; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#pd8ec379398)" style="fill: #e8f4fc; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
-    <path d="M 97.99776 80.54712 
-L 153.44064 80.54712 
-Q 156.65472 80.54712 156.65472 76.55544 
-L 156.65472 35.14176 
-Q 156.65472 31.15008 153.44064 31.15008 
-L 97.99776 31.15008 
-Q 94.78368 31.15008 94.78368 35.14176 
-L 94.78368 76.55544 
-Q 94.78368 80.54712 97.99776 80.54712 
+    <path d="M 20.85984 93.6864 
+L 395.30016 93.6864 
+Q 397.71072 93.6864 397.71072 90.9837 
+L 397.71072 56.29905 
+Q 397.71072 53.59635 395.30016 53.59635 
+L 20.85984 53.59635 
+Q 18.44928 53.59635 18.44928 56.29905 
+L 18.44928 90.9837 
+Q 18.44928 93.6864 20.85984 93.6864 
 z
-" clip-path="url(#pf57fd88a08)" style="fill: #f7f7f7; stroke: #0072b2; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#pd8ec379398)" style="fill: #eaf7ea; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 170.31456 80.54712 
-L 225.75744 80.54712 
-Q 228.97152 80.54712 228.97152 76.55544 
-L 228.97152 35.14176 
-Q 228.97152 31.15008 225.75744 31.15008 
-L 170.31456 31.15008 
-Q 167.10048 31.15008 167.10048 35.14176 
-L 167.10048 76.55544 
-Q 167.10048 80.54712 170.31456 80.54712 
+    <path d="M 20.85984 138.7314 
+L 395.30016 138.7314 
+Q 397.71072 138.7314 397.71072 136.0287 
+L 397.71072 101.34405 
+Q 397.71072 98.64135 395.30016 98.64135 
+L 20.85984 98.64135 
+Q 18.44928 98.64135 18.44928 101.34405 
+L 18.44928 136.0287 
+Q 18.44928 138.7314 20.85984 138.7314 
 z
-" clip-path="url(#pf57fd88a08)" style="fill: #f7f7f7; stroke: #0072b2; stroke-width: 0.9; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 242.63136 80.54712 
-L 298.07424 80.54712 
-Q 301.28832 80.54712 301.28832 76.55544 
-L 301.28832 35.14176 
-Q 301.28832 31.15008 298.07424 31.15008 
-L 242.63136 31.15008 
-Q 239.41728 31.15008 239.41728 35.14176 
-L 239.41728 76.55544 
-Q 239.41728 80.54712 242.63136 80.54712 
-z
-" clip-path="url(#pf57fd88a08)" style="fill: #f7f7f7; stroke: #0072b2; stroke-width: 0.9; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 314.94816 80.54712 
-L 370.39104 80.54712 
-Q 373.60512 80.54712 373.60512 76.55544 
-L 373.60512 35.14176 
-Q 373.60512 31.15008 370.39104 31.15008 
-L 314.94816 31.15008 
-Q 311.73408 31.15008 311.73408 35.14176 
-L 311.73408 76.55544 
-Q 311.73408 80.54712 314.94816 80.54712 
-z
-" clip-path="url(#pf57fd88a08)" style="fill: #f7f7f7; stroke: #0072b2; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#pd8ec379398)" style="fill: #f7f0e8; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
-    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(38.596619 54.242914)">HEX-SIFT</text>
-    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(46.536267 61.317377)">align</text>
-   </g>
-   <g id="patch_7">
-    <path d="M 87.54023 57.096 
-Q 89.558358 57.096 90.68206 57.096 
-" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
-    <path d="M 87.88206 55.696 
-L 90.68206 57.096 
-L 87.88206 58.496 
-" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="27.288" y="24.777205" transform="rotate(-0 27.288 24.777205)">Train (uses measured expr / CXG labels)</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(107.838106 54.242977)">CXG / LuCA</text>
-    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(117.228067 61.31744)">labels</text>
-   </g>
-   <g id="patch_8">
-    <path d="M 159.85703 57.096 
-Q 161.875158 57.096 162.99886 57.096 
-" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
-    <path d="M 160.19886 55.696 
-L 162.99886 57.096 
-L 160.19886 58.496 
-" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="27.288" y="39.383276" transform="rotate(-0 27.288 39.383276)">HEX-SIFT packs → UNI + heads · CT CE + expr MSE · type-mean cond.</text>
    </g>
    <g id="text_3">
-    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(186.114086 54.242977)">UNI e2e</text>
-    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(186.293852 61.31744)">0.5 mpp</text>
-   </g>
-   <g id="patch_9">
-    <path d="M 232.17383 57.096 
-Q 234.191958 57.096 235.31566 57.096 
-" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
-    <path d="M 232.51566 55.696 
-L 235.31566 57.096 
-L 232.51566 58.496 
-" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="27.288" y="69.822205" transform="rotate(-0 27.288 69.822205)">H&amp;E inference (deploy)</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(259.151472 54.242977)">Holdout</text>
-    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(249.488816 61.31744)">No17+TSU-41</text>
-   </g>
-   <g id="patch_10">
-    <path d="M 304.49063 57.096 
-Q 306.508758 57.096 307.63246 57.096 
-" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
-    <path d="M 304.83246 55.696 
-L 307.63246 57.096 
-L 304.83246 58.496 
-" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="27.288" y="84.428276" transform="rotate(-0 27.288 84.428276)">H&amp;E patch only → predicted type + expression · no measured RNA / GT type input</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(328.940381 54.241073)">Live docs</text>
-    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(326.416553 61.319218)">JSON sync</text>
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="27.288" y="114.867205" transform="rotate(-0 27.288 114.867205)">Eval matching</text>
    </g>
    <g id="text_6">
-    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="15.2352" y="19.674" transform="rotate(-0 15.2352 19.674)">MorphBridge single-cell path (not UNet3+/GHIST clone)</text>
+    <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="27.288" y="129.473276" transform="rotate(-0 27.288 129.473276)">pair to measured cells · PCC / SVG / CT vs ref · coverage &amp; match rate</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="19.2528" y="16.209" transform="rotate(-0 19.2528 16.209)">MorphBridge candidate is independent of GHIST/GHIST+ weights · GHIST only as separate baseline when runnable</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pf57fd88a08">
-   <rect x="7.2" y="7.2" width="401.76" height="99.792"/>
+  <clipPath id="pd8ec379398">
+   <rect x="7.2" y="7.2" width="401.76" height="144.144"/>
   </clipPath>
  </defs>
 </svg>

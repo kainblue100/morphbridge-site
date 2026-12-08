@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-title-en="MorphBridge — multi-sample HEX-SIFT labels" data-title-zh="MorphBridge — 多样本 HEX-SIFT 标注">
+<html lang="en" data-title-en="MorphBridge — registration & label QA" data-title-zh="MorphBridge — 配准与标注 QA">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MorphBridge — Compare</title>
-  <link rel="stylesheet" href="../assets/styles.css?v=3" />
+  <title>MorphBridge — Compare / QA</title>
+  <link rel="stylesheet" href="../assets/styles.css?v=4" />
   <script src="../assets/i18n.js?v=2"></script>
-  <script src="../assets/live.js?v=1" defer></script>
+  <script src="../assets/live.js?v=2" defer></script>
 </head>
 <body data-refresh-sec="45">
   <header class="topbar">
@@ -16,7 +16,7 @@
         <nav class="nav">
           <a href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
           <a href="../results/index.html"><span data-lang="en">Results</span><span data-lang="zh">结果</span></a>
-          <a class="active" href="index.html"><span data-lang="en">UMAP / Labels</span><span data-lang="zh">UMAP / 标注</span></a>
+          <a class="active" href="index.html"><span data-lang="en">QA / Labels</span><span data-lang="zh">QA / 标注</span></a>
           <a href="../modules/index.html"><span data-lang="en">Modules</span><span data-lang="zh">模块</span></a>
           <a href="../gap/index.html"><span data-lang="en">Gap</span><span data-lang="zh">差距</span></a>
         </nav>
@@ -26,42 +26,42 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow" data-lang="en">Live · MorphBridge QA · auto-refresh 45s</p>
-      <p class="eyebrow" data-lang="zh">实时 · MorphBridge QA · 45 秒刷新</p>
-      <h1 data-lang="en">HEX-SIFT multi-sample cell labels on H&amp;E</h1>
-      <h1 data-lang="zh">HEX-SIFT 多样本：H&amp;E 上的细粒度细胞标注</h1>
+      <p class="eyebrow" data-lang="en">P0 · registration QA blocked</p>
+      <p class="eyebrow" data-lang="zh">P0 · 配准 QA 阻塞</p>
+      <h1 data-lang="en">HEX-SIFT multi-sample QA (not a publication plate)</h1>
+      <h1 data-lang="zh">HEX-SIFT 多样本 QA（非投稿拼板）</h1>
       <p class="lead" data-lang="en">
-        Same-sample HEX-SIFT registration, HLCA <code>cell_type</code> fine labels (~40 classes), six Xenium samples.
-        Does not modify CellField’s public comparison page.
+        Five of six H&amp;E bases show wedge/stripe artifacts. <code>out=0</code> is bbox-in-image only.
+        Separating bare H&amp;E, aligned H&amp;E, nucleus contours, and RNA reference labels is required before main figures.
       </p>
       <p class="lead" data-lang="zh">
-        同样本 HEX-SIFT 配准、HLCA <code>cell_type</code> 细分类（约 40 类）、六个 Xenium 样本。
-        不修改 CellField 公开 comparison 页。
+        六片中五片底图有楔形/斜纹伪影。<code>out=0</code> 仅表示坐标落在图像包围盒内。
+        主图之前必须分开裸 H&amp;E、对齐 H&amp;E、核轮廓与 RNA 参考标签。
       </p>
     </section>
 
     <div id="live-status" class="card">…</div>
     <div id="live-e2e" class="card">…</div>
 
-    <h2 data-lang="en">Per-sample QA</h2>
-    <h2 data-lang="zh">分样本 QA</h2>
-    <div id="qa-table" class="card">…</div>
-
     <figure>
-      <img src="../assets/figures/fig_hexsift_multisample.png?v=2" alt="HEX-SIFT multi-sample plate" />
-      <figcaption data-lang="en"><strong>Plate.</strong> Same-sample HEX-SIFT H&amp;E with HLCA fine labels (publication composite).</figcaption>
-      <figcaption data-lang="zh"><strong>拼板。</strong> 同样本 HEX-SIFT H&amp;E + HLCA 细分类（投稿级拼图）。</figcaption>
+      <img src="../assets/figures/fig_hexsift_qa_blocked.png?v=3" alt="QA blocked notice" />
+      <figcaption data-lang="en"><strong>Status.</strong> Former “publication plate” withdrawn (audit M01).</figcaption>
+      <figcaption data-lang="zh"><strong>状态。</strong> 原“投稿级拼板”已撤下（审计 M01）。</figcaption>
     </figure>
 
-    <h2 data-lang="en">H&amp;E overlays (fine labels)</h2>
-    <h2 data-lang="zh">H&amp;E 叠加（细分类）</h2>
+    <h2 data-lang="en">Per-sample QA table</h2>
+    <h2 data-lang="zh">分样本 QA 表</h2>
+    <div id="qa-table" class="card">…</div>
+
+    <h2 data-lang="en">Debug overlays (not main figures)</h2>
+    <h2 data-lang="zh">调试叠加（非主图）</h2>
     <div id="overlays" class="grid"></div>
     <pre id="qa-json"></pre>
   </main>
 
   <footer>
-    <span data-lang="en">MorphBridge · HEX-SIFT multi-sample compare</span>
-    <span data-lang="zh">MorphBridge · HEX-SIFT 多样本对比</span>
+    <span data-lang="en">MorphBridge · registration QA</span>
+    <span data-lang="zh">MorphBridge · 配准 QA</span>
   </footer>
 </body>
 </html>

@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MorphBridge Modules</title>
-  <link rel="stylesheet" href="../assets/styles.css?v=2" />
+  <link rel="stylesheet" href="../assets/styles.css?v=4" />
   <script src="../assets/i18n.js?v=2"></script>
-  <script src="../assets/live.js?v=1" defer></script>
+  <script src="../assets/live.js?v=2" defer></script>
 </head>
 <body data-refresh-sec="45">
   <header class="topbar">
@@ -17,7 +17,7 @@
           <a href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
           <a href="../results/index.html"><span data-lang="en">Results</span><span data-lang="zh">结果</span></a>
           <a class="active" href="index.html"><span data-lang="en">Modules</span><span data-lang="zh">模块</span></a>
-          <a href="../compare/index.html"><span data-lang="en">Compare</span><span data-lang="zh">对比</span></a>
+          <a href="../compare/index.html"><span data-lang="en">QA</span><span data-lang="zh">QA</span></a>
           <a href="../gap/index.html"><span data-lang="en">Gap</span><span data-lang="zh">差距</span></a>
         </nav>
       </div>
@@ -26,15 +26,17 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow" data-lang="en">Live modules · auto-refresh 45s</p>
-      <p class="eyebrow" data-lang="zh">实时模块 · 45 秒刷新</p>
+      <p class="eyebrow" data-lang="en">Evidence levels · not green “done” bars</p>
+      <p class="eyebrow" data-lang="zh">证据级别 · 非绿色“完成”条</p>
       <h1 data-lang="en">Product modules</h1>
       <h1 data-lang="zh">产品模块</h1>
       <p class="lead" data-lang="en">
-        Priority: beat GHIST at single-cell. Parallel: compare QA, full transcriptome, proteomics stub, cross-atlas, subtypes, CNV.
+        Priority remains honest single-cell evaluation. Parallel stubs are labeled by evidence level:
+        RNA protein proxy, expression-derived chromosome score, exploratory domains, cross-atlas consistency.
       </p>
       <p class="lead" data-lang="zh">
-        优先：单细胞超 GHIST。并行：对比 QA、全转录组、蛋白组代理、跨图谱、空间分型、CNV。
+        优先仍是诚实的单细胞评测。并行 stub 按证据级别标注：
+        RNA 蛋白代理、表达衍生染色体分数、探索性结构域、跨图谱一致性。
       </p>
     </section>
 
@@ -42,23 +44,23 @@
     <div id="live-e2e" class="card">…</div>
 
     <figure>
-      <img src="../assets/figures/fig_modules_status.png?v=2" alt="Module status" style="max-width:420px" />
-      <figcaption data-lang="en"><strong>Modules.</strong> Live summary JSON availability for parallel product tracks.</figcaption>
-      <figcaption data-lang="zh"><strong>模块。</strong> 并行产品线的实时 summary JSON 可用性。</figcaption>
+      <img src="../assets/figures/fig_modules_status.png?v=3" alt="Module evidence table" />
+      <figcaption data-lang="en"><strong>Modules.</strong> JSON present ≠ validated CNV / protein / subtype.</figcaption>
+      <figcaption data-lang="zh"><strong>模块。</strong> JSON 存在 ≠ 已验证的 CNV / 蛋白 / 亚型。</figcaption>
     </figure>
 
-    <h2 data-lang="en">Module outputs (live JSON)</h2>
-    <h2 data-lang="zh">模块产出（实时 JSON）</h2>
+    <h2 data-lang="en">Live module table</h2>
+    <h2 data-lang="zh">实时模块表</h2>
     <div id="live-modules" class="card">…</div>
 
     <div class="grid" style="margin-top:2rem">
-      <article class="card"><h3>M0 · Beat GHIST</h3><p>0.5 mpp full UNI e2e · holdout No17+TSU-41</p></article>
-      <article class="card"><h3>M1 · Compare</h3><p>HEX-SIFT multi-sample · ~40-class HLCA labels</p></article>
-      <article class="card"><h3>M2 · Full TX</h3><p>LuCA ridge panel completion</p></article>
-      <article class="card"><h3>M3 · Proteomics</h3><p>Transcript-proxy proteins · HEMIT pending</p></article>
-      <article class="card"><h3>M4 · Cross-cancer</h3><p>LUAD/HLCA/LuCA coarse agreement</p></article>
-      <article class="card"><h3>M5 · Subtype</h3><p>8 spatial domains + composition</p></article>
-      <article class="card"><h3>M6 · CNV</h3><p>Windowed CNV proxy + clones</p></article>
+      <article class="card"><h3>M0 · Beat GHIST (SC)</h3><p>Full-UNI e2e · holdout — separate from spot lit.</p></article>
+      <article class="card"><h3>M1 · Compare / QA</h3><p>HEX-SIFT · registration QC currently blocked</p></article>
+      <article class="card"><h3>M2 · Full TX</h3><p>Ridge panel completion · reference extrapolation</p></article>
+      <article class="card"><h3>M3 · Proteomics</h3><p>RNA proxy proteins · not HEMIT molecular assay</p></article>
+      <article class="card"><h3>M4 · Cross-atlas</h3><p>Label agreement · not independent cancer validation</p></article>
+      <article class="card"><h3>M5 · Domains</h3><p>Exploratory 8-domain clustering</p></article>
+      <article class="card"><h3>M6 · CNV proxy</h3><p>Expr-window scores + KMeans · not confirmed clones</p></article>
     </div>
   </main>
 </body>

@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-08T08:52:37Z",
+  "updated_at": "2026-12-08T09:06:39Z",
   "gpu": [
     {
       "index": "0",
       "memory": "10528 MiB",
-      "util": "99 %"
+      "util": "98 %"
     },
     {
       "index": "1",
       "memory": "1581 MiB",
-      "util": "88 %"
+      "util": "89 %"
     }
   ],
   "jobs": [

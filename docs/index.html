@@ -6,7 +6,7 @@
   <title>MorphBridge</title>
   <link rel="stylesheet" href="assets/styles.css?v=2" />
   <script src="assets/i18n.js?v=2"></script>
-  <script src="assets/live.js?v=1" defer></script>
+  <script src="assets/live.js?v=2" defer></script>
 </head>
 <body data-refresh-sec="45">
   <header class="topbar">
@@ -87,14 +87,19 @@
     </div>
 
     <figure>
-      <img src="assets/figures/fig_pipeline_schematic.png?v=2" alt="MorphBridge pipeline" />
-      <figcaption data-lang="en"><strong>Figure 1.</strong> Current single-cell path: HEX-SIFT → CXG/LuCA labels → UNI e2e (0.5 mpp) → holdout No17+TSU-41 → live docs.</figcaption>
-      <figcaption data-lang="zh"><strong>图 1。</strong> 当前单细胞路径：HEX-SIFT → CXG/LuCA 标注 → UNI e2e（0.5 mpp）→ holdout No17+TSU-41 → 实时文档。</figcaption>
+      <img src="assets/figures/fig_pipeline_schematic.png?v=3" alt="MorphBridge swimlanes" />
+      <figcaption data-lang="en"><strong>Figure 1.</strong> Train · H&amp;E inference · eval matching as separate swimlanes (audit M08).</figcaption>
+      <figcaption data-lang="zh"><strong>图 1。</strong> 训练 · H&amp;E 推理 · 评测匹配分泳道（审计 M08）。</figcaption>
     </figure>
     <figure>
-      <img src="assets/figures/fig_holdout_benchmark.png?v=2" alt="Holdout benchmark" />
-      <figcaption data-lang="en"><strong>Figure 2.</strong> Live holdout metrics vs GHIST literature references (Nature-style quantitative grid).</figcaption>
-      <figcaption data-lang="zh"><strong>图 2。</strong> 实时 holdout 指标对照 GHIST 文献线（Nature 风格定量网格）。</figcaption>
+      <img src="assets/figures/fig_holdout_benchmark.png?v=3" alt="Xenium holdout only" />
+      <figcaption data-lang="en"><strong>Figure 2.</strong> Lung Xenium holdout metrics only — not ranked against breast HER2ST GHIST literature.</figcaption>
+      <figcaption data-lang="zh"><strong>图 2。</strong> 仅肺 Xenium holdout 指标 — 不与乳腺 HER2ST GHIST 文献同轴排名。</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/figures/fig_literature_tasks.png?v=3" alt="Task table" />
+      <figcaption data-lang="en"><strong>Figure 3.</strong> Separate tasks table (spot / SC / literature).</figcaption>
+      <figcaption data-lang="zh"><strong>图 3。</strong> 分任务表（spot / 单细胞 / 文献）。</figcaption>
     </figure>
 
     <h2 data-lang="en">What you can do here</h2>

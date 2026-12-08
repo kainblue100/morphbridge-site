@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="416.16pt" height="103.104pt" viewBox="0 0 416.16 103.104" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T17:07:01.692932</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 103.104 
+L 416.16 103.104 
+L 416.16 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 27.288 84.37248 
+L 388.872 84.37248 
+Q 396.9072 84.37248 396.9072 82.5984 
+L 396.9072 20.5056 
+Q 396.9072 18.73152 388.872 18.73152 
+L 27.288 18.73152 
+Q 19.2528 18.73152 19.2528 20.5056 
+L 19.2528 82.5984 
+Q 19.2528 84.37248 27.288 84.37248 
+z
+" clip-path="url(#p316798293d)" style="fill: #f8d7da; stroke: #842029; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #842029" x="208.08" y="49.445814" transform="rotate(-0 208.08 49.445814)">HEX-SIFT multi-sample H&amp;E overlays — REGISTRATION QA BLOCKED</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #842029" transform="translate(48.183555 65.66165)">Wedge/stripe artifacts on No14/No16/No17/No3/TSU-25 · out=0 only means in-image bbox, not nucleus match.</text>
+    <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #842029" transform="translate(69.617305 72.739921)">Do not treat as publication plate until bare HE / aligned HE / plot thumbnail + landmark QC pass.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p316798293d">
+   <rect x="7.2" y="7.2" width="401.76" height="88.704"/>
+  </clipPath>
+ </defs>
+</svg>

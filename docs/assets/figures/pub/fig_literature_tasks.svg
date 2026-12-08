@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="416.16pt" height="187.456219pt" viewBox="0 0 416.16 187.456219" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T17:06:57.489321</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 187.456219 
+L 416.16 187.456219 
+L 416.16 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="table_1">
+    <g id="patch_2">
+     <path d="M 7.2 62.140219 
+L 74.16 62.140219 
+L 74.16 45.940219 
+L 7.2 45.940219 
+z
+" style="fill: #eeeeee; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_1">
+     <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="40.68" y="55.592953" transform="rotate(-0 40.68 55.592953)">Task</text>
+    </g>
+    <g id="patch_3">
+     <path d="M 74.16 62.140219 
+L 141.12 62.140219 
+L 141.12 45.940219 
+L 74.16 45.940219 
+z
+" style="fill: #eeeeee; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_2">
+     <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="107.64" y="55.592953" transform="rotate(-0 107.64 55.592953)">Tissue / platform</text>
+    </g>
+    <g id="patch_4">
+     <path d="M 141.12 62.140219 
+L 208.08 62.140219 
+L 208.08 45.940219 
+L 141.12 45.940219 
+z
+" style="fill: #eeeeee; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_3">
+     <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="174.6" y="55.592953" transform="rotate(-0 174.6 55.592953)">Method</text>
+    </g>
+    <g id="patch_5">
+     <path d="M 208.08 62.140219 
+L 275.04 62.140219 
+L 275.04 45.940219 
+L 208.08 45.940219 
+z
+" style="fill: #eeeeee; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_4">
+     <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="241.56" y="55.592953" transform="rotate(-0 241.56 55.592953)">Metric</text>
+    </g>
+    <g id="patch_6">
+     <path d="M 275.04 62.140219 
+L 342 62.140219 
+L 342 45.940219 
+L 275.04 45.940219 
+z
+" style="fill: #eeeeee; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_5">
+     <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="308.52" y="55.592953" transform="rotate(-0 308.52 55.592953)">Value</text>
+    </g>
+    <g id="patch_7">
+     <path d="M 342 62.140219 
+L 408.96 62.140219 
+L 408.96 45.940219 
+L 342 45.940219 
+z
+" style="fill: #eeeeee; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_6">
+     <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="375.48" y="55.592953" transform="rotate(-0 375.48 55.592953)">Status</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 7.2 78.340219 
+L 74.16 78.340219 
+L 74.16 62.140219 
+L 7.2 62.140219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="13.896" y="71.792953" transform="rotate(-0 13.896 71.792953)">Spot expr</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 74.16 78.340219 
+L 141.12 78.340219 
+L 141.12 62.140219 
+L 74.16 62.140219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="80.856" y="71.792953" transform="rotate(-0 80.856 71.792953)">Breast HER2ST</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 141.12 78.340219 
+L 208.08 78.340219 
+L 208.08 62.140219 
+L 141.12 62.140219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="147.816" y="71.792895" transform="rotate(-0 147.816 71.792895)">Fu GHIST (lit.)</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 208.08 78.340219 
+L 275.04 78.340219 
+L 275.04 62.140219 
+L 208.08 62.140219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="214.776" y="71.792953" transform="rotate(-0 214.776 71.792953)">PCC / SVG</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 275.04 78.340219 
+L 342 78.340219 
+L 342 62.140219 
+L 275.04 62.140219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="281.736" y="71.792953" transform="rotate(-0 281.736 71.792953)">~0.16 / ~0.27</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 342 78.340219 
+L 408.96 78.340219 
+L 408.96 62.140219 
+L 342 62.140219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="348.696" y="71.792895" transform="rotate(-0 348.696 71.792895)">literature only</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 7.2 94.540219 
+L 74.16 94.540219 
+L 74.16 78.340219 
+L 7.2 78.340219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="13.896" y="87.992953" transform="rotate(-0 13.896 87.992953)">Spot expr</text>
+    </g>
+    <g id="patch_15">
+     <path d="M 74.16 94.540219 
+L 141.12 94.540219 
+L 141.12 78.340219 
+L 74.16 78.340219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="80.856" y="87.992953" transform="rotate(-0 80.856 87.992953)">Breast HER2ST</text>
+    </g>
+    <g id="patch_16">
+     <path d="M 141.12 94.540219 
+L 208.08 94.540219 
+L 208.08 78.340219 
+L 141.12 78.340219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="147.816" y="87.992953" transform="rotate(-0 147.816 87.992953)">MB-X CTransPath open</text>
+    </g>
+    <g id="patch_17">
+     <path d="M 208.08 94.540219 
+L 275.04 94.540219 
+L 275.04 78.340219 
+L 208.08 78.340219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="214.776" y="87.992953" transform="rotate(-0 214.776 87.992953)">PCC / SVG</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 275.04 94.540219 
+L 342 94.540219 
+L 342 78.340219 
+L 275.04 78.340219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="281.736" y="87.992953" transform="rotate(-0 281.736 87.992953)">0.094 / 0.247</text>
+    </g>
+    <g id="patch_19">
+     <path d="M 342 94.540219 
+L 408.96 94.540219 
+L 408.96 78.340219 
+L 342 78.340219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="348.696" y="87.992895" transform="rotate(-0 348.696 87.992895)">Wang fold archive</text>
+    </g>
+    <g id="patch_20">
+     <path d="M 7.2 110.740219 
+L 74.16 110.740219 
+L 74.16 94.540219 
+L 7.2 94.540219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="13.896" y="104.192953" transform="rotate(-0 13.896 104.192953)">Spot-as-node</text>
+    </g>
+    <g id="patch_21">
+     <path d="M 74.16 110.740219 
+L 141.12 110.740219 
+L 141.12 94.540219 
+L 74.16 94.540219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="80.856" y="104.192953" transform="rotate(-0 80.856 104.192953)">Breast HER2ST</text>
+    </g>
+    <g id="patch_22">
+     <path d="M 141.12 110.740219 
+L 208.08 110.740219 
+L 208.08 94.540219 
+L 141.12 94.540219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="147.816" y="104.192953" transform="rotate(-0 147.816 104.192953)">CellField DenseNet</text>
+    </g>
+    <g id="patch_23">
+     <path d="M 208.08 110.740219 
+L 275.04 110.740219 
+L 275.04 94.540219 
+L 208.08 94.540219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="214.776" y="104.192953" transform="rotate(-0 214.776 104.192953)">PCC / SVG</text>
+    </g>
+    <g id="patch_24">
+     <path d="M 275.04 110.740219 
+L 342 110.740219 
+L 342 94.540219 
+L 275.04 94.540219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="281.736" y="104.192953" transform="rotate(-0 281.736 104.192953)">0.210 / 0.273</text>
+    </g>
+    <g id="patch_25">
+     <path d="M 342 110.740219 
+L 408.96 110.740219 
+L 408.96 94.540219 
+L 342 94.540219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="348.696" y="104.192953" transform="rotate(-0 348.696 104.192953)">fold-macro; ≠ SC</text>
+    </g>
+    <g id="patch_26">
+     <path d="M 7.2 126.940219 
+L 74.16 126.940219 
+L 74.16 110.740219 
+L 7.2 110.740219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_25">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="13.896" y="120.392895" transform="rotate(-0 13.896 120.392895)">SC type</text>
+    </g>
+    <g id="patch_27">
+     <path d="M 74.16 126.940219 
+L 141.12 126.940219 
+L 141.12 110.740219 
+L 74.16 110.740219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_26">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="80.856" y="120.392953" transform="rotate(-0 80.856 120.392953)">BreastCancer2</text>
+    </g>
+    <g id="patch_28">
+     <path d="M 141.12 126.940219 
+L 208.08 126.940219 
+L 208.08 110.740219 
+L 141.12 110.740219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_27">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="147.816" y="120.392895" transform="rotate(-0 147.816 120.392895)">Fu GHIST (lit.)</text>
+    </g>
+    <g id="patch_29">
+     <path d="M 208.08 126.940219 
+L 275.04 126.940219 
+L 275.04 110.740219 
+L 208.08 110.740219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_28">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="214.776" y="120.392953" transform="rotate(-0 214.776 120.392953)">8-class acc</text>
+    </g>
+    <g id="patch_30">
+     <path d="M 275.04 126.940219 
+L 342 126.940219 
+L 342 110.740219 
+L 275.04 110.740219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_29">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="281.736" y="120.392953" transform="rotate(-0 281.736 120.392953)">~0.66–0.75</text>
+    </g>
+    <g id="patch_31">
+     <path d="M 342 126.940219 
+L 408.96 126.940219 
+L 408.96 110.740219 
+L 342 110.740219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_30">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="348.696" y="120.392895" transform="rotate(-0 348.696 120.392895)">literature only</text>
+    </g>
+    <g id="patch_32">
+     <path d="M 7.2 143.140219 
+L 74.16 143.140219 
+L 74.16 126.940219 
+L 7.2 126.940219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_31">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="13.896" y="136.592953" transform="rotate(-0 13.896 136.592953)">SC expr</text>
+    </g>
+    <g id="patch_33">
+     <path d="M 74.16 143.140219 
+L 141.12 143.140219 
+L 141.12 126.940219 
+L 74.16 126.940219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_32">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="80.856" y="136.592895" transform="rotate(-0 80.856 136.592895)">Lung Xenium</text>
+    </g>
+    <g id="patch_34">
+     <path d="M 141.12 143.140219 
+L 208.08 143.140219 
+L 208.08 126.940219 
+L 141.12 126.940219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_33">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="147.816" y="136.592953" transform="rotate(-0 147.816 136.592953)">MB last-6 UNI holdout</text>
+    </g>
+    <g id="patch_35">
+     <path d="M 208.08 143.140219 
+L 275.04 143.140219 
+L 275.04 126.940219 
+L 208.08 126.940219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_34">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="214.776" y="136.592953" transform="rotate(-0 214.776 136.592953)">PCC / SVG50</text>
+    </g>
+    <g id="patch_36">
+     <path d="M 275.04 143.140219 
+L 342 143.140219 
+L 342 126.940219 
+L 275.04 126.940219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_35">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="281.736" y="136.592953" transform="rotate(-0 281.736 136.592953)">0.108 / 0.300</text>
+    </g>
+    <g id="patch_37">
+     <path d="M 342 143.140219 
+L 408.96 143.140219 
+L 408.96 126.940219 
+L 342 126.940219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_36">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="348.696" y="136.592953" transform="rotate(-0 348.696 136.592953)">dev holdout</text>
+    </g>
+    <g id="patch_38">
+     <path d="M 7.2 159.340219 
+L 74.16 159.340219 
+L 74.16 143.140219 
+L 7.2 143.140219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_37">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="13.896" y="152.792895" transform="rotate(-0 13.896 152.792895)">SC type</text>
+    </g>
+    <g id="patch_39">
+     <path d="M 74.16 159.340219 
+L 141.12 159.340219 
+L 141.12 143.140219 
+L 74.16 143.140219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_38">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="80.856" y="152.792895" transform="rotate(-0 80.856 152.792895)">Lung Xenium</text>
+    </g>
+    <g id="patch_40">
+     <path d="M 141.12 159.340219 
+L 208.08 159.340219 
+L 208.08 143.140219 
+L 141.12 143.140219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_39">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="147.816" y="152.792953" transform="rotate(-0 147.816 152.792953)">MB last-6 UNI holdout</text>
+    </g>
+    <g id="patch_41">
+     <path d="M 208.08 159.340219 
+L 275.04 159.340219 
+L 275.04 143.140219 
+L 208.08 143.140219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_40">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="214.776" y="152.792953" transform="rotate(-0 214.776 152.792953)">acc / macro-F1</text>
+    </g>
+    <g id="patch_42">
+     <path d="M 275.04 159.340219 
+L 342 159.340219 
+L 342 143.140219 
+L 275.04 143.140219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_41">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="281.736" y="152.792953" transform="rotate(-0 281.736 152.792953)">0.282 / 0.172</text>
+    </g>
+    <g id="patch_43">
+     <path d="M 342 159.340219 
+L 408.96 159.340219 
+L 408.96 143.140219 
+L 342 143.140219 
+z
+" style="fill: #ffffff; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_42">
+     <text style="font-size: 6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="348.696" y="152.792953" transform="rotate(-0 348.696 152.792953)">CXG ref labels</text>
+    </g>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="208.08" y="13.024219" transform="rotate(-0 208.08 13.024219)">Separate tasks — do not rank across rows · snapshot 2026-12-08T09:06Z</text>
+   </g>
+  </g>
+ </g>
+</svg>

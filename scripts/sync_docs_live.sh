@@ -87,7 +87,9 @@ out = {
     "published_ghist": {"spot_pcc": 0.16, "spot_svg": 0.27, "celltype_acc": 0.66, "top_svg_pcc": 0.70},
     "best_tag": best_tag,
     "best_pcc": best_pcc if best_tag else None,
-    "beats_ghist_spot_pcc": bool(best_tag and best_pcc > 0.16),
+    # kept for backward compat only — UI must NOT use this as cross-task win/lose
+    "beats_ghist_spot_pcc": False,
+    "beats_ghist_note": "Do not compare lung Xenium SC PCC to Fu GHIST breast HER2ST spot 0.16",
     "running_tag": running,
     "running_last_ep": running_ep,
     "beat_ghist_status": beat_status,
