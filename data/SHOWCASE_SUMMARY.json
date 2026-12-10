@@ -1,0 +1,84 @@
+{
+  "lung_best": {
+    "run": "e2e_hexsift_luad",
+    "pcc_mean": 0.10786318322109448,
+    "svg50_pcc": 0.29978982598297377,
+    "within_type_pcc": 0.04935057130987507,
+    "celltype_accuracy": 0.2816767545395428,
+    "protocol": "E2E UNI last-6-block fine-tune on HEX-SIFT H&E patches; CXG type labels; expr + matched diff/rank. Not UNet3+/GHIST.",
+    "localization": "oracle_xenium_coords"
+  },
+  "lung_beat": {
+    "run": "e2e_beat_ghist",
+    "pcc_mean": 0.06329838287756655,
+    "svg50_pcc": 0.15128577257012954
+  },
+  "breast_fair_her2st": {
+    "protocol": "Wang 4-fold spot-as-node",
+    "cellfield_densenet_v4": {
+      "pcc_mean": 0.2096,
+      "svg_pcc": 0.2732,
+      "hvg_pcc": 0.1998
+    },
+    "cellfield_ctrans": {
+      "pcc_mean": 0.2391,
+      "svg_pcc": 0.1922,
+      "hvg_pcc": 0.1638,
+      "note": "Wang 4-fold; CTransPath 768-d; spot-as-node"
+    },
+    "published_ghist": {
+      "pcc_mean": 0.16,
+      "svg_pcc": 0.27,
+      "hvg_pcc": 0.2
+    },
+    "per_fold": [
+      {
+        "fold": 0,
+        "pcc_mean": 0.46597886586190734,
+        "svg_pcc": 0.3380722359641565,
+        "hvg_pcc": 0.3363391674775471
+      },
+      {
+        "fold": 1,
+        "pcc_mean": 0.13555372064246618,
+        "svg_pcc": 0.2562513606882466,
+        "hvg_pcc": 0.13912669651707302
+      },
+      {
+        "fold": 2,
+        "pcc_mean": -0.025206410005692178,
+        "svg_pcc": 0.16735053652277967,
+        "hvg_pcc": 0.082045498410368
+      },
+      {
+        "fold": 3,
+        "pcc_mean": 0.2620753360408157,
+        "svg_pcc": 0.3310310778287886,
+        "hvg_pcc": 0.2418554704613016
+      }
+    ],
+    "note": "Compare to GHIST breast HER2ST literature numbers, not lung."
+  },
+  "copied_figures": {
+    "lung_spatial_genes.png": "/mnt/storage/bzhang/CellField/cellfield/docs/fig_spatial_genes.png",
+    "lung_gene_pcc.png": "/mnt/storage/bzhang/CellField/cellfield/docs/fig_gene_v2.png",
+    "lung_annot_he.png": "/mnt/storage/bzhang/CellField/cellfield/docs/fig_annot_he_luca.png",
+    "lung_umap_shared.png": "/mnt/storage/bzhang/CellField/cellfield/docs/fig_umap_shared_luca_coarse.png",
+    "lung_umap_marker.png": "/mnt/storage/bzhang/CellField/cellfield/docs/fig_umap_shared_marker.png",
+    "lung_regions.png": "/mnt/storage/bzhang/CellField/cellfield/docs/fig_annot_he_regions.png",
+    "lung_composition.png": "/mnt/storage/bzhang/CellField/cellfield/docs/fig_celltype_composition.png",
+    "lung_tsne_umap.png": "/mnt/storage/bzhang/CellField/cellfield/docs/fig_tsne_umap_celltype.png",
+    "lung_volcano.png": "/mnt/storage/bzhang/CellField/cellfield/docs/fig_volcano.png",
+    "lung_cna.png": "/mnt/storage/bzhang/CellField/cellfield/docs/fig_cna_heatmap.png",
+    "qa_no17_A.png": "/mnt/storage/bzhang/morphbridge-site/docs/assets/cur_lit_grandqc01/overlays/Xenium_LUAD_No17/A_raw_fold_blur.png",
+    "qa_no17_B.png": "/mnt/storage/bzhang/morphbridge-site/docs/assets/cur_lit_grandqc01/overlays/Xenium_LUAD_No17/B_aligned_black_wedge.png",
+    "qa_tsu41_A.png": "/mnt/storage/bzhang/morphbridge-site/docs/assets/cur_lit_grandqc01/overlays/Xenium_TSU-41/A_raw_fold_blur.png",
+    "qa_tsu41_C.png": "/mnt/storage/bzhang/morphbridge-site/docs/assets/cur_lit_grandqc01/overlays/Xenium_TSU-41/C_residual_scatter.png",
+    "breast_spatial.png": "/mnt/storage/bzhang/CellField/data/breast_figures/fig_spatial_genes_breast.png",
+    "breast_annot.png": "/mnt/storage/bzhang/CellField/data/breast_figures/fig_annot_he_breast.png",
+    "breast_umap.png": "/mnt/storage/bzhang/CellField/data/breast_figures/fig_umap_breast.png",
+    "breast_regions.png": "/mnt/storage/bzhang/CellField/data/breast_figures/fig_regions_breast.png",
+    "breast_tsne_umap.png": "/mnt/storage/bzhang/CellField/data/breast_figures/fig_tsne_umap_breast.png"
+  },
+  "page": "docs/showcase/index.html"
+}
