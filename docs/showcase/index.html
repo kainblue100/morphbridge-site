@@ -30,25 +30,24 @@
 <main class="wrap">
 <section class="hero">
   <p class="eyebrow">分轨展示 · 图为 MorphBridge 重绘</p>
-  <h1>肺上展示最好结果；乳腺上公平对 GHIST</h1>
+  <h1>MorphBridge vs CellField 公平对照 · 肺细胞级 + 乳腺 spot/细胞级</h1>
   <p class="lead">肺分析图已用 MorphBridge e2e 权重重画（非 CellField 拷贝），大图优先看清细节。不再展示失败/QC 伪影拼图。</p>
 </section>
 
 <div class="banner">
-  <b>口径：</b>肺 headline 指标来自 UNI last-6 holdout 存档；下方分析图用 MorphBridge <code>e2e_beat_ghist</code> 完整 ckpt 在 <b>Xenium_TSU-41</b> 重推理重绘（last-6 未保存 backbone 权重）。乳腺指标 = HER2ST spot 公平对 GHIST；下方分析图 = MorphBridge 乳腺 Xenium <b>细胞级</b>自有预测（UNI+ridge，非 CellField pred）。
+  <b>口径：</b>肺 headline 指标来自 UNI last-6 holdout 存档；下方分析图用 MorphBridge <code>e2e_beat_ghist</code> 完整 ckpt 在 <b>Xenium_TSU-41</b> 重推理重绘（last-6 未保存 backbone 权重）。公平对照已纳入 <b>CellField</b>：肺细胞级 + 乳腺 HER2ST spot + 乳腺 Xenium 细胞级。分析图仍为 MorphBridge 自有预测重绘。
 </div>
 
-<h2>① 肺 · holdout 指标</h2>
+<h2>① 肺 · MorphBridge vs CellField（细胞级）</h2>
 <div class="card">
   <table class="compact">
-    <tr><th>指标</th><th>Best archived (last-6)</th><th>Beat full-UNI</th></tr>
-    <tr><td>PCC mean</td><td class="metric">0.108</td><td>0.063</td></tr>
-    <tr><td>SVG50</td><td><b>0.300</b></td><td>0.151</td></tr>
-    <tr><td>Within-type</td><td>0.049</td><td>0.033</td></tr>
-    <tr><td>CT acc</td><td>0.282</td><td>0.184</td></tr>
+    <tr><th>指标</th><th>MorphBridge last-6</th><th>MorphBridge full-UNI</th><th>CellField Xenium UNI</th></tr>
+    <tr><td>PCC mean</td><td class="metric">0.108</td><td>0.063</td><td>0.098</td></tr>
+    <tr><td>SVG50</td><td><b>0.300</b></td><td>0.151</td><td>—</td></tr>
+    <tr><td>CT acc</td><td>0.282</td><td>0.184</td><td>0.118</td></tr>
   </table>
-  <p class="muted">图下面板局部 PCC（Xenium_TSU-41 / beat ckpt）= <b>0.076</b>。</p>
-  <figure><img class="fig" src="../assets/showcase/lung_best_metrics.png" alt="metrics"><figcaption>图 L1 · MorphBridge holdout 指标</figcaption></figure>
+  <p class="muted">MorphBridge：多 donor HEX-SIFT holdout（No17+TSU-41）。CellField：其存档 SC 15% hold-out PCC 0.098；CT 来自 comparison overall。图下面板局部 PCC（TSU-41 / beat）= <b>0.076</b>。</p>
+  <figure><img class="fig" src="../assets/showcase/lung_fair_vs_cellfield.png" alt="lung fair"><figcaption>图 L1 · 肺细胞级公平对照（MorphBridge vs CellField）</figcaption></figure>
 </div>
 
 <h2>② 肺 · MorphBridge 重绘分析图（大图）</h2>
@@ -62,18 +61,22 @@
   <figure><img class="fig" src="../assets/showcase/lung_composition.png" alt="composition"><figcaption>图 L8 · 细胞类型组成</figcaption></figure>
 </div>
 
-<h2>③ 乳腺 · 公平对 GHIST（HER2ST · Wang 4-fold）</h2>
+<h2>③ 乳腺 · MorphBridge vs CellField vs GHIST</h2>
 <div class="card">
+  <p class="muted"><b>A. HER2ST spot（Wang 4-fold）</b></p>
   <table class="compact">
     <tr><th></th><th>PCC</th><th>SVG</th><th>HVG</th></tr>
     <tr><td>GHIST 文献</td><td>0.160</td><td>0.270</td><td>0.200</td></tr>
-    <tr><td><b>MorphBridge CTransPath-open</b></td><td><b>0.094</b></td><td><b>0.247</b></td><td>0.147</td></tr>
+    <tr><td>MorphBridge CTransPath-open</td><td>0.094</td><td>0.247</td><td>0.147</td></tr>
     <tr><td>MorphBridge DenseNet121-open</td><td>0.084</td><td>0.243</td><td>0.138</td></tr>
+    <tr><td><b>CellField DenseNet v4</b></td><td><b>0.210</b></td><td><b>0.273</b></td><td>0.200</td></tr>
+    <tr><td>CellField CTransPath</td><td>0.239</td><td>0.192</td><td>0.164</td></tr>
   </table>
-  <p class="muted">表内仍是 HER2ST spot 公平口径。分析图为 Xenium 细胞级（n≈80000）：PCC_mean=0.370（holdout 0.279），CT acc holdout=0.425。</p>
+  <p class="muted"><b>B. Xenium 细胞级</b>（同 80k pack；holdout=x≥q80）MorphBridge PCC 0.279 / CT 0.425；CellField UNI pred PCC 0.372。</p>
   <div class="grid1">
-    <figure><img class="fig" src="../assets/showcase/breast_fair_vs_ghist.png" alt="breast fair"><figcaption>图 B1 · MorphBridge vs 文献 GHIST</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_her2st_per_fold.png" alt="per fold"><figcaption>图 B2 · MorphBridge CTransPath-open 分 fold</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_fair_vs_ghist.png" alt="breast fair"><figcaption>图 B1 · HER2ST spot：MorphBridge vs CellField vs GHIST</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_her2st_per_fold.png" alt="per fold"><figcaption>图 B2 · HER2ST 分 fold（MorphBridge vs CellField）</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_cell_fair_vs_cellfield.png" alt="breast cell fair"><figcaption>图 B2b · Xenium 细胞级 PCC 公平对照</figcaption></figure>
     <figure><img class="fig" src="../assets/showcase/breast_spatial.png" alt="breast spatial"><figcaption>图 B3 · MorphBridge 乳腺 Xenium 细胞级空间基因</figcaption></figure>
     <figure><img class="fig" src="../assets/showcase/breast_annot.png" alt="breast annot"><figcaption>图 B4 · MorphBridge 乳腺细胞级 H&amp;E 注释</figcaption></figure>
     <figure><img class="fig" src="../assets/showcase/breast_regions.png" alt="breast regions"><figcaption>图 B5 · MorphBridge 细胞级局部 ROI（每窗数百细胞）+ legend</figcaption></figure>
@@ -81,6 +84,6 @@
   </div>
 </div>
 </main>
-<footer><span>MorphBridge showcase · lung+breast figures from MorphBridge preds only · no CellField</span></footer>
+<footer><span>MorphBridge showcase · fair compare includes CellField metrics · panels from MorphBridge preds</span></footer>
 </body>
 </html>

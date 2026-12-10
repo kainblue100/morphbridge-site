@@ -75,7 +75,17 @@
     ],
     "umap_label_agree": 0.4429331756357185,
     "note": "Showcase breast panels redrawn from MorphBridge HER2ST preds; CellField numbers removed.",
-    "pred_npz": "/mnt/storage/bzhang/morphbridge-site/data/HER2ST_morphbridge_open_spots.npz"
+    "pred_npz": "/mnt/storage/bzhang/morphbridge-site/data/HER2ST_morphbridge_open_spots.npz",
+    "cellfield_densenet_v4": {
+      "pcc_mean": 0.2096,
+      "svg_pcc": 0.2732,
+      "hvg_pcc": 0.1998
+    },
+    "cellfield_ctrans": {
+      "pcc_mean": 0.2391,
+      "svg_pcc": 0.1922,
+      "hvg_pcc": 0.1638
+    }
   },
   "copied_figures": {
     "lung_spatial_genes.png": "/mnt/storage/bzhang/CellField/cellfield/docs/fig_spatial_genes.png",
@@ -112,5 +122,92 @@
     "note": "Cell-level MorphBridge-open on UNI embeds; does NOT use CellField pred_*.npy",
     "bundle": "/mnt/storage/bzhang/morphgate/results/cellfield/showcase_breast_cell/breast_xenium_mb_bundle.npz",
     "n_types": 20
+  },
+  "fair_compare_cellfield": {
+    "lung_cell": {
+      "morphbridge_last6": {
+        "name": "MorphBridge e2e last-6",
+        "pcc_mean": 0.108,
+        "svg50": 0.3,
+        "ct_acc": 0.282,
+        "protocol": "HEX-SIFT multi-donor holdout (No17+TSU-41)"
+      },
+      "morphbridge_full_uni": {
+        "name": "MorphBridge e2e full-UNI",
+        "pcc_mean": 0.063,
+        "svg50": 0.151,
+        "ct_acc": 0.184,
+        "protocol": "same holdout donors; full UNI e2e"
+      },
+      "cellfield_xenium_uni": {
+        "name": "CellField Xenium UNI",
+        "pcc_mean": 0.0984,
+        "svg50": null,
+        "ct_acc": 0.118,
+        "protocol": "CellField summary: true SC 15% hold-out UNI 1024-d"
+      }
+    },
+    "breast_her2st_spot": {
+      "ghist": {
+        "pcc_mean": 0.16,
+        "svg_pcc": 0.27,
+        "hvg_pcc": 0.2
+      },
+      "morphbridge": {
+        "ctrans": {
+          "pcc_mean": 0.0944,
+          "svg_pcc": 0.2473,
+          "hvg_pcc": 0.1469
+        },
+        "dense": {
+          "pcc_mean": 0.0843,
+          "svg_pcc": 0.2435,
+          "hvg_pcc": 0.1383
+        },
+        "ctrans_folds": [
+          0.091,
+          0.0303,
+          0.1351,
+          0.1216
+        ]
+      },
+      "cellfield": {
+        "dense": {
+          "pcc_mean": 0.2096,
+          "svg_pcc": 0.2732,
+          "hvg_pcc": 0.1998
+        },
+        "ctrans": {
+          "pcc_mean": 0.2391,
+          "svg_pcc": 0.1922,
+          "hvg_pcc": 0.1638
+        },
+        "dense_folds": [
+          0.466,
+          0.1356,
+          -0.0252,
+          0.2621
+        ],
+        "ctrans_folds": [
+          0.4827,
+          0.2691,
+          -0.0458,
+          0.2506
+        ]
+      }
+    },
+    "breast_xenium_cell": {
+      "morphbridge": {
+        "pcc_all": 0.37,
+        "pcc_holdout": 0.279,
+        "ct_holdout": 0.425
+      },
+      "cellfield": {
+        "pcc_all": 0.389,
+        "pcc_holdout": 0.372,
+        "note": "CellField pred_uni; same spatial q80 holdout recompute"
+      }
+    },
+    "note": "Metrics comparison only; showcase analysis rasters remain MorphBridge-owned preds."
   }
 }
