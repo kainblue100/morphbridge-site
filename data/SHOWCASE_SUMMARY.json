@@ -277,5 +277,10 @@
       },
       "caveat": "GHIST has no same-pack breast Xenium PCC"
     }
+  },
+  "fair_compare_policy": {
+    "lung": "MorphBridge-only; no GHIST/CellField triad",
+    "breast_her2st_spot": "triad GHIST \u00b7 MorphBridge \u00b7 CellField (GHIST has spot table)",
+    "breast_xenium_cell": "MorphBridge vs CellField only; no GHIST"
   }
 }
