@@ -98,5 +98,19 @@
     "breast_regions.png": "MorphBridge redraw -> /mnt/storage/bzhang/morphbridge-site/docs/assets/showcase/breast_regions.png",
     "breast_tsne_umap.png": "MorphBridge redraw -> /mnt/storage/bzhang/morphbridge-site/docs/assets/showcase/breast_tsne_umap.png"
   },
-  "page": "docs/showcase/index.html"
+  "page": "docs/showcase/index.html",
+  "breast_cell_level": {
+    "sample": "Xenium breast rep1 (breast3d)",
+    "n_cells": 80000,
+    "n_plot": 25000,
+    "pcc_mean_all": 0.3696416725476991,
+    "pcc_mean_test": 0.27864960703849434,
+    "ct_acc_all": 0.5831,
+    "ct_acc_test": 0.4246875,
+    "umap_label_agree": 0.58672,
+    "protocol": "MorphBridge-open UNI+ridge gene + LR CT; spatial holdout x>=q80",
+    "note": "Cell-level MorphBridge-open on UNI embeds; does NOT use CellField pred_*.npy",
+    "bundle": "/mnt/storage/bzhang/morphgate/results/cellfield/showcase_breast_cell/breast_xenium_mb_bundle.npz",
+    "n_types": 20
+  }
 }

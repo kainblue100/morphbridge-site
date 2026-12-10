@@ -35,7 +35,7 @@
 </section>
 
 <div class="banner">
-  <b>口径：</b>肺 headline 指标来自 UNI last-6 holdout 存档；下方分析图用 MorphBridge <code>e2e_beat_ghist</code> 完整 ckpt 在 <b>Xenium_TSU-41</b> 重推理重绘（last-6 未保存 backbone 权重）。乳腺 = MorphBridge 自有 HER2ST Wang 4-fold 预测 vs 文献 GHIST（不用 CellField）。
+  <b>口径：</b>肺 headline 指标来自 UNI last-6 holdout 存档；下方分析图用 MorphBridge <code>e2e_beat_ghist</code> 完整 ckpt 在 <b>Xenium_TSU-41</b> 重推理重绘（last-6 未保存 backbone 权重）。乳腺指标 = HER2ST spot 公平对 GHIST；下方分析图 = MorphBridge 乳腺 Xenium <b>细胞级</b>自有预测（UNI+ridge，非 CellField pred）。
 </div>
 
 <h2>① 肺 · holdout 指标</h2>
@@ -70,14 +70,14 @@
     <tr><td><b>MorphBridge CTransPath-open</b></td><td><b>0.094</b></td><td><b>0.247</b></td><td>0.147</td></tr>
     <tr><td>MorphBridge DenseNet121-open</td><td>0.084</td><td>0.243</td><td>0.138</td></tr>
   </table>
-  <p class="muted">乳腺分析图全部来自 MorphBridge HER2ST 自有预测（非 CellField）。未打赢文献 GHIST 的数字如实展示。</p>
+  <p class="muted">表内仍是 HER2ST spot 公平口径。分析图为 Xenium 细胞级（n≈80000）：PCC_mean=0.370（holdout 0.279），CT acc holdout=0.425。</p>
   <div class="grid1">
     <figure><img class="fig" src="../assets/showcase/breast_fair_vs_ghist.png" alt="breast fair"><figcaption>图 B1 · MorphBridge vs 文献 GHIST</figcaption></figure>
     <figure><img class="fig" src="../assets/showcase/breast_her2st_per_fold.png" alt="per fold"><figcaption>图 B2 · MorphBridge CTransPath-open 分 fold</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_spatial.png" alt="breast spatial"><figcaption>图 B3 · MorphBridge 乳腺空间基因（实测 / 自有预测）</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_annot.png" alt="breast annot"><figcaption>图 B4 · MorphBridge 乳腺 H&amp;E 注释（自有预测）</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_regions.png" alt="breast regions"><figcaption>图 B5 · MorphBridge 局部 ROI + legend</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_umap.png" alt="breast umap"><figcaption>图 B6 · MorphBridge 共享坐标 UMAP（agree=0.443）</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_spatial.png" alt="breast spatial"><figcaption>图 B3 · MorphBridge 乳腺 Xenium 细胞级空间基因</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_annot.png" alt="breast annot"><figcaption>图 B4 · MorphBridge 乳腺细胞级 H&amp;E 注释</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_regions.png" alt="breast regions"><figcaption>图 B5 · MorphBridge 细胞级局部 ROI（每窗数百细胞）+ legend</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_umap.png" alt="breast umap"><figcaption>图 B6 · MorphBridge 细胞级共享坐标 UMAP（agree=0.587）</figcaption></figure>
   </div>
 </div>
 </main>
