@@ -35,7 +35,7 @@
 </section>
 
 <div class="banner">
-  <b>口径：</b>肺 headline 指标来自 UNI last-6 holdout 存档；下方分析图用 MorphBridge <code>e2e_beat_ghist</code> 完整 ckpt 在 <b>Xenium_TSU-41</b> 重推理重绘（last-6 未保存 backbone 权重）。乳腺 = HER2ST Wang 4-fold vs 文献 GHIST。
+  <b>口径：</b>肺 headline 指标来自 UNI last-6 holdout 存档；下方分析图用 MorphBridge <code>e2e_beat_ghist</code> 完整 ckpt 在 <b>Xenium_TSU-41</b> 重推理重绘（last-6 未保存 backbone 权重）。乳腺 = MorphBridge 自有 HER2ST Wang 4-fold 预测 vs 文献 GHIST（不用 CellField）。
 </div>
 
 <h2>① 肺 · holdout 指标</h2>
@@ -67,19 +67,20 @@
   <table class="compact">
     <tr><th></th><th>PCC</th><th>SVG</th><th>HVG</th></tr>
     <tr><td>GHIST 文献</td><td>0.160</td><td>0.270</td><td>0.200</td></tr>
-    <tr><td><b>CellField DenseNet v4</b></td><td><b>0.210</b></td><td><b>0.273</b></td><td>0.200</td></tr>
-    <tr><td>CellField CTransPath</td><td>0.239</td><td>0.192</td><td>0.164</td></tr>
+    <tr><td><b>MorphBridge CTransPath-open</b></td><td><b>0.094</b></td><td><b>0.247</b></td><td>0.147</td></tr>
+    <tr><td>MorphBridge DenseNet121-open</td><td>0.084</td><td>0.243</td><td>0.138</td></tr>
   </table>
+  <p class="muted">乳腺分析图全部来自 MorphBridge HER2ST 自有预测（非 CellField）。未打赢文献 GHIST 的数字如实展示。</p>
   <div class="grid1">
-    <figure><img class="fig" src="../assets/showcase/breast_fair_vs_ghist.png" alt="breast fair"><figcaption>图 B1 · 同任务对比文献 GHIST</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_her2st_per_fold.png" alt="per fold"><figcaption>图 B2 · 分 fold（fold2 为负）</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_spatial.png" alt="breast spatial"><figcaption>图 B3 · 乳腺空间基因</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_annot.png" alt="breast annot"><figcaption>图 B4 · 乳腺 H&amp;E 注释</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_regions.png" alt="breast regions"><figcaption>图 B5 · 乳腺多区域</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_umap.png" alt="breast umap"><figcaption>图 B6 · 乳腺 UMAP</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_fair_vs_ghist.png" alt="breast fair"><figcaption>图 B1 · MorphBridge vs 文献 GHIST</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_her2st_per_fold.png" alt="per fold"><figcaption>图 B2 · MorphBridge CTransPath-open 分 fold</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_spatial.png" alt="breast spatial"><figcaption>图 B3 · MorphBridge 乳腺空间基因（实测 / 自有预测）</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_annot.png" alt="breast annot"><figcaption>图 B4 · MorphBridge 乳腺 H&amp;E 注释（自有预测）</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_regions.png" alt="breast regions"><figcaption>图 B5 · MorphBridge 局部 ROI + legend</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_umap.png" alt="breast umap"><figcaption>图 B6 · MorphBridge 共享坐标 UMAP（agree=0.443）</figcaption></figure>
   </div>
 </div>
 </main>
-<footer><span>MorphBridge showcase · lung figures redrawn on server · no CellField raster copies</span></footer>
+<footer><span>MorphBridge showcase · lung+breast figures from MorphBridge preds only · no CellField</span></footer>
 </body>
 </html>
