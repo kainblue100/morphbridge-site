@@ -73,7 +73,7 @@
         "gate_genes": 785
       }
     ],
-    "umap_label_agree": 0.4666666666666667,
+    "umap_label_agree": 0.4429331756357185,
     "note": "Showcase breast panels redrawn from MorphBridge HER2ST preds; CellField numbers removed.",
     "pred_npz": "/mnt/storage/bzhang/morphbridge-site/data/HER2ST_morphbridge_open_spots.npz"
   },
