@@ -209,5 +209,73 @@
       }
     },
     "note": "Metrics comparison only; showcase analysis rasters remain MorphBridge-owned preds."
+  },
+  "triple_fair_compare": {
+    "parties": [
+      "GHIST",
+      "MorphBridge",
+      "CellField"
+    ],
+    "breast_her2st_spot": {
+      "ghist": {
+        "pcc": 0.16,
+        "svg": 0.27,
+        "hvg": 0.2
+      },
+      "morphbridge": {
+        "pcc": 0.094,
+        "svg": 0.247,
+        "hvg": 0.147,
+        "name": "MorphBridge CTransPath-open"
+      },
+      "cellfield_densenet_v4": {
+        "pcc": 0.21,
+        "svg": 0.273,
+        "hvg": 0.2,
+        "name": "CellField DenseNet v4"
+      },
+      "cellfield_ctrans": {
+        "pcc": 0.239,
+        "svg": 0.192,
+        "hvg": 0.164
+      }
+    },
+    "lung": {
+      "ghist_literature_ref": {
+        "pcc": 0.16,
+        "svg": 0.27,
+        "ct": 0.66,
+        "note": "GHIST literature (HER2ST spot PCC/SVG; CT acc from paper SC table)"
+      },
+      "morphbridge": {
+        "pcc": 0.108,
+        "svg": 0.3,
+        "ct": 0.282,
+        "name": "MorphBridge e2e last-6"
+      },
+      "cellfield": {
+        "pcc": 0.098,
+        "svg": null,
+        "ct": 0.118,
+        "name": "CellField Xenium UNI"
+      },
+      "caveat": "GHIST lung numbers are literature refs, not same SC protocol"
+    },
+    "breast_xenium_cell": {
+      "ghist_literature_ref": {
+        "top_svg_pcc": 0.7,
+        "ct_acc": 0.66
+      },
+      "morphbridge": {
+        "pcc_holdout": 0.279,
+        "pcc_all": 0.37,
+        "ct_holdout": 0.425
+      },
+      "cellfield": {
+        "pcc_holdout": 0.372,
+        "pcc_all": 0.389
+      },
+      "caveat": "GHIST has no same-pack breast Xenium PCC"
+    }
   }
 }
