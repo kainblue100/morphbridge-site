@@ -211,11 +211,39 @@
     "note": "Metrics comparison only; showcase analysis rasters remain MorphBridge-owned preds."
   },
   "triple_fair_compare": {
+    "policy": {
+      "lung": "spot-level triad only (Visium LUAD)",
+      "breast": "spot (HER2ST) + cell (Xenium) triad"
+    },
     "parties": [
       "GHIST",
       "MorphBridge",
       "CellField"
     ],
+    "lung_visium_spot": {
+      "ghist_literature_her2st_spot_ref": {
+        "pcc": 0.16,
+        "svg": 0.27,
+        "hvg": 0.2,
+        "note": "GHIST literature HER2ST spot (not Visium LUAD); published GHIST spot table"
+      },
+      "morphbridge": {
+        "pcc": 0.29583041740968696,
+        "svg": 0.5623803572081517,
+        "hvg": 0.5168494119815238,
+        "name": "MorphBridge-open ResNet18+ridge",
+        "n_spots": 94921,
+        "n_test": 14239,
+        "protocol": "Visium LUAD spots; ImageNet ResNet18 frozen embed + Ridge; random 85/15 split seed0 (match CellField visium_scratch split style)"
+      },
+      "cellfield": {
+        "pcc": 0.364,
+        "svg": null,
+        "hvg": null,
+        "name": "CellField ViT-scratch Visium",
+        "note": "CellField train_visium_spot.py random 85/15; reported mean PCC"
+      }
+    },
     "breast_her2st_spot": {
       "ghist": {
         "pcc": 0.16,
@@ -240,27 +268,6 @@
         "hvg": 0.164
       }
     },
-    "lung": {
-      "ghist_literature_ref": {
-        "pcc": 0.16,
-        "svg": 0.27,
-        "ct": 0.66,
-        "note": "GHIST literature (HER2ST spot PCC/SVG; CT acc from paper SC table)"
-      },
-      "morphbridge": {
-        "pcc": 0.108,
-        "svg": 0.3,
-        "ct": 0.282,
-        "name": "MorphBridge e2e last-6"
-      },
-      "cellfield": {
-        "pcc": 0.098,
-        "svg": null,
-        "ct": 0.118,
-        "name": "CellField Xenium UNI"
-      },
-      "caveat": "GHIST lung numbers are literature refs, not same SC protocol"
-    },
     "breast_xenium_cell": {
       "ghist_literature_ref": {
         "top_svg_pcc": 0.7,
@@ -269,13 +276,15 @@
       "morphbridge": {
         "pcc_holdout": 0.279,
         "pcc_all": 0.37,
-        "ct_holdout": 0.425
+        "ct_holdout": 0.425,
+        "svg_holdout": null
       },
       "cellfield": {
         "pcc_holdout": 0.372,
-        "pcc_all": 0.389
-      },
-      "caveat": "GHIST has no same-pack breast Xenium PCC"
+        "pcc_all": 0.389,
+        "ct_holdout": null,
+        "top_svg": 0.737
+      }
     }
   },
   "fair_compare_policy": {

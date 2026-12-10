@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>MorphBridge Showcase — 肺最佳结果 · 乳腺 spot 三方对照</title>
-<link rel="stylesheet" href="../assets/styles.css?v=6" />
+<title>MorphBridge Showcase — 肺 Spot 三方 · 乳腺 Spot+细胞 三方</title>
+<link rel="stylesheet" href="../assets/styles.css?v=7" />
 <style>
   .banner{background:#1e293b;color:#e2e8f0;padding:14px 16px;border-radius:10px;margin:16px 0;line-height:1.6}
   .grid1{display:grid;grid-template-columns:1fr;gap:18px}
@@ -30,43 +30,40 @@
 <main class="wrap">
 <section class="hero">
   <p class="eyebrow">分轨展示 · 图为 MorphBridge 重绘</p>
-  <h1>肺展示 MorphBridge 最佳结果；乳腺 spot 与 GHIST / CellField 公平对照</h1>
-  <p class="lead">肺不做三方软件对比。只有 GHIST 有标准表的 <b>spot 级</b>任务（HER2ST）才做 GHIST · MorphBridge · CellField 对照。</p>
+  <h1>三方公平对照：GHIST · MorphBridge · CellField</h1>
+  <p class="lead">肺 = Spot 级三方；乳腺 = Spot 级 + 细胞级三方。分析大图仍为 MorphBridge 自有预测重绘。</p>
 </section>
 
-<div class="banner">
-  <b>口径：</b>① 肺 = MorphBridge 细胞级 holdout 自有结果（不对 GHIST/CellField 做三方表）。
-  ② 乳腺 HER2ST <b>spot</b> = 与 GHIST 文献同任务 Wang 4-fold，三方对照。
-  ③ 乳腺 Xenium 细胞级分析图 = MorphBridge 自有预测；与 CellField 的细胞级数字对照不引入 GHIST（GHIST 无同 pack spot/细胞表）。
+<div class="banner"><b>口径：</b>
+肺只比 <b>spot</b>（Visium LUAD）：CellField ViT-scratch vs MorphBridge-open；GHIST 无同 Visium-LUAD 数字，栏内为文献 HER2ST spot 表。
+乳腺比 <b>spot</b>（HER2ST Wang 4-fold，与 GHIST 同任务）与 <b>细胞级</b>（同 80k Xenium pack：MorphBridge vs CellField；GHIST 无同 pack PCC，CT/topSVG 为论文参考）。
 </div>
 
-<h2>① 肺 · MorphBridge holdout 指标</h2>
+<h2>① 肺 · Spot 级三方对照（Visium LUAD）</h2>
 <div class="card">
   <table class="compact">
-    <tr><th>指标</th><th>Best archived (last-6)</th><th>Beat full-UNI</th></tr>
-    <tr><td>PCC mean</td><td class="metric">0.108</td><td>0.063</td></tr>
-    <tr><td>SVG50</td><td><b>0.300</b></td><td>0.151</td></tr>
-    <tr><td>Within-type</td><td>0.049</td><td>0.033</td></tr>
-    <tr><td>CT acc</td><td>0.282</td><td>0.184</td></tr>
+    <tr><th>指标</th><th>GHIST 文献 spot</th><th>MorphBridge-open</th><th>CellField ViT-scratch</th></tr>
+    <tr><td>PCC</td><td>0.160 <span class="muted">(HER2ST lit)</span></td><td class="metric">0.296</td><td><b>0.364</b></td></tr>
+    <tr><td>SVG</td><td>0.270 <span class="muted">(HER2ST lit)</span></td><td>0.562</td><td>—</td></tr>
+    <tr><td>HVG</td><td>0.200 <span class="muted">(HER2ST lit)</span></td><td>0.517</td><td>—</td></tr>
   </table>
-  <p class="muted">多 donor HEX-SIFT holdout（No17+TSU-41）。下方分析图局部 PCC（TSU-41 / beat ckpt）= <b>0.076</b>。不与 GHIST spot 文献混表。</p>
-  <figure><img class="fig" src="../assets/showcase/lung_best_metrics.png" alt="metrics"><figcaption>图 L1 · MorphBridge 肺 holdout 指标</figcaption></figure>
+  <p class="muted">肺三方只比 spot。MorphBridge：同 Visium pack、ResNet18 冻结 + Ridge、随机 85/15。CellField：存档 Visium spot 训练 mean PCC。GHIST：无 Visium-LUAD 公开数，用文献 HER2ST spot 表作软件 spot 参考。</p>
+  <figure><img class="fig" src="../assets/showcase/lung_fair_vs_cellfield.png" alt="lung spot triple"><figcaption>图 L1 · 肺 Spot 级三方对照（GHIST lit / MorphBridge / CellField）</figcaption></figure>
 </div>
 
-<h2>② 肺 · MorphBridge 重绘分析图（大图）</h2>
+<h2>② 肺 · MorphBridge 分析图（自有预测，非三方指标）</h2>
 <div class="card grid1">
   <figure><img class="fig" src="../assets/showcase/lung_spatial_genes.png" alt="spatial"><figcaption>图 L2 · 空间基因 Measured / MorphBridge pred / 误差</figcaption></figure>
   <figure><img class="fig" src="../assets/showcase/lung_gene_pcc.png" alt="pcc"><figcaption>图 L3 · 逐基因 PCC 分布与 Top-30</figcaption></figure>
   <figure><img class="fig" src="../assets/showcase/lung_annot_he.png" alt="annot"><figcaption>图 L4 · H&amp;E 细胞类型叠加（参考 vs MorphBridge）</figcaption></figure>
   <figure><img class="fig" src="../assets/showcase/lung_regions.png" alt="regions"><figcaption>图 L5 · 局部 H&amp;E 注释（左=实测标签，右=预测类型；放大 ROI + legend）</figcaption></figure>
-  <figure><img class="fig" src="../assets/showcase/lung_umap_shared.png" alt="umap"><figcaption>图 L6 · 共享 UMAP（同一坐标，左实测标签 / 右预测标签）</figcaption></figure>
+  <figure><img class="fig" src="../assets/showcase/lung_umap_shared.png" alt="umap"><figcaption>图 L6 · 共享 UMAP（同一坐标，左实测 / 右预测）</figcaption></figure>
   <figure><img class="fig" src="../assets/showcase/lung_umap_marker.png" alt="marker"><figcaption>图 L7 · 同一共享坐标上的 marker-score 着色</figcaption></figure>
   <figure><img class="fig" src="../assets/showcase/lung_composition.png" alt="composition"><figcaption>图 L8 · 细胞类型组成</figcaption></figure>
 </div>
 
-<h2>③ 乳腺 · spot 三方对照（GHIST 有标准表）+ 细胞级分析图</h2>
+<h2>③ 乳腺 · Spot 级三方对照（HER2ST Wang 4-fold）</h2>
 <div class="card">
-  <p class="muted"><b>A. HER2ST spot（Wang 4-fold）· GHIST / MorphBridge / CellField</b></p>
   <table class="compact">
     <tr><th></th><th>PCC</th><th>SVG</th><th>HVG</th></tr>
     <tr><td><b>GHIST 文献</b></td><td>0.160</td><td>0.270</td><td>0.200</td></tr>
@@ -74,18 +71,32 @@
     <tr><td><b>CellField DenseNet v4</b></td><td><b>0.210</b></td><td><b>0.273</b></td><td>0.200</td></tr>
     <tr><td>CellField CTransPath</td><td>0.239</td><td>0.192</td><td>0.164</td></tr>
   </table>
-  <p class="muted"><b>B. Xenium 细胞级</b>（非 GHIST spot 任务）MorphBridge holdout PCC 0.279 / CT 0.425；CellField UNI holdout PCC 0.372。无 GHIST 同 pack 表。</p>
   <div class="grid1">
-    <figure><img class="fig" src="../assets/showcase/breast_fair_vs_ghist.png" alt="breast fair"><figcaption>图 B1 · HER2ST spot 三方对照（GHIST / MorphBridge / CellField）</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_her2st_per_fold.png" alt="per fold"><figcaption>图 B2 · HER2ST 分 fold（GHIST 线 / MorphBridge / CellField）</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_cell_fair_vs_cellfield.png" alt="breast cell fair"><figcaption>图 B2b · Xenium 细胞级 MorphBridge vs CellField（无 GHIST）</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_spatial.png" alt="breast spatial"><figcaption>图 B3 · MorphBridge 乳腺 Xenium 细胞级空间基因</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_annot.png" alt="breast annot"><figcaption>图 B4 · MorphBridge 乳腺细胞级 H&amp;E 注释</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_regions.png" alt="breast regions"><figcaption>图 B5 · MorphBridge 细胞级局部 ROI + legend</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_umap.png" alt="breast umap"><figcaption>图 B6 · MorphBridge 细胞级共享坐标 UMAP</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_fair_vs_ghist.png" alt="breast spot fair"><figcaption>图 B1 · 乳腺 Spot 三方（GHIST / MorphBridge / CellField）</figcaption></figure>
+    <figure><img class="fig" src="../assets/showcase/breast_her2st_per_fold.png" alt="per fold"><figcaption>图 B2 · 乳腺 Spot 分 fold（GHIST 线 / MorphBridge / CellField）</figcaption></figure>
   </div>
 </div>
+
+<h2>④ 乳腺 · 细胞级三方对照（Xenium 80k）</h2>
+<div class="card">
+  <table class="compact">
+    <tr><th>指标</th><th>GHIST 文献</th><th>MorphBridge UNI+ridge</th><th>CellField UNI</th></tr>
+    <tr><td>PCC holdout</td><td>— <span class="muted">(无同 pack)</span></td><td class="metric">0.279</td><td><b>0.372</b></td></tr>
+    <tr><td>PCC all</td><td>—</td><td>0.370</td><td>0.389</td></tr>
+    <tr><td>CT / topSVG</td><td>CT 0.66 / SVG~0.70 <span class="muted">(paper SC)</span></td><td>CT 0.425</td><td>topSVG 0.737</td></tr>
+  </table>
+  <p class="muted">同 80k pack、空间 holdout x≥q80：MorphBridge vs CellField。GHIST 无同 pack PCC；CT/topSVG 为论文 SC 参考。</p>
+  <figure><img class="fig" src="../assets/showcase/breast_cell_fair_vs_cellfield.png" alt="breast cell fair"><figcaption>图 B3 · 乳腺细胞级三方（GHIST lit ref / MorphBridge / CellField）</figcaption></figure>
+</div>
+
+<h2>⑤ 乳腺 · MorphBridge 分析图（自有预测）</h2>
+<div class="card grid1">
+  <figure><img class="fig" src="../assets/showcase/breast_spatial.png" alt="breast spatial"><figcaption>图 B4 · MorphBridge 乳腺 Xenium 细胞级空间基因</figcaption></figure>
+  <figure><img class="fig" src="../assets/showcase/breast_annot.png" alt="breast annot"><figcaption>图 B5 · MorphBridge 乳腺细胞级 H&amp;E 注释</figcaption></figure>
+  <figure><img class="fig" src="../assets/showcase/breast_regions.png" alt="breast regions"><figcaption>图 B6 · MorphBridge 细胞级局部 ROI + legend</figcaption></figure>
+  <figure><img class="fig" src="../assets/showcase/breast_umap.png" alt="breast umap"><figcaption>图 B7 · MorphBridge 细胞级共享坐标 UMAP（agree=0.587）</figcaption></figure>
+</div>
 </main>
-<footer><span>MorphBridge showcase · lung MorphBridge-only · breast spot triad only where GHIST has spot tables</span></footer>
+<footer><span>MorphBridge showcase · lung=spot triad · breast=spot+cell triad · GHIST · MorphBridge · CellField</span></footer>
 </body>
 </html>
