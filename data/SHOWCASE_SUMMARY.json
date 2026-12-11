@@ -240,8 +240,7 @@
         "pcc": 0.364,
         "svg": null,
         "hvg": null,
-        "name": "CellField ViT-scratch Visium",
-        "note": "CellField train_visium_spot.py random 85/15; reported mean PCC"
+        "name": "CellField ViT-scratch Visium"
       }
     },
     "breast_her2st_spot": {
@@ -276,13 +275,11 @@
       "morphbridge": {
         "pcc_holdout": 0.279,
         "pcc_all": 0.37,
-        "ct_holdout": 0.425,
-        "svg_holdout": null
+        "ct_holdout": 0.425
       },
       "cellfield": {
         "pcc_holdout": 0.372,
         "pcc_all": 0.389,
-        "ct_holdout": null,
         "top_svg": 0.737
       }
     }
