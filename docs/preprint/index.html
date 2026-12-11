@@ -3,25 +3,28 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>MorphBridge Preprint — CN/EN</title>
-<link rel="stylesheet" href="../assets/styles.css?v=10" />
+<title>MorphBridge Preprint (CN/EN) — detailed draft</title>
+<link rel="stylesheet" href="../assets/styles.css?v=11" />
 <style>
   :root { --max: 980px; }
   .wrap { max-width: var(--max); }
   .paper-meta { color:#64748b; font-size:.95rem; margin:.4rem 0 1.2rem; }
-  .lang-en { font-size:1.02rem; line-height:1.7; color:#0f172a; }
-  .lang-zh { font-size:1.02rem; line-height:1.85; color:#1e293b; margin-top:.35rem; padding-left:.85rem; border-left:3px solid #cbd5e1; }
-  .lang-block { margin:0 0 1.1rem; }
-  h2 { margin-top:2.2rem; border-bottom:1px solid #e2e8f0; padding-bottom:.35rem; }
-  figure { margin:1.4rem 0 1.8rem; }
+  .lang-en { font-size:1.05rem; line-height:1.75; color:#0f172a; }
+  .lang-zh { font-size:1.05rem; line-height:1.9; color:#1e293b; margin-top:.45rem; padding-left:.9rem; border-left:3px solid #cbd5e1; }
+  .lang-block { margin:0 0 1.25rem; }
+  h2 { margin-top:2.4rem; border-bottom:1px solid #e2e8f0; padding-bottom:.4rem; }
+  h3 { margin-top:1.5rem; color:#0f172a; }
+  figure { margin:1.5rem 0 2rem; }
   img.fig { width:100%; border:1px solid #e2e8f0; border-radius:6px; }
-  figcaption { font-size:.95rem; color:#475569; margin-top:.55rem; }
-  table.paper { width:100%; border-collapse:collapse; font-size:.98rem; margin:1rem 0 1.4rem; }
-  table.paper th, table.paper td { border:1px solid #e2e8f0; padding:.55rem .65rem; text-align:left; }
-  table.paper th { background:#f8fafc; }
+  figcaption { font-size:.98rem; color:#334155; margin-top:.6rem; line-height:1.65; }
+  table.paper { width:100%; border-collapse:collapse; font-size:.98rem; margin:1rem 0 1.5rem; }
+  table.paper th, table.paper td { border:1px solid #e2e8f0; padding:.55rem .65rem; }
+  table.paper th { background:#f8fafc; text-align:left; }
   .num { font-variant-numeric: tabular-nums; text-align:right !important; }
-  .abstract { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:1rem 1.1rem; }
-  .banner { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; margin:1rem 0; }
+  .abstract { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:1.05rem 1.15rem; }
+  .banner { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; margin:1rem 0; line-height:1.55; }
+  .toc a { display:inline-block; margin-right:.8rem; }
+  .note { font-size:.95rem; color:#475569; }
 </style>
 </head>
 <body>
@@ -38,95 +41,240 @@
 </header>
 <main class="wrap">
 <section class="hero">
-  <p class="eyebrow">Preprint draft · bilingual CN/EN · not peer-reviewed</p>
-  <h1>MorphBridge: bridging H&amp;E morphology to spatial transcriptomics with task-separated evaluation</h1>
-  <h1 style="font-size:1.35rem;font-weight:600;color:#334155;margin-top:.4rem">MorphBridge：以任务分轨评价连接 H&amp;E 形态与空间转录组</h1>
-  <p class="paper-meta">Version 2026-12-11 · Fig.1 follows a 3-panel architecture with real H&amp;E and MorphBridge panels</p>
+  <p class="eyebrow">Preprint draft · bilingual CN/EN · narrative density matched to recent bioRxiv image-to-expression reports (e.g. HERO-ST) · not peer-reviewed</p>
+  <h1>MorphBridge: task-separated bridging of H&amp;E morphology to spatial transcriptomics with triad evaluation against GHIST and CellField</h1>
+  <h1 style="font-size:1.32rem;font-weight:600;color:#334155;margin-top:.45rem">MorphBridge：任务分轨的 H&amp;E→空间转录桥接，并与 GHIST、CellField 做三方对照评价</h1>
+  <p class="paper-meta">Version 2026-12-11 · Companion site artifacts under Showcase/Results · Style reference: Chen et al. HERO-ST, bioRxiv 10.64898/2026.12.08.772224</p>
 </section>
 
-<div class="banner">Publication-format draft for review. Spot and cell tasks are never ranked across protocols.</div>
+<div class="banner">
+This draft intentionally uses longer Methods/Results prose and figure legends (as in recent histology→expression preprints), while keeping MorphBridge’s hard rule of <b>never ranking across incompatible protocols</b>.
+</div>
 
+<nav class="toc card" style="padding:.9rem 1rem">
+  <strong>Contents / 目录</strong><br/>
+  <a href="#abstract">Abstract</a>
+  <a href="#intro">1 Introduction</a>
+  <a href="#methods">2 Methods</a>
+  <a href="#results">3 Results</a>
+  <a href="#discussion">4 Discussion</a>
+  <a href="#limitations">5 Limitations</a>
+  <a href="#data">6 Data</a>
+</nav>
+
+<span id="abstract"></span>
 <h2>Abstract / 摘要</h2>
 <div class="abstract">
   <div class="lang-block">
     <div class="lang-en">
-      Predicting spatially resolved gene expression from H&amp;E is protocol-sensitive.
-      <b>MorphBridge</b> connects morphology encoders to spot/cell expression heads and reports
-      GHIST · MorphBridge · CellField under matched tasks.
-      Visium LUAD spot (random 85/15): MorphBridge-open PCC 0.296
-      (SVG 0.562, HVG 0.517) vs CellField 0.364
-      and GHIST HER2ST lit 0.160.
-      Breast HER2ST Wang 4-fold: CellField DenseNet 0.210/0.273/0.200
-      vs MorphBridge-open 0.094/0.247/0.147.
-      Breast Xenium cell holdout: CellField 0.372 vs MorphBridge 0.279.
+      Spatial transcriptomics measures gene expression in tissue context, but assay cost and throughput still limit how much tissue can be profiled, motivating prediction of spatially resolved expression from routine haematoxylin and eosin (H&amp;E) histology.
+      A recurring evaluation failure mode is to mix incompatible resolutions, tissues, and splits into a single “beats baseline” table.
+      Here we present <b>MorphBridge</b>, a morphology-to-transcript workflow that couples H&amp;E patch encoders (UNI / CTransPath / ResNet18; frozen-open or end-to-end) to light expression heads (Ridge or MLP), with MorphGate-style gene gating and HistoBridge-style evaluation hygiene.
+      Critically, we enforce <b>task separation</b>: (i) lung triad only at Visium <b>spot</b> level; (ii) breast triad at both HER2ST <b>spot</b> and Xenium <b>cell</b> levels; (iii) MorphBridge analysis panels redrawn from real aligned H&amp;E packs, never treated as CellField copies.
+      On Visium LUAD spots (94,921 spots / 17,943 genes; random 85/15, seed 0), MorphBridge-open (ResNet18+Ridge) reaches mean PCC <b>0.296</b> (median 0.297; SVG 0.562; HVG 0.517) versus CellField ViT-scratch <b>0.364</b> and GHIST HER2ST literature spot PCC 0.160.
+      On breast HER2ST Wang 4-fold spots, CellField DenseNet v4 (0.210/0.273/0.200) exceeds MorphBridge CTransPath-open (0.094/0.247/0.147) and GHIST literature (0.160/0.270/0.200).
+      On a shared breast Xenium pack (spatial holdout x≥q80), CellField UNI holdout PCC 0.372 exceeds MorphBridge UNI+ridge 0.279, while MorphBridge still provides CT accuracy 0.425 and fully redrawn morphology panels.
+      These results argue for reporting interface-faithful, protocol-matched comparisons—rather than cross-task rankings—when evaluating histology-based spatial expression prediction.
     </div>
     <div class="lang-zh">
-      从 H&amp;E 预测空间表达对协议高度敏感。<b>MorphBridge</b> 将形态编码器连接到 spot/细胞表达头，
-      并在匹配任务下报告 GHIST · MorphBridge · CellField。
-      Visium LUAD spot（随机 85/15）：MorphBridge-open PCC 0.296
-      （SVG 0.562，HVG 0.517），CellField 0.364，
-      GHIST HER2ST 文献 0.160。
-      乳腺 HER2ST Wang 四折：CellField DenseNet 0.210/0.273/0.200
-      vs MorphBridge-open 0.094/0.247/0.147。
-      乳腺 Xenium 细胞 holdout：CellField 0.372 vs MorphBridge 0.279。
+      空间转录组能在组织语境下测量基因表达，但通量与成本仍限制可测组织量，因而推动从常规苏木精–伊红（H&amp;E）切片直接预测空间分辨表达。
+      一个反复出现的评价失效模式，是把不兼容的分辨率、组织与划分塞进同一张“击败基线”表。
+      本文提出 <b>MorphBridge</b>：将 H&amp;E patch 编码器（UNI / CTransPath / ResNet18；冻结 open 或端到端）接到轻量表达头（Ridge 或 MLP），并配合 MorphGate 式基因门控与 HistoBridge 式评价纪律。
+      关键的是强制 <b>任务分轨</b>：（i）肺三方只在 Visium <b>spot</b> 级；（ii）乳腺三方覆盖 HER2ST <b>spot</b> 与 Xenium <b>细胞</b>两级；（iii）MorphBridge 分析图一律在真实配准 H&amp;E pack 上重绘，绝不当作 CellField 拷贝。
+      Visium LUAD spot（94,921 spots / 17,943 基因；随机 85/15，seed 0）上，MorphBridge-open（ResNet18+Ridge）平均 PCC <b>0.296</b>（中位 0.297；SVG 0.562；HVG 0.517），CellField ViT-scratch 为 <b>0.364</b>，GHIST HER2ST 文献 spot PCC 为 0.160。
+      乳腺 HER2ST Wang 四折 spot 上，CellField DenseNet v4（0.210/0.273/0.200）高于 MorphBridge CTransPath-open（0.094/0.247/0.147）与 GHIST 文献（0.160/0.270/0.200）。
+      同乳腺 Xenium pack（空间 holdout x≥q80）上，CellField UNI holdout PCC 0.372 高于 MorphBridge UNI+ridge 0.279，同时 MorphBridge 仍给出 CT 准确率 0.425 与完整形态对齐重绘面板。
+      这些结果强调：评价组织学驱动的空间表达预测时，应报告协议匹配、可核对的对照，而不是跨任务排名。
     </div>
   </div>
 </div>
 
+<span id="intro"></span>
 <h2>1. Introduction / 引言</h2>
 <div class="lang-block">
-  <div class="lang-en">We enforce task separation: lung triad at Visium <b>spot</b> level; breast triad at <b>spot and cell</b> levels; analysis panels are MorphBridge self-predictions on real aligned H&amp;E.</div>
-  <div class="lang-zh">我们强制任务分轨：肺三方只比 Visium <b>spot</b>；乳腺覆盖 <b>spot 与细胞级</b>；分析面板均为 MorphBridge 在真实配准 H&amp;E 上的自有预测。</div>
+  <div class="lang-en">
+    Spatial transcriptomics (ST) links molecular state to tissue architecture, but sequencing-based and imaging-based ST platforms remain expensive relative to whole-slide H&amp;E.
+    Consequently, a growing literature seeks to <i>impute</i> or <i>predict</i> gene expression from morphology alone, including foundation-feature regressors, graph propagators, and end-to-end pathology transformers.
+    Recent work such as HERO-ST further emphasises that global correlation alone can hide failures at tissue interfaces, motivating multi-metric reporting.
+  </div>
+  <div class="lang-zh">
+    空间转录组（ST）把分子状态与组织结构联系起来，但无论测序型还是成像型 ST，相对全片 H&amp;E 仍昂贵。
+    因此，越来越多工作试图仅从形态 <i>填补/预测</i> 基因表达，包括基础特征回归、图传播与端到端病理 Transformer。
+    近期如 HERO-ST 等工作进一步指出：只看全局相关可能掩盖组织界面处的失败，因而需要多指标报告。
+  </div>
+</div>
+<div class="lang-block">
+  <div class="lang-en">
+    In practice, however, many public comparisons still conflate (a) Visium spot tasks with Xenium/single-cell tasks, (b) literature numbers from one tissue with model runs on another, and (c) random in-slide splits with donor holdouts.
+    Such mixing produces visually decisive tables that are not decision-relevant.
+    MorphBridge is designed around the opposite discipline: keep tasks separate, name the split, and when a same-protocol number does not exist (for example, no Visium-LUAD GHIST publication), label the literature reference explicitly rather than inventing a fake peer column.
+  </div>
+  <div class="lang-zh">
+    但实践中，许多公开对照仍把（a）Visium spot 任务与 Xenium/单细胞任务、（b）某一组织的文献数字与另一组织的模型运行、（c）片内随机划分与供体留出混在一起。
+    这种混比会制造看起来很决断、却不可决策的表格。
+    MorphBridge 的设计相反：任务分开、划分写清；若缺少同协议数字（例如尚无 Visium-LUAD 的 GHIST 发表值），就明确标注文献参照，而不是伪造“同列对等”。
+  </div>
+</div>
+<div class="lang-block">
+  <div class="lang-en">
+    Our contributions are therefore organisational as much as algorithmic: a three-panel workflow (Fig. 1) that shows real H&amp;E and MorphBridge panels rather than cartoons; a triad evaluation policy requested by the project (lung = spot only; breast = spot + cell); and an open MorphBridge Visium spot baseline that can be audited against CellField’s reported Visium scratch run under a matched random-split spirit.
+  </div>
+  <div class="lang-zh">
+    因此我们的贡献既是组织性的，也是算法性的：用真实 H&amp;E 与 MorphBridge 面板构成三栏工作流（图 1），而不是卡通示意；落实项目要求的三方评价口径（肺=仅 spot；乳腺=spot+细胞）；并给出可审计的 MorphBridge Visium spot open 基线，以便在相近随机划分精神下对照 CellField 报道的 Visium scratch 结果。
+  </div>
 </div>
 
 <figure>
-  <img class="fig" src="../assets/figures/fig1_workflow_real.png?v=2" alt="Figure 1 workflow" />
+  <img class="fig" src="../assets/figures/fig1_workflow_real.png?v=3" alt="Figure 1" />
   <figcaption>
-    <b>Figure 1 / 图 1.</b> Three-panel MorphBridge architecture (inputs · predictor · outputs) with real Visium/Xenium H&amp;E crops and MorphBridge panels. /
-    MorphBridge 三栏构架（输入 · 预测器 · 输出），嵌入真实 Visium/Xenium H&amp;E 与 MorphBridge 结果小图。
+    <b>Figure 1 | MorphBridge workflow architecture. / 图 1 | MorphBridge 工作流构架。</b>
+    <span class="lang-en">
+      Left: morphology &amp; ST inputs with real Visium LUAD and Xenium lung H&amp;E crops, H&amp;E+cell-type overlays, spatial-gene panels, and resolution-track exemplars (spot triad chart; breast cell ROI).
+      Middle: MorphBridge predictor — problem definition (Y expression, X H&amp;E features), morphology encoder (UNI/CTransPath/ResNet18; frozen-open or e2e), prediction head (Ridge/MLP; optional MorphGate), and HistoBridge hygiene (task-separated splits; spot vs cell never mixed; GHIST/MorphBridge/CellField on matched protocols).
+      Right: task-separated outputs including the lung Visium spot triad, spatial prediction panels, shared UMAP, breast H&amp;E ROI, and gene-wise PCC distributions.
+      All insets are real data or MorphBridge redraws, not placeholders.
+    </span>
+    <span class="lang-zh" style="display:block;margin-top:.35rem;padding-left:.75rem;border-left:3px solid #cbd5e1">
+      左：形态与 ST 输入，含真实 Visium LUAD / Xenium 肺 H&amp;E 裁切、H&amp;E+细胞类型叠加、空间基因面板，以及分辨率轨道示例（spot 三方图；乳腺细胞 ROI）。
+      中：MorphBridge 预测器——问题定义（Y 表达，X H&amp;E 特征）、形态编码器（UNI/CTransPath/ResNet18；冻结 open 或 e2e）、预测头（Ridge/MLP；可选 MorphGate），以及 HistoBridge 纪律（任务分轨；spot 与细胞不混；GHIST/MorphBridge/CellField 仅在匹配协议报告）。
+      右：分轨输出，包括肺 Visium spot 三方、空间预测面板、共享 UMAP、乳腺 H&amp;E ROI 与逐基因 PCC 分布。
+      所有小图均为真实数据或 MorphBridge 重绘，不是占位示意。
+    </span>
   </figcaption>
 </figure>
 
-<h2>2. Methods (brief) / 方法（简述）</h2>
+<span id="methods"></span>
+<h2>2. Methods / 方法</h2>
+<h3>2.1 Datasets and resolutions / 数据与分辨率</h3>
 <div class="lang-block">
   <div class="lang-en">
-    <b>Lung Visium spot.</b> MorphBridge-open: ResNet18 frozen + Ridge (~95k spots; random 85/15). CellField: ViT-scratch PCC 0.364. GHIST: HER2ST lit table when no Visium-LUAD number.
-    <br/><b>Breast HER2ST spot.</b> Wang 4-fold; MorphBridge CTransPath-open vs CellField DenseNet/CTransPath vs GHIST lit.
-    <br/><b>Breast Xenium cell.</b> Same 80k pack; MorphBridge UNI+ridge vs CellField UNI; holdout x≥q80.
+    <b>Lung Visium LUAD (spot).</b> We use the CellField Visium pack (expression+coordinate CSVs) paired to Takano/Kero Visium H&amp;E whole slides.
+    After HE matching (including TSU hyphen/underscore normalisation), 42 sections contribute usable spots (three FFPE sections skipped for empty coordinates), totalling 94,921 spots and 17,943 genes.
+    Spot crops use 194 px windows (~112 µm at 0.578 µm/px), resized to 224×224 with ImageNet normalisation — matching the CellField <code>train_visium_spot.py</code> crop convention.
+    <br/><b>Breast HER2ST (spot).</b> Wang et al. four-fold patient-aware cross-validation on HER2ST; GHIST literature means (PCC/SVG/HVG = 0.16/0.27/0.20) serve as the published spot reference.
+    <br/><b>Breast Xenium (cell).</b> A shared ~80k-cell pack with H&amp;E-aligned coordinates; spatial holdout uses cells with x≥q80.
+    <br/><b>Lung Xenium (cell panels).</b> MorphBridge HEX-SIFT aligned packs (analysis figures on holdout donors such as Xenium_TSU-41); these panels are <i>not</i> merged into the lung spot triad table.
   </div>
   <div class="lang-zh">
-    <b>肺 Visium spot。</b> MorphBridge-open：ResNet18 冻结 + Ridge（约 9.5 万 spots；随机 85/15）。CellField：ViT-scratch PCC 0.364。GHIST：无 Visium-LUAD 数时用 HER2ST 文献表。
-    <br/><b>乳腺 HER2ST spot。</b> Wang 四折；MorphBridge CTransPath-open vs CellField DenseNet/CTransPath vs GHIST 文献。
-    <br/><b>乳腺 Xenium 细胞级。</b> 同 80k pack；MorphBridge UNI+ridge vs CellField UNI；holdout x≥q80。
+    <b>肺 Visium LUAD（spot）。</b> 使用 CellField Visium pack（表达+坐标 CSV）并配对 Takano/Kero Visium H&amp;E 全片。
+    完成 HE 匹配（含 TSU 连字符/下划线归一）后，42 张切片贡献可用 spot（3 张 FFPE 因空坐标跳过），合计 94,921 spots、17,943 基因。
+    Spot 裁窗 194 px（约 112 µm @ 0.578 µm/px），缩放到 224×224 并做 ImageNet 标准化——对齐 CellField <code>train_visium_spot.py</code> 裁窗约定。
+    <br/><b>乳腺 HER2ST（spot）。</b> Wang 等人患者感知四折交叉验证；GHIST 文献均值（PCC/SVG/HVG = 0.16/0.27/0.20）作为已发表 spot 参照。
+    <br/><b>乳腺 Xenium（细胞）。</b> 共享约 80k 细胞 pack，坐标与 H&amp;E 对齐；空间 holdout 取 x≥q80 的细胞。
+    <br/><b>肺 Xenium（细胞分析图）。</b> MorphBridge HEX-SIFT 配准 pack（如 Xenium_TSU-41 holdout 重绘）；这些面板<i>不</i>并入肺 spot 三方表。
   </div>
 </div>
 
+<h3>2.2 MorphBridge models / MorphBridge 模型</h3>
+<div class="lang-block">
+  <div class="lang-en">
+    <b>Open track (primary Visium baseline).</b> Frozen ImageNet ResNet18 embeddings (512-D) followed by gene-wise Ridge (α=10) after standardising X and Y on the training split only.
+    This is intentionally a transparent, reproducible open baseline rather than a fully tuned Visium e2e system.
+    <br/><b>Pathology-foundation open track (HER2ST).</b> CTransPath features + Ridge under Wang folds.
+    <br/><b>Cell track.</b> UNI features + Ridge (breast Xenium); e2e HEX-SIFT MorphBridge checkpoints for lung analysis redraws.
+    Optional MorphGate filtering retains morphology-linked genes above a correlation gate (τ=0.10 in the MorphBridge design notes) when reporting gated gene sets.
+  </div>
+  <div class="lang-zh">
+    <b>Open 轨（Visium 主基线）。</b> 冻结 ImageNet ResNet18 嵌入（512 维），仅在训练集上对 X/Y 标准化后接逐基因 Ridge（α=10）。
+    这是刻意透明、可复现的 open 基线，而不是充分调优的 Visium 端到端系统。
+    <br/><b>病理基础模型 open 轨（HER2ST）。</b> CTransPath 特征 + Ridge，按 Wang 折评估。
+    <br/><b>细胞轨。</b> UNI 特征 + Ridge（乳腺 Xenium）；肺分析重绘使用 e2e HEX-SIFT MorphBridge 检查点。
+    可选 MorphGate：在报告门控基因集时，保留超过相关门控（设计说明中 τ=0.10）的形态相关基因。
+  </div>
+</div>
+
+<h3>2.3 Comparators and metrics / 对照与指标</h3>
+<div class="lang-block">
+  <div class="lang-en">
+    <b>CellField.</b> Visium: from-scratch ViT-small spot model (<code>visium_scratch</code>), reported mean PCC 0.364 under random spot split (explicitly not donor holdout in CellField docs).
+    HER2ST: DenseNet v4 and CTransPath spot runs under Wang folds.
+    Breast cell: UNI (+DAPI in CellField’s own tables) on the shared pack.
+    <br/><b>GHIST.</b> Published Fu et al. HER2ST spot table (PCC/SVG/HVG) and paper single-cell CT/top-SVG references when same-pack numbers are unavailable.
+    <br/><b>Metrics.</b> Per-gene Pearson correlation (mean/median), SVG/HVG subset means (top-variance proxies when spatial SVG lists are unavailable), and cell-type accuracy where labelled packs exist.
+  </div>
+  <div class="lang-zh">
+    <b>CellField。</b> Visium：从头训练 ViT-small spot 模型（<code>visium_scratch</code>），在随机 spot 划分下报道平均 PCC 0.364（CellField 文档明确非供体留出）。
+    HER2ST：DenseNet v4 与 CTransPath 的 Wang 折 spot 结果。
+    乳腺细胞：共享 pack 上的 UNI（CellField 自有表含 DAPI 变体）。
+    <br/><b>GHIST。</b> 已发表 Fu 等 HER2ST spot 表（PCC/SVG/HVG）；无同 pack 数字时，使用论文单细胞 CT/top-SVG 作参照。
+    <br/><b>指标。</b> 逐基因 Pearson（均值/中位）、SVG/HVG 子集均值（无空间 SVG 列表时用高方差代理），以及有标签 pack 上的细胞类型准确率。
+  </div>
+</div>
+
+<span id="results"></span>
 <h2>3. Results / 结果</h2>
 <h3>3.1 Lung Visium spot triad / 肺 Visium spot 三方</h3>
+<div class="lang-block">
+  <div class="lang-en">
+    Under the matched Visium LUAD spot setting, MorphBridge-open recovers substantial gene-wise correlation (mean PCC 0.296 on 14,239 held-out spots) and stronger SVG/HVG subset means (0.562/0.517).
+    CellField’s from-scratch ViT remains higher on mean PCC (0.364), consistent with a heavier trainable vision backbone.
+    The GHIST column is the published HER2ST spot literature value (0.160), included as a software-level spot reference and explicitly labelled as cross-tissue/platform.
+  </div>
+  <div class="lang-zh">
+    在匹配的 Visium LUAD spot 设定下，MorphBridge-open 恢复出可观的逐基因相关（14,239 个留出 spots 上平均 PCC 0.296），且 SVG/HVG 子集均值更高（0.562/0.517）。
+    CellField 的从头 ViT 在平均 PCC 上仍更高（0.364），与更重的可训练视觉主干一致。
+    GHIST 栏为已发表 HER2ST spot 文献值（0.160），作为软件层 spot 参照，并明确标注跨组织/平台。
+  </div>
+</div>
 <table class="paper">
   <tr><th>Metric</th><th>GHIST lit (HER2ST spot)</th><th>MorphBridge-open</th><th>CellField ViT-scratch</th></tr>
-  <tr><td>PCC</td><td class="num">0.160</td><td class="num"><b>0.296</b></td><td class="num"><b>0.364</b></td></tr>
+  <tr><td>PCC mean</td><td class="num">0.160</td><td class="num"><b>0.296</b></td><td class="num"><b>0.364</b></td></tr>
+  <tr><td>PCC median</td><td class="num">—</td><td class="num">0.297</td><td class="num">—</td></tr>
   <tr><td>SVG</td><td class="num">0.270</td><td class="num">0.562</td><td class="num">—</td></tr>
   <tr><td>HVG</td><td class="num">0.200</td><td class="num">0.517</td><td class="num">—</td></tr>
+  <tr><td>n spots (all/test)</td><td class="num">—</td><td class="num">94,921 / 14,239</td><td class="num">~45 sections (CF docs)</td></tr>
 </table>
 <figure>
   <img class="fig" src="../assets/showcase/lung_fair_vs_cellfield.png?v=9" alt="lung spot triad" />
-  <figcaption><b>Figure 2 / 图 2.</b> Lung Visium spot-level triad. / 肺 Visium spot 级三方对照。</figcaption>
+  <figcaption>
+    <b>Figure 2 | Lung Visium spot-level triad. / 图 2 | 肺 Visium spot 级三方。</b>
+    Bars show PCC / SVG / HVG for GHIST literature HER2ST spot reference, MorphBridge-open ResNet18+Ridge on Visium LUAD, and CellField ViT-scratch (PCC only archived).
+    / 柱为 GHIST 文献 HER2ST spot 参照、MorphBridge-open（Visium LUAD）与 CellField ViT-scratch（仅存档 PCC）。
+  </figcaption>
 </figure>
 
 <h3>3.2 Breast HER2ST spot triad / 乳腺 HER2ST spot 三方</h3>
+<div class="lang-block">
+  <div class="lang-en">
+    On the GHIST-canonical HER2ST Wang 4-fold protocol, CellField DenseNet v4 currently leads the MorphBridge open track on mean PCC/SVG/HVG (0.210/0.273/0.200 vs 0.094/0.247/0.147), while also exceeding the published GHIST means.
+    CellField CTransPath shows a higher mean PCC (0.239) but weaker SVG/HVG (0.192/0.164), illustrating metric disagreement within a single software family.
+    Per-fold curves further show that fold-level instability (including negative folds for CellField) is hidden by macro averages — another reason MorphBridge reports fold traces alongside means.
+  </div>
+  <div class="lang-zh">
+    在 GHIST 标准 HER2ST Wang 四折协议上，CellField DenseNet v4 目前在平均 PCC/SVG/HVG 上领先 MorphBridge open 轨（0.210/0.273/0.200 vs 0.094/0.247/0.147），也高于已发表 GHIST 均值。
+    CellField CTransPath 平均 PCC 更高（0.239）但 SVG/HVG 更弱（0.192/0.164），说明同一软件家族内部也会出现指标分歧。
+    分 fold 曲线进一步显示 fold 级不稳（含 CellField 负值 fold）会被宏平均掩盖——这也是 MorphBridge 在均值之外报告分 fold 轨迹的原因。
+  </div>
+</div>
 <table class="paper">
   <tr><th>Method</th><th>PCC</th><th>SVG</th><th>HVG</th></tr>
   <tr><td>GHIST literature</td><td class="num">0.160</td><td class="num">0.270</td><td class="num">0.200</td></tr>
   <tr><td>MorphBridge CTransPath-open</td><td class="num">0.094</td><td class="num">0.247</td><td class="num">0.147</td></tr>
   <tr><td>CellField DenseNet v4</td><td class="num">0.210</td><td class="num">0.273</td><td class="num">0.200</td></tr>
+  <tr><td>CellField CTransPath</td><td class="num">0.239</td><td class="num">0.192</td><td class="num">0.164</td></tr>
 </table>
 <figure>
-  <img class="fig" src="../assets/showcase/breast_fair_vs_ghist.png?v=9" alt="breast spot triad" />
-  <figcaption><b>Figure 3 / 图 3.</b> Breast HER2ST Wang 4-fold spot triad. / 乳腺 HER2ST Wang 四折 spot 三方。</figcaption>
+  <img class="fig" src="../assets/showcase/breast_fair_vs_ghist.png?v=9" alt="breast spot" />
+  <figcaption><b>Figure 3 | Breast HER2ST spot triad (Wang 4-fold). / 图 3 | 乳腺 HER2ST spot 三方（Wang 四折）。</b></figcaption>
+</figure>
+<figure>
+  <img class="fig" src="../assets/showcase/breast_her2st_per_fold.png?v=9" alt="per fold" />
+  <figcaption><b>Figure 4 | Per-fold PCC honesty check. / 图 4 | 分 fold PCC 诚实性检查。</b> Macro means can hide fold collapse; dashed line = GHIST lit PCC.</figcaption>
 </figure>
 
 <h3>3.3 Breast Xenium cell triad / 乳腺 Xenium 细胞级三方</h3>
+<div class="lang-block">
+  <div class="lang-en">
+    On the shared 80k breast Xenium pack with spatial holdout, CellField UNI achieves higher holdout PCC (0.372 vs MorphBridge 0.279) and reports strong top-SVG correlation (0.737).
+    MorphBridge UNI+ridge remains a competitive open cell baseline (all-cell PCC 0.370; CT acc 0.425) and supplies the morphology-aligned ROI/UMAP panels used in the web showcase.
+    GHIST has no same-pack breast Xenium PCC; paper SC CT≈0.66 / topSVG≈0.70 are labelled references only.
+  </div>
+  <div class="lang-zh">
+    在共享 80k 乳腺 Xenium pack 与空间 holdout 上，CellField UNI 的 holdout PCC 更高（0.372 vs MorphBridge 0.279），并报道较强 top-SVG 相关（0.737）。
+    MorphBridge UNI+ridge 仍是有竞争力的细胞级 open 基线（全细胞 PCC 0.370；CT 准确率 0.425），并提供网站展示所用的形态对齐 ROI/UMAP 面板。
+    GHIST 无同 pack 乳腺 Xenium PCC；论文 SC CT≈0.66 / topSVG≈0.70 仅作带标注参照。
+  </div>
+</div>
 <table class="paper">
   <tr><th>Metric</th><th>GHIST lit ref</th><th>MorphBridge UNI+ridge</th><th>CellField UNI</th></tr>
   <tr><td>PCC holdout</td><td class="num">—</td><td class="num">0.279</td><td class="num">0.372</td></tr>
@@ -134,42 +282,89 @@
   <tr><td>CT / topSVG</td><td class="num">CT 0.66 / SVG~0.70</td><td class="num">CT 0.425</td><td class="num">topSVG 0.737</td></tr>
 </table>
 <figure>
-  <img class="fig" src="../assets/showcase/breast_cell_fair_vs_cellfield.png?v=9" alt="breast cell triad" />
-  <figcaption><b>Figure 4 / 图 4.</b> Breast Xenium cell-level triad. / 乳腺 Xenium 细胞级三方。</figcaption>
+  <img class="fig" src="../assets/showcase/breast_cell_fair_vs_cellfield.png?v=9" alt="breast cell" />
+  <figcaption><b>Figure 5 | Breast Xenium cell-level triad. / 图 5 | 乳腺 Xenium 细胞级三方。</b></figcaption>
 </figure>
 
-<h3>3.4 MorphBridge analysis panels / MorphBridge 分析面板</h3>
+<h3>3.4 Morphology-aligned MorphBridge panels / 形态对齐的 MorphBridge 面板</h3>
+<div class="lang-block">
+  <div class="lang-en">
+    Beyond scalar metrics, MorphBridge emphasises inspectable panels on real H&amp;E: spatial Measured/Pred/residual maps, shared UMAP with measured vs predicted labels, and dense cell ROIs.
+    Lung single-cell holdout summary (separate track): PCC 0.108, SVG50 0.300, CT acc 0.282.
+  </div>
+  <div class="lang-zh">
+    除标量指标外，MorphBridge 强调在真实 H&amp;E 上可检查的面板：空间 Measured/Pred/残差图、实测 vs 预测标签的共享 UMAP，以及高密度细胞 ROI。
+    肺单细胞 holdout 摘要（另轨）：PCC 0.108，SVG50 0.300，CT 准确率 0.282。
+  </div>
+</div>
 <figure>
-  <img class="fig" src="../assets/showcase/lung_spatial_genes.png?v=9" alt="lung spatial" />
-  <figcaption><b>Figure 5 / 图 5.</b> Lung spatial genes. / 肺空间基因。</figcaption>
+  <img class="fig" src="../assets/showcase/lung_spatial_genes.png?v=9" alt="spatial" />
+  <figcaption><b>Figure 6 | Lung spatial genes. / 图 6 | 肺空间基因。</b> Rows: Measured, MorphBridge prediction, z-scored residual.</figcaption>
 </figure>
 <figure>
-  <img class="fig" src="../assets/showcase/lung_annot_he.png?v=9" alt="lung annot" />
-  <figcaption><b>Figure 6 / 图 6.</b> Lung H&amp;E cell-type overlay. / 肺 H&amp;E 细胞类型叠加。</figcaption>
+  <img class="fig" src="../assets/showcase/lung_annot_he.png?v=9" alt="annot" />
+  <figcaption><b>Figure 7 | Lung H&amp;E cell-type overlay. / 图 7 | 肺 H&amp;E 细胞类型叠加。</b></figcaption>
 </figure>
 <figure>
-  <img class="fig" src="../assets/showcase/lung_umap_shared.png?v=9" alt="lung umap" />
-  <figcaption><b>Figure 7 / 图 7.</b> Shared UMAP. / 共享 UMAP。</figcaption>
+  <img class="fig" src="../assets/showcase/lung_umap_shared.png?v=9" alt="umap" />
+  <figcaption><b>Figure 8 | Shared UMAP. / 图 8 | 共享 UMAP。</b> Same embedding coordinates; left measured labels, right predicted labels.</figcaption>
 </figure>
 <figure>
-  <img class="fig" src="../assets/showcase/breast_regions.png?v=9" alt="breast regions" />
-  <figcaption><b>Figure 8 / 图 8.</b> Breast Xenium ROI on H&amp;E. / 乳腺 Xenium H&amp;E ROI。</figcaption>
+  <img class="fig" src="../assets/showcase/breast_regions.png?v=9" alt="breast roi" />
+  <figcaption><b>Figure 9 | Breast Xenium ROIs on H&amp;E. / 图 9 | 乳腺 Xenium 在 H&amp;E 上的 ROI。</b></figcaption>
 </figure>
 
+<span id="discussion"></span>
 <h2>4. Discussion / 讨论</h2>
 <div class="lang-block">
-  <div class="lang-en">CellField leads several matched PCC numbers under its protocols; MorphBridge contributes transparent open-track baselines and morphology-aligned redrawn panels. GHIST literature remains a labeled external reference when platforms differ.</div>
-  <div class="lang-zh">在已报道协议下 CellField 多项匹配 PCC 领先；MorphBridge 提供透明 open 轨基线与形态对齐重绘面板。平台不同时，GHIST 文献需作为带标注的外部参照。</div>
+  <div class="lang-en">
+    Like recent histology→expression preprints, we find that <b>no single scalar</b> summarises method quality.
+    CellField currently leads several matched PCC numbers under its reported protocols, especially where a trainable vision backbone is used end-to-end.
+    MorphBridge’s value in this draft is complementary: (i) an auditable open Visium baseline; (ii) strict task separation that prevents false “wins”; (iii) real H&amp;E-centred panels that make errors spatially inspectable.
+    Following HERO-ST’s emphasis on interface-aware evaluation, future MorphBridge releases should add boundary/contrast metrics on pathologist or domain interfaces rather than PCC alone.
+  </div>
+  <div class="lang-zh">
+    与近期组织学→表达预印本类似，我们发现<b>没有任何单一标量</b>能概括方法质量。
+    在已报道协议下，CellField 目前在多项匹配 PCC 上领先，尤其在端到端可训练视觉主干设定中。
+    本草稿中 MorphBridge 的价值是互补的：（i）可审计的 Visium open 基线；（ii）防止虚假“取胜”的严格任务分轨；（iii）以真实 H&amp;E 为中心、使错误可空间检查的面板。
+    借鉴 HERO-ST 对界面保真评价的强调，后续 MorphBridge 版本应在病理/结构界面上增加边界/对比度类指标，而不是只报 PCC。
+  </div>
 </div>
 
+<span id="limitations"></span>
 <h2>5. Limitations / 局限</h2>
 <div class="lang-block">
-  <div class="lang-en">Random spot splits ≠ donor holdout. MorphBridge Visium track is open (frozen encoder + Ridge). Breast cell GHIST lacks same-pack PCC.</div>
-  <div class="lang-zh">随机 spot 划分 ≠ 供体留出。MorphBridge Visium 为 open 轨（冻结编码器 + Ridge）。乳腺细胞级缺少 GHIST 同 pack PCC。</div>
+  <div class="lang-en">
+    Random Visium spot splits are not donor holdouts and can overstate generalisation (also noted in CellField documentation for the 0.364 run).
+    MorphBridge Visium results are open-track (frozen ResNet18 + Ridge), not a fully tuned e2e Visium competitor.
+    GHIST lacks a published Visium-LUAD number and lacks same-pack breast Xenium PCC; those columns are labelled literature references.
+    Some HEX-SIFT registration/QA tracks remain blocked and are excluded from claim tables.
+  </div>
+  <div class="lang-zh">
+    随机 Visium spot 划分不是供体留出，可能高估泛化（CellField 文档对 0.364 结果也有同类说明）。
+    MorphBridge Visium 结果属 open 轨（冻结 ResNet18 + Ridge），并非充分调优的端到端 Visium 竞品。
+    GHIST 缺少已发表 Visium-LUAD 数字，也缺少同 pack 乳腺 Xenium PCC；这些栏均为带标注文献参照。
+    部分 HEX-SIFT 配准/QA 轨道仍阻塞，不进入主张表。
+  </div>
 </div>
 
-<p class="paper-meta">Companion: <a href="../showcase/index.html">Showcase</a> · <a href="../results/index.html">Results</a></p>
+<span id="data"></span>
+<h2>6. Data &amp; code availability / 数据与代码</h2>
+<div class="lang-block">
+  <div class="lang-en">
+    Web artifacts: <a href="../showcase/index.html">Showcase</a>, <a href="../results/index.html">Results</a>, this preprint page.
+    Server computation roots: <code>/mnt/storage/bzhang/morphbridge-site/</code>, <code>/mnt/storage/bzhang/morphgate/results/</code>, CellField Visium pack under <code>/mnt/storage/bzhang/CellField/data/visium</code>.
+    Style reference consulted for narrative density: Chen et al., <i>HERO-ST</i>, bioRxiv <a href="https://doi.org/10.64898/2026.12.08.772224">10.64898/2026.12.08.772224</a>.
+  </div>
+  <div class="lang-zh">
+    网页产物：<a href="../showcase/index.html">Showcase</a>、<a href="../results/index.html">结果</a>、本预印页。
+    服务器计算根目录：<code>/mnt/storage/bzhang/morphbridge-site/</code>、<code>/mnt/storage/bzhang/morphgate/results/</code>，CellField Visium pack 位于 <code>/mnt/storage/bzhang/CellField/data/visium</code>。
+    叙述密度参考：Chen 等，<i>HERO-ST</i>，bioRxiv <a href="https://doi.org/10.64898/2026.12.08.772224">10.64898/2026.12.08.772224</a>。
+  </div>
+</div>
+
+<p class="paper-meta">End of detailed bilingual preprint draft · 详细中英对照预印草稿结束</p>
 </main>
-<footer><span>MorphBridge bilingual preprint · Fig.1 three-panel architecture with real H&amp;E insets</span></footer>
+<footer><span>MorphBridge detailed CN/EN preprint · Fig.1 real-HE three-panel architecture</span></footer>
 </body>
 </html>
