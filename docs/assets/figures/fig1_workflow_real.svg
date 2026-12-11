@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1120" viewBox="0 0 2000 1120">
-  <title>Figure 1 MorphBridge workflow architecture</title>
-  <image href="fig1_workflow_real.png" x="0" y="0" width="2000" height="1120" preserveAspectRatio="xMidYMid meet"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1220" viewBox="0 0 2100 1220">
+  <title>Figure 1 MorphBridge lung Xenium workflow</title>
+  <image href="fig1_workflow_real.png" x="0" y="0" width="2100" height="1220" preserveAspectRatio="xMidYMid meet"/>
 </svg>

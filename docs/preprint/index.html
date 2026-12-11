@@ -125,20 +125,22 @@ This draft intentionally uses longer Methods/Results prose and figure legends (a
 </div>
 
 <figure>
-  <img class="fig" src="../assets/figures/fig1_workflow_real.png?v=3" alt="Figure 1" />
+  <img class="fig" src="../assets/figures/fig1_workflow_real.png?v=4" alt="Figure 1" />
   <figcaption>
-    <b>Figure 1 | MorphBridge workflow architecture. / 图 1 | MorphBridge 工作流构架。</b>
+    <b>Figure 1 | MorphBridge lung Xenium workflow (real insets). / 图 1 | MorphBridge 肺 Xenium 工作流（真实小图）。</b>
     <span class="lang-en">
-      Left: morphology &amp; ST inputs with real Visium LUAD and Xenium lung H&amp;E crops, H&amp;E+cell-type overlays, spatial-gene panels, and resolution-track exemplars (spot triad chart; breast cell ROI).
-      Middle: MorphBridge predictor — problem definition (Y expression, X H&amp;E features), morphology encoder (UNI/CTransPath/ResNet18; frozen-open or e2e), prediction head (Ridge/MLP; optional MorphGate), and HistoBridge hygiene (task-separated splits; spot vs cell never mixed; GHIST/MorphBridge/CellField on matched protocols).
-      Right: task-separated outputs including the lung Visium spot triad, spatial prediction panels, shared UMAP, breast H&amp;E ROI, and gene-wise PCC distributions.
-      All insets are real data or MorphBridge redraws, not placeholders.
+      <b>Left.</b> Same-specimen HEX-SIFT–aligned H&amp;E, and measured Xenium cell centroids mapped onto that H&amp;E (cyan).
+      Coordinates originate from the Xenium assay (known measured centroids), then are placed on H&amp;E by HEX-SIFT — they are not cells discovered by the expression model.
+      <b>Middle.</b> HEX-SIFT registration preview and independent QC (aligned view + landmark/residual plot) as preprocessing; then H&amp;E patches taken at those known coordinates → UNI encoder → expression head.
+      <b>Right.</b> Held-out same-FOV Measured vs MorphBridge prediction and residual maps for expression fidelity.
+      Registration accuracy is shown separately via QC/residual panels and is <i>not</i> replaced by expression correlation; breast GHIST literature scores are excluded from this lung method figure.
     </span>
-    <span class="lang-zh" style="display:block;margin-top:.35rem;padding-left:.75rem;border-left:3px solid #cbd5e1">
-      左：形态与 ST 输入，含真实 Visium LUAD / Xenium 肺 H&amp;E 裁切、H&amp;E+细胞类型叠加、空间基因面板，以及分辨率轨道示例（spot 三方图；乳腺细胞 ROI）。
-      中：MorphBridge 预测器——问题定义（Y 表达，X H&amp;E 特征）、形态编码器（UNI/CTransPath/ResNet18；冻结 open 或 e2e）、预测头（Ridge/MLP；可选 MorphGate），以及 HistoBridge 纪律（任务分轨；spot 与细胞不混；GHIST/MorphBridge/CellField 仅在匹配协议报告）。
-      右：分轨输出，包括肺 Visium spot 三方、空间预测面板、共享 UMAP、乳腺 H&amp;E ROI 与逐基因 PCC 分布。
-      所有小图均为真实数据或 MorphBridge 重绘，不是占位示意。
+    <span class="lang-zh" style="display:block;margin-top:.4rem;padding-left:.75rem;border-left:3px solid #cbd5e1">
+      <b>左。</b> 同标本 HEX-SIFT 对齐后的 H&amp;E，以及映射到该 H&amp;E 上的 Xenium 实测细胞中心（青色）。
+      坐标来自 Xenium 实测（已知中心），经 HEX-SIFT 落到 H&amp;E 平面——不是表达模型自己“找到”的细胞。
+      <b>中。</b> 先将 HEX-SIFT 配准预览与独立质控（对齐视图 + 地标/残差图）作为前处理；再在这些已知坐标处裁 H&amp;E 图块 → UNI 编码 → 表达头。
+      <b>右。</b> 独立留出样本的同视野 Measured / MorphBridge 预测 / 残差，用于表达保真度。
+      配准精度单独用质控/残差面板展示，<i>不用</i>表达相关性代替；本肺方法图不含乳腺 GHIST 文献成绩。
     </span>
   </figcaption>
 </figure>
