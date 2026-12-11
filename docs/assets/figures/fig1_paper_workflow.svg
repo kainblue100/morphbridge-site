@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="495" viewBox="0 0 1200 495" role="img" aria-labelledby="title description">
+  <title id="title">MorphBridge spot workflow / MorphBridge 空间点位预测流程</title>
+  <desc id="description">H&amp;E patches and neighbors feed an image encoder and lightweight expression head. Measured RNA supervises training and is held out for scoring. Open and gated results are reported separately.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#255775"/></marker>
+    <marker id="train" markerWidth="7" markerHeight="7" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#795785"/></marker>
+    <pattern id="grid" width="18" height="15" patternUnits="userSpaceOnUse"><path d="M0 15V0H18" stroke="#fff" stroke-width="1.5" fill="none"/></pattern>
+    <style>
+      text{font-family:system-ui,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#173447}
+      .k{font-size:13px;font-weight:700;letter-spacing:1.6px}.h{font-size:25px;font-weight:750}.p{font-size:19px;font-weight:750}
+      .b{font-size:16px;font-weight:650}.s{font-size:13px;fill:#385465}.flow{stroke:#255775;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .train{stroke:#795785;stroke-width:2;stroke-dasharray:6 5;fill:none;marker-end:url(#train)}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1198" height="493" rx="16" fill="#fdfefe" stroke="#bacbd5" stroke-width="2"/>
+  <text x="30" y="32" class="k">MORPHBRIDGE  /  FIGURE 1</text>
+  <text x="30" y="65" class="h">H&amp;E → spatial gene expression · 组织图像到空间基因表达</text>
+  <text x="1170" y="62" text-anchor="end" class="s">Spot-level schematic · 非单细胞流程</text>
+  <path d="M30 79H1170M30 435H1170" stroke="#bacbd5"/>
+  <rect x="30" y="93" width="337" height="324" rx="9" fill="#f5f8fc" stroke="#c6d6e1"/>
+  <rect x="384" y="93" width="432" height="324" rx="9" fill="#eff8f5" stroke="#bfd8d1"/>
+  <rect x="833" y="93" width="337" height="324" rx="9" fill="#f5f8fc" stroke="#c6d6e1"/>
+  <text x="49" y="121" class="p">A　Image input / 图像输入</text>
+  <text x="403" y="121" class="p">B　Predictor / 表达预测器</text>
+  <text x="852" y="121" class="p">C　Outputs / 输出与评价</text>
+
+  <rect x="55" y="140" width="287" height="132" rx="7" fill="#f8e9f2" stroke="#d7bbcd"/>
+  <path fill="#edc0d8" d="M63 249C88 216 85 169 126 165S178 210 214 199 258 174 288 198 317 217 334 207V263H63Z"/>
+  <path fill="none" stroke="#cd90b6" stroke-width="8" d="M67 249C104 239 122 194 155 206S199 244 230 229 267 206 291 222 318 238 331 224"/>
+  <g fill="#855590"><circle cx="92" cy="236" r="4"/><circle cx="121" cy="187" r="4"/><circle cx="146" cy="226" r="4"/><circle cx="169" cy="207" r="4"/><circle cx="201" cy="235" r="4"/><circle cx="230" cy="211" r="4"/><circle cx="259" cy="200" r="4"/><circle cx="280" cy="229" r="4"/><circle cx="306" cy="222" r="4"/></g>
+  <g fill="#fff" fill-opacity=".29" stroke="#4c6484" stroke-width="2" stroke-dasharray="4 3"><rect x="125" y="171" width="45" height="43"/><rect x="222" y="175" width="48" height="45"/><rect x="217" y="227" width="42" height="31"/></g>
+  <rect x="167" y="199" width="57" height="51" fill="#fff" fill-opacity=".35" stroke="#264e71" stroke-width="3"/>
+  <text x="198" y="298" text-anchor="middle" class="b">Target spot + nearby H&amp;E patches</text>
+  <text x="198" y="320" text-anchor="middle" class="s">目标点位图块 + 邻域图块</text>
+  <text x="198" y="374" text-anchor="middle" class="s">实测 RNA 不作为推理输入</text>
+  <text x="198" y="395" text-anchor="middle" class="s">No measured RNA at inference</text>
+
+  <path class="flow" d="M343 179H405"/>
+  <rect x="410" y="141" width="380" height="74" rx="7" fill="#dbeee7" stroke="#9bbeb5"/>
+  <text x="429" y="165" class="b">Image encoder + multiscale context</text>
+  <text x="429" y="187" class="s">图像编码器 + 多尺度邻域上下文</text>
+  <text x="429" y="204" class="s">ResNet / DenseNet / foundation embeddings</text>
+  <path class="flow" d="M600 215V234"/>
+  <rect x="410" y="240" width="380" height="72" rx="7" fill="#fff" stroke="#9bbeb5"/>
+  <text x="429" y="263" class="b">Lightweight expression head / 轻量预测头</text>
+  <text x="429" y="286" class="s">Ridge · kNN retrieval · prototype blending</text>
+  <text x="429" y="302" class="s">模型变体按实验选择 · optional residual</text>
+  <path class="train" d="M600 342V316"/>
+  <rect x="410" y="346" width="380" height="55" rx="7" fill="#f3edf6" stroke="#bca8c6" stroke-dasharray="5 4"/>
+  <text x="429" y="369" class="b">Training only / 仅训练与验证</text>
+  <text x="429" y="389" class="s">Measured RNA for fit · MorphGate set on train/val</text>
+  <path class="flow" d="M791 268H825V185H858"/>
+
+  <g transform="translate(937 142)">
+    <rect width="126" height="75" fill="#e1edf1"/>
+    <path d="M0 0H36V15H0ZM54 15H90V30H54ZM18 30H54V45H18ZM90 30H126V45H90ZM36 60H72V75H36Z" fill="#83b8bd"/>
+    <path d="M18 0H36V15H18ZM72 15H90V30H72ZM108 30H126V45H108ZM54 60H72V75H54Z" fill="#3c7289"/>
+    <rect width="126" height="75" fill="url(#grid)" stroke="#bdcfd9"/>
+  </g>
+  <text x="1001" y="239" text-anchor="middle" class="b">Predicted spots × genes</text>
+  <text x="1001" y="258" text-anchor="middle" class="s">空间点位 × 基因 · 预测矩阵示意</text>
+  <path class="flow" d="M1001 266V285"/>
+  <rect x="856" y="290" width="291" height="111" rx="7" fill="#fff" stroke="#c6d6e1"/>
+  <text x="872" y="315" class="b">Patient-aware scoring / 患者分折</text>
+  <text x="872" y="339" class="s">Open: all genes · Gated: separate track</text>
+  <text x="872" y="359" class="s">测试集实测表达仅用于计分</text>
+  <text x="872" y="381" class="s">PCC / SVG PCC · train-mean baseline</text>
+
+  <path class="flow" d="M35 463H68"/><text x="80" y="468" class="s">Inference / 推理</text>
+  <path class="train" d="M264 463H298"/><text x="310" y="468" class="s">Training only / 训练监督</text>
+  <text x="1168" y="468" text-anchor="end" class="s">Illustrations only · 不含患者图像或实测数据</text>
+</svg>

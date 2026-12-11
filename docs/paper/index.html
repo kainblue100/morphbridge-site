@@ -83,9 +83,11 @@
     </p>
 
     <figure>
-      <img src="../assets/figures/fig1_overview.png" alt="Overview" />
-      <figcaption data-lang="en"><strong>Figure 1 | MorphBridge overview.</strong> (a) Spot + neighbors. (b) Encoder + multi-scale context. (c) Light heads. (d) MorphGate + trivial baseline. (e) Wang four-fold tracks.</figcaption>
-      <figcaption data-lang="zh"><strong>图 1 | MorphBridge 总览。</strong>（a）spot 与邻域。（b）编码器与多尺度上下文。（c）轻量预测头。（d）MorphGate 与平凡基线。（e）Wang 四折分轨评价。</figcaption>
+      <div role="region" aria-label="Figure 1 / 图 1" tabindex="0" style="overflow-x:auto">
+        <img src="../assets/figures/fig1_paper_workflow.svg" width="1200" height="495" style="min-width:780px" alt="MorphBridge spot workflow: H&amp;E patches, image encoder and lightweight expression head, predicted expression and separate evaluation. / MorphBridge 空间点位预测流程。" />
+      </div>
+      <figcaption data-lang="en"><strong>Figure 1 | MorphBridge spot workflow.</strong> H&amp;E supplies the image features; measured RNA supervises training and is held out for scoring. Open and MorphGate-gated scores are reported separately. <a href="../assets/figures/fig1_paper_workflow.svg">Open SVG</a>.</figcaption>
+      <figcaption data-lang="zh"><strong>图 1 | MorphBridge 空间点位预测流程。</strong>推理基于 H&amp;E 图像；实测表达用于训练监督和留出集计分。开放轨与 MorphGate 门控轨单列。<a href="../assets/figures/fig1_paper_workflow.svg">查看原图</a>。</figcaption>
     </figure>
 
     <span id="design"></span>
