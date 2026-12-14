@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-title-en="MorphBridge — Explorer dual-view" data-title-zh="MorphBridge — Explorer 双视图">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MorphBridge Explorer</title>
+  <link rel="stylesheet" href="../assets/styles.css?v=7" />
+  <script src="../assets/i18n.js?v=2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">MorphBridge</a>
+      <div class="topbar-right">
+        <nav class="nav">
+          <a href="../index.html"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
+          <a href="../showcase/index.html"><span data-lang="en">Showcase</span><span data-lang="zh">展示</span></a>
+          <a class="active" href="index.html"><span data-lang="en">Explorer</span><span data-lang="zh">Explorer</span></a>
+          <a href="../modules/index.html"><span data-lang="en">Modules</span><span data-lang="zh">模块</span></a>
+          <a href="../results/index.html"><span data-lang="en">Results</span><span data-lang="zh">结果</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow" data-lang="en">Product surface · H&amp;E ↔ registered cells</p>
+      <p class="eyebrow" data-lang="zh">产品面 · H&amp;E ↔ 配准细胞</p>
+      <h1 data-lang="en">MorphBridge Explorer</h1>
+      <h1 data-lang="zh">MorphBridge Explorer</h1>
+      <p class="lead" data-lang="en">
+        Dual-pane viewer that keeps native H&amp;E and registered cell overlays in lockstep —
+        the same interaction model pathologists expect from Xenium Explorer, rebuilt on public SpatialData
+        so MorphBridge predictions and fair benchmarks can sit next to morphology.
+      </p>
+      <p class="lead" data-lang="zh">
+        双窗同步：原生分辨率 H&amp;E 与配准细胞叠图联动缩放平移——对标 Xenium Explorer 的交互模型，
+        基于公开 SpatialData 重建，便于把 MorphBridge 预测与公平评测放到形态旁边。
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="#run"><span data-lang="en">Run local prototype</span><span data-lang="zh">运行本地原型</span></a>
+        <a class="btn" href="../showcase/index.html"><span data-lang="en">Fair triad showcase</span><span data-lang="zh">三方公平展示</span></a>
+      </div>
+    </section>
+
+    <div class="grid">
+      <article class="card">
+        <h3 data-lang="en">Left · morphology</h3>
+        <h3 data-lang="zh">左 · 形态</h3>
+        <p data-lang="en">Tiled H&amp;E at native 45087×11580 from the public 10x lung Xenium demo (CC BY 4.0).</p>
+        <p data-lang="zh">公开 10x 肺 Xenium 演示的原生分辨率分块 H&amp;E（45087×11580，CC BY 4.0）。</p>
+      </article>
+      <article class="card">
+        <h3 data-lang="en">Right · cells / genes</h3>
+        <h3 data-lang="zh">右 · 细胞 / 基因</h3>
+        <p data-lang="en">Clickable cell polygons, Leiden clusters, gene coloring, nuclei toggle, selection inspector.</p>
+        <p data-lang="zh">可点选细胞多边形、Leiden 簇、基因表达着色、核轮廓开关与选中检视。</p>
+      </article>
+      <article class="card">
+        <h3 data-lang="en">Sync · source transform</h3>
+        <h3 data-lang="zh">同步 · 源变换</h3>
+        <p data-lang="en">Pan/zoom linked through HE↔global↔shape affine from the TissUUmaps project — not a cosmetic overlay.</p>
+        <p data-lang="zh">经 TissUUmaps 工程中的 HE↔global↔shape 仿射联动——不是装饰性叠层。</p>
+      </article>
+      <article class="card">
+        <h3 data-lang="en">Metrics next</h3>
+        <h3 data-lang="zh">评测衔接</h3>
+        <p data-lang="en">Site reporting now treats PCC + SSIM as first-class spatial fidelity metrics (industry H&amp;E→ST practice).</p>
+        <p data-lang="zh">站点评测将 PCC + SSIM 并列为空间保真指标（业界 H&amp;E→ST 惯用组合）。</p>
+      </article>
+    </div>
+
+    <h2 id="run" data-lang="en">Local prototype</h2>
+    <h2 id="run" data-lang="zh">本地原型</h2>
+    <div class="card">
+      <p data-lang="en">
+        Code lives under <code class="inline">prototypes/xenium-dual-view/</code> (public data only).
+        After caching assets, open <code class="inline">http://127.0.0.1:8765/</code>.
+      </p>
+      <p data-lang="zh">
+        代码在 <code class="inline">prototypes/xenium-dual-view/</code>（仅公开数据）。
+        缓存资源后访问 <code class="inline">http://127.0.0.1:8765/</code>。
+      </p>
+      <pre style="overflow:auto;background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;font-size:.9rem"><code>cd prototypes/xenium-dual-view
+python prepare_assets.py
+python prepare_expression.py
+python server.py</code></pre>
+      <p class="meta" data-lang="en">
+        Source gallery: <a href="https://tissuumaps.github.io/gallery/2026/10/10/xenium-lung/">TissUUmaps Xenium lung</a>.
+        This is not official 10x Explorer; Leiden = clusters; missing types = unannotated.
+      </p>
+      <p class="meta" data-lang="zh">
+        数据来源：<a href="https://tissuumaps.github.io/gallery/2026/10/10/xenium-lung/">TissUUmaps Xenium lung</a>。
+        非官方 10x Explorer；Leiden = 簇；缺失类型 = unannotated。
+      </p>
+    </div>
+
+    <h2 data-lang="en">PCC + SSIM (live artifact)</h2>
+    <h2 data-lang="zh">PCC + SSIM（已跑产物）</h2>
+    <div class="card">
+      <p data-lang="en">
+        Server job wrote <code class="inline">docs/assets/mb_ssim_upgrade.json</code> from
+        <code class="inline">HER2ST_fusion_preds.npz</code>:
+        PCC mean ≈ 0.031 · SSIM mean ≈ 0.363 (64 high-variance genes, 128² raster; spot-index xy fallback).
+        Xenium holdout SSIM blocked — <code class="inline">pred_expr_test.npy</code> present, truth expression array not saved.
+      </p>
+      <p data-lang="zh">
+        服务器已写出 <code class="inline">docs/assets/mb_ssim_upgrade.json</code>（自
+        <code class="inline">HER2ST_fusion_preds.npz</code>）：
+        PCC 均值 ≈ 0.031 · SSIM 均值 ≈ 0.363（64 高方差基因，128² 栅格；spot 索引 xy 回退）。
+        Xenium holdout SSIM 暂阻——有预测无 truth 表达数组。
+      </p>
+    </div>
+
+    <h2 data-lang="en">Why this upgrade</h2>
+    <h2 data-lang="zh">为何升级</h2>
+    <ul data-lang="en">
+      <li>Competitors ship H&amp;E→omics with interactive dual-view + PCC/SSIM. MorphBridge already had HEX-SIFT registration and fair triad tables — Explorer closes the product gap.</li>
+      <li>Keep MorphBridge differentiators: registration QC, MorphGate gene gating, honest task separation (spot lit ≠ SC holdout).</li>
+      <li>Public-data prototype first; private slide wiring stays server-side.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li>同类产品把 H&amp;E→组学做成可交互双视图 + PCC/SSIM。MorphBridge 已有 HEX-SIFT 配准与三方公平表——Explorer 补齐产品面。</li>
+      <li>保留差异化：配准质控、MorphGate 基因门控、诚实分轨（spot 文献 ≠ SC holdout）。</li>
+      <li>先公开数据原型；私有切片仍走服务器。</li>
+    </ul>
+  </main>
+
+  <footer>
+    <span data-lang="en">MorphBridge Explorer · dual-view prototype · public lung demo</span>
+    <span data-lang="zh">MorphBridge Explorer · 双视图原型 · 公开肺演示</span>
+  </footer>
+</body>
+</html>
