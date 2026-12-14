@@ -1,88 +1,143 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+﻿<!DOCTYPE html>
+<html lang="en" data-title-en="MorphBridge — Bridging Morphology to Spatial Transcriptomics" data-title-zh="MorphBridge — 从形态到空间转录组">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>MorphBridge Showcase — 肺最佳结果 · 乳腺公平对 GHIST</title>
-<link rel="stylesheet" href="../assets/styles.css?v=6" />
-<style>
-  .banner{background:#1e293b;color:#e2e8f0;padding:14px 16px;border-radius:10px;margin:16px 0;line-height:1.6}
-  .grid1{display:grid;grid-template-columns:1fr;gap:18px}
-  .metric{font-size:1.35rem;font-weight:700;color:#2563eb}
-  .muted{color:#64748b;font-size:.95rem}
-  table.compact td,table.compact th{padding:10px 12px;font-size:1.02rem}
-  img.fig{width:100%;border:1px solid #e2e8f0;border-radius:8px}
-  figcaption{font-size:1rem;margin-top:8px;color:#334155}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MorphBridge</title>
+  <link rel="stylesheet" href="assets/styles.css?v=2" />
+  <script src="assets/i18n.js?v=2"></script>
+  <script src="assets/live.js?v=2" defer></script>
 </head>
-<body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="../index.html">MorphBridge</a>
-    <nav class="nav">
-      <a href="../index.html">首页</a>
-      <a class="active" href="index.html">Showcase</a>
-      <a href="../results/index.html">结果</a>
-      <a href="../compare/index.html">QA</a>
-    </nav>
-  </div>
-</header>
-<main class="wrap">
-<section class="hero">
-  <p class="eyebrow">分轨展示 · 图为 MorphBridge 重绘 · Explorer 双视图已上线</p>
-  <h1>三方公平对照：GHIST · MorphBridge · CellField</h1>
-  <p class="lead">指标表与对照图同时展示 GHIST / MorphBridge / CellField。空间保真升级为 PCC + SSIM；交互面见 <a href="../explorer/index.html">Explorer</a>。</p>
-</section>
+<body data-refresh-sec="45">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">MorphBridge</a>
+      <div class="topbar-right">
+        <nav class="nav">
+          <a class="active" href="index.html"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
+          <a href="paper/index.html"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
+          <a href="principles/index.html"><span data-lang="en">Principles</span><span data-lang="zh">原理</span></a>
+          <a href="tutorial/index.html"><span data-lang="en">Tutorial</span><span data-lang="zh">教程</span></a>
+          <a href="showcase/index.html"><span data-lang="en">Showcase</span><span data-lang="zh">展示</span></a>
+          <a href="explorer/index.html"><span data-lang="en">Explorer</span><span data-lang="zh">Explorer</span></a>
+          <a href="results/index.html"><span data-lang="en">Results</span><span data-lang="zh">结果</span></a>
+          <a href="compare/index.html"><span data-lang="en">UMAP / Labels</span><span data-lang="zh">UMAP / 标注</span></a>
+          <a href="gap/index.html"><span data-lang="en">Gap / Redesign</span><span data-lang="zh">差距 / 重设计</span></a>
+          <a href="modules/index.html"><span data-lang="en">Modules</span><span data-lang="zh">模块</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
 
-<div class="banner"><b>口径：</b>乳腺 HER2ST spot = 与 GHIST 文献同任务（Wang 4-fold）。肺细胞级 = MorphBridge HEX-SIFT holdout vs CellField UNI；GHIST 肺栏为文献参考（spot PCC/SVG + 论文 CT），非同协议。乳腺 Xenium 细胞级 = 同 80k pack 上 MorphBridge vs CellField；GHIST 无同 pack 数字。<b>评测：</b>PCC（逐基因相关）+ SSIM（栅格化表达图结构相似）并列报告。</div>
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow" data-lang="en">Report · Methods · Benchmark</p>
+      <p class="eyebrow" data-lang="zh">报告 · 方法 · 基准比较</p>
+      <h1>MorphBridge</h1>
+      <p class="lead" data-lang="en">
+        H&amp;E → spatial omics with registration-first discipline: HEX-SIFT alignment, MorphGate gene gating,
+        fair triad benchmarks (GHIST · MorphBridge · CellField), PCC+SSIM spatial fidelity, and an Explorer
+        dual-view that keeps morphology and registered cells in lockstep.
+      </p>
+      <p class="lead" data-lang="zh">
+        以配准为先的 H&amp;E → 空间组学：HEX-SIFT 对齐、MorphGate 基因门控、三方公平对照（GHIST · MorphBridge · CellField）、
+        PCC+SSIM 空间保真，以及形态与配准细胞联动的 Explorer 双视图。
+      </p>
+      <p class="meta" data-lang="en">Style follows the CellGemma report format · figures for web preview</p>
+      <p class="meta" data-lang="zh">版式参考 CellGemma 报告 · 图表面向网页预览</p>
+      <div class="cta-row">
+        <a class="btn primary" href="paper/index.html"><span data-lang="en">Read the paper</span><span data-lang="zh">阅读论文</span></a>
+        <a class="btn" href="tutorial/index.html"><span data-lang="en">Run the tutorial</span><span data-lang="zh">运行教程</span></a>
+        <a class="btn primary" href="showcase/index.html"><span data-lang="en">Lung best · Breast fair</span><span data-lang="zh">肺最佳 · 乳腺公平</span></a>
+        <a class="btn primary" href="explorer/index.html"><span data-lang="en">Explorer dual-view</span><span data-lang="zh">Explorer 双视图</span></a>
+        <a class="btn" href="results/index.html"><span data-lang="en">Compare results</span><span data-lang="zh">比较结果</span></a>
+        <a class="btn" href="compare/index.html"><span data-lang="en">UMAP &amp; labels</span><span data-lang="zh">UMAP 与标注</span></a>
+        <a class="btn" href="principles/index.html"><span data-lang="en">Design principles</span><span data-lang="zh">设计原理</span></a>
+        <a class="btn" href="gap/index.html"><span data-lang="en">Gap / redesign</span><span data-lang="zh">差距 / 重设计</span></a>
+        <a class="btn" href="modules/index.html"><span data-lang="en">Product modules</span><span data-lang="zh">产品模块</span></a>
+      </div>
+    </section>
 
-<h2>① 肺 · 三方对照（GHIST lit · MorphBridge · CellField）</h2>
-<div class="card">
-  <table class="compact">
-    <tr><th>指标</th><th>GHIST 文献</th><th>MorphBridge last-6</th><th>CellField Xenium UNI</th></tr>
-    <tr><td>PCC</td><td>0.160 <span class="muted">(spot lit)</span></td><td class="metric">0.108</td><td>0.098</td></tr>
-    <tr><td>SVG</td><td>0.270 <span class="muted">(spot lit)</span></td><td><b>0.300</b></td><td>—</td></tr>
-    <tr><td>CT acc</td><td>0.660 <span class="muted">(paper SC)</span></td><td>0.282</td><td>0.118</td></tr>
-  </table>
-  <p class="muted">GHIST 肺栏是文献参考，不是同一 lung SC 协议。MorphBridge：多 donor HEX-SIFT holdout。CellField：存档 UNI 15% hold-out PCC。</p>
-  <figure><img class="fig" src="../assets/showcase/lung_fair_vs_cellfield.png" alt="lung triple"><figcaption>图 L1 · 三方对照（肺）</figcaption></figure>
-</div>
+    <h2 data-lang="en">Live status</h2>
+    <h2 data-lang="zh">实时状态</h2>
+    <div id="live-status" class="card">…</div>
+    <div id="live-e2e" class="card">…</div>
 
-<h2>② 肺 · MorphBridge 重绘分析图（大图）</h2>
-<div class="card grid1">
-  <figure><img class="fig" src="../assets/showcase/lung_spatial_genes.png" alt="spatial"><figcaption>图 L2 · 空间基因 Measured / MorphBridge pred / 误差</figcaption></figure>
-  <figure><img class="fig" src="../assets/showcase/lung_gene_pcc.png" alt="pcc"><figcaption>图 L3 · 逐基因 PCC 分布与 Top-30</figcaption></figure>
-  <figure><img class="fig" src="../assets/showcase/lung_annot_he.png" alt="annot"><figcaption>图 L4 · H&amp;E 细胞类型叠加（参考 vs MorphBridge）</figcaption></figure>
-  <figure><img class="fig" src="../assets/showcase/lung_regions.png" alt="regions"><figcaption>图 L5 · 局部 H&amp;E 注释（左=实测标签，右=预测类型；放大 ROI + legend）</figcaption></figure>
-  <figure><img class="fig" src="../assets/showcase/lung_umap_shared.png" alt="umap"><figcaption>图 L6 · 共享 UMAP（与乳腺相同：同一坐标，左实测标签 / 右预测标签）</figcaption></figure>
-  <figure><img class="fig" src="../assets/showcase/lung_umap_marker.png" alt="marker"><figcaption>图 L7 · 同一共享坐标上的 marker-score 着色</figcaption></figure>
-  <figure><img class="fig" src="../assets/showcase/lung_composition.png" alt="composition"><figcaption>图 L8 · 细胞类型组成</figcaption></figure>
-</div>
+    <div class="grid">
+      <article class="card">
+        <h3 data-lang="en">Background</h3>
+        <h3 data-lang="zh">背景</h3>
+        <p data-lang="en">Predicting RNA from H&amp;E is bounded by morphology–transcript coupling. MorphBridge makes that bound explicit instead of chasing all-gene means.</p>
+        <p data-lang="zh">从 H&amp;E 预测 RNA 受形态–转录耦合所限。MorphBridge 把这一上限说清楚，而不是一味追逐全基因均值。</p>
+      </article>
+      <article class="card">
+        <h3 data-lang="en">Design</h3>
+        <h3 data-lang="zh">设计</h3>
+        <p data-lang="en">Image encoder + neighbor context + light heads, gated by MorphGate (τ = 0.10) and always reported next to a trivial mean baseline.</p>
+        <p data-lang="zh">图像编码器 + 邻域上下文 + 轻量预测头，经 MorphGate（τ = 0.10）门控，并始终与平凡均值基线并列报告。</p>
+      </article>
+      <article class="card">
+        <h3 data-lang="en">Results</h3>
+        <h3 data-lang="zh">结果</h3>
+        <p data-lang="en">On HER2ST / cSCC under Wang 4-fold CV, MorphBridge-open beats MorphGate-open and local GHIST-spot; published Fu GHIST remains the literature reference.</p>
+        <p data-lang="zh">在 Wang 四折交叉验证的 HER2ST / cSCC 上，MorphBridge-open 优于 MorphGate-open 与本地 GHIST-spot；已发表 Fu GHIST 仍作文献参照。</p>
+      </article>
+      <article class="card">
+        <h3 data-lang="en">Explorer</h3>
+        <h3 data-lang="zh">Explorer</h3>
+        <p data-lang="en">Dual-pane H&amp;E ↔ cells with gene coloring and selection — public Xenium lung prototype, product path toward private slides.</p>
+        <p data-lang="zh">双窗 H&amp;E ↔ 细胞、基因表达着色与点选——公开肺 Xenium 原型，通向私有切片的产品路径。</p>
+      </article>
+    </div>
 
-<h2>③ 乳腺 · 三方对照（GHIST · MorphBridge · CellField）</h2>
-<div class="card">
-  <p class="muted"><b>A. HER2ST spot（Wang 4-fold，与 GHIST 同任务）</b></p>
-  <table class="compact">
-    <tr><th></th><th>PCC</th><th>SVG</th><th>HVG</th></tr>
-    <tr><td><b>GHIST 文献</b></td><td>0.160</td><td>0.270</td><td>0.200</td></tr>
-    <tr><td>MorphBridge CTransPath-open</td><td>0.094</td><td>0.247</td><td>0.147</td></tr>
-    <tr><td><b>CellField DenseNet v4</b></td><td><b>0.210</b></td><td><b>0.273</b></td><td>0.200</td></tr>
-    <tr><td>CellField CTransPath</td><td>0.239</td><td>0.192</td><td>0.164</td></tr>
-  </table>
-  <p class="muted"><b>B. Xenium 细胞级</b>（同 80k pack，holdout x≥q80）MorphBridge PCC 0.279 / CT 0.425；CellField PCC 0.372；GHIST 无同 pack PCC（论文 SC CT lit 0.66 仅作参考）。</p>
-  <div class="grid1">
+    <figure>
+      <img src="assets/figures/fig_pipeline_schematic.png?v=3" alt="MorphBridge swimlanes" />
+      <figcaption data-lang="en"><strong>Figure 1.</strong> Train · H&amp;E inference · eval matching as separate swimlanes (audit M08).</figcaption>
+      <figcaption data-lang="zh"><strong>图 1。</strong> 训练 · H&amp;E 推理 · 评测匹配分泳道（审计 M08）。</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/figures/fig_holdout_benchmark.png?v=3" alt="Xenium holdout only" />
+      <figcaption data-lang="en"><strong>Figure 2.</strong> Lung Xenium holdout metrics only — not ranked against breast HER2ST GHIST literature.</figcaption>
+      <figcaption data-lang="zh"><strong>图 2。</strong> 仅肺 Xenium holdout 指标 — 不与乳腺 HER2ST GHIST 文献同轴排名。</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/figures/fig_literature_tasks.png?v=3" alt="Task table" />
+      <figcaption data-lang="en"><strong>Figure 3.</strong> Separate tasks table (spot / SC / literature).</figcaption>
+      <figcaption data-lang="zh"><strong>图 3。</strong> 分任务表（spot / 单细胞 / 文献）。</figcaption>
+    </figure>
 
+    <h2 data-lang="en">What you can do here</h2>
+    <h2 data-lang="zh">本站内容</h2>
+    <ul data-lang="en">
+      <li><a href="paper/index.html">Paper</a> — Background, Methods, Results, Discussion.</li>
+      <li><a href="principles/index.html">Principles</a> — MorphGate, HistoBridge, Path2Space/HEiST, R<sub>max</sub>.</li>
+      <li><a href="tutorial/index.html">Tutorial</a> — Server reproduction for Wang folds.</li>
+      <li><a href="results/index.html">Results</a> — HER2ST and cSCC tables.</li>
+      <li><a href="compare/index.html">UMAP / Labels</a> — Predicted vs true manifolds and H&amp;E annotations.</li>
+      <li><a href="explorer/index.html">Explorer</a> — Dual-view H&amp;E ↔ registered cells (public lung prototype).</li>
+      <li><a href="gap/index.html">Gap / Redesign</a> — Why we trail published GHIST and MorphBridge-X plan.</li>
+    </ul>
+    <ul data-lang="zh">
+      <li><a href="paper/index.html">论文</a> — 背景、方法、结果、讨论。</li>
+      <li><a href="principles/index.html">原理</a> — MorphGate、HistoBridge、Path2Space/HEiST、R<sub>max</sub>。</li>
+      <li><a href="tutorial/index.html">教程</a> — 服务器上复现 Wang 折实验。</li>
+      <li><a href="results/index.html">结果</a> — HER2ST 与 cSCC 对照表。</li>
+      <li><a href="compare/index.html">UMAP / 标注</a> — 预测与真实流形及 H&amp;E 组织标注。</li>
+      <li><a href="explorer/index.html">Explorer</a> — 双视图 H&amp;E ↔ 配准细胞（公开肺原型）。</li>
+      <li><a href="gap/index.html">差距 / 重设计</a> — 为何落后于已发表 GHIST 与 MorphBridge-X 方案。</li>
+    </ul>
 
-    <figure><img class="fig" src="../assets/showcase/breast_fair_vs_ghist.png" alt="breast fair"><figcaption>图 B1 · 三方对照 · HER2ST spot（GHIST / MorphBridge / CellField）</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_her2st_per_fold.png" alt="per fold"><figcaption>图 B2 · 三方对照 · HER2ST 分 fold（GHIST 线 / MorphBridge / CellField）</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_cell_fair_vs_cellfield.png" alt="breast cell fair"><figcaption>图 B2b · 三方对照 · Xenium 细胞级（GHIST lit ref / MorphBridge / CellField）</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_spatial.png" alt="breast spatial"><figcaption>图 B3 · MorphBridge 乳腺 Xenium 细胞级空间基因</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_annot.png" alt="breast annot"><figcaption>图 B4 · MorphBridge 乳腺细胞级 H&amp;E 注释</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_regions.png" alt="breast regions"><figcaption>图 B5 · MorphBridge 细胞级局部 ROI（每窗数百细胞）+ legend</figcaption></figure>
-    <figure><img class="fig" src="../assets/showcase/breast_umap.png" alt="breast umap"><figcaption>图 B6 · MorphBridge 细胞级共享坐标 UMAP（agree=0.587）</figcaption></figure>
-  </div>
-</div>
-</main>
-<footer><span>MorphBridge showcase · triad fair compare: GHIST · MorphBridge · CellField</span></footer>
+    <div class="note" data-lang="en">
+      Heavy compute runs on the lab server (<code class="inline">bzhang@10.13.8.200</code>). This site is the readable front end.
+    </div>
+    <div class="note" data-lang="zh">
+      重计算默认在实验室服务器（<code class="inline">bzhang@10.13.8.200</code>）。本站是可读的前端：论文、原理、教程与比较。
+    </div>
+  </main>
+
+  <footer>
+    <span data-lang="en">MorphBridge report site · CellGemma-inspired layout · GitHub Pages via <code class="inline">docs/</code></span>
+    <span data-lang="zh">MorphBridge 报告站 · CellGemma 风格版式 · 通过 <code class="inline">docs/</code> 部署 GitHub Pages</span>
+  </footer>
 </body>
 </html>
